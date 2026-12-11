@@ -3,89 +3,82 @@
 @section('title', $agenda->title.' — Agenda Warta BM3')
 
 @section('content')
-    <section class="broadsheet-shell pt-8">
-        <nav aria-label="Jejak agenda" class="text-xs text-ink-muted mb-4 flex items-center gap-2">
-            <a href="{{ route('home') }}" class="hover:text-accent hover:underline underline-offset-4">Beranda</a>
-            <span>/</span>
-            <a href="{{ route('agendas.index') }}" class="hover:text-accent hover:underline underline-offset-4">Kalender Agenda</a>
+    <section class="portal-container pt-8">
+        <nav class="flex mb-5 text-xs font-medium text-slate-500 dark:text-slate-400" aria-label="Breadcrumb">
+            <ol class="inline-flex items-center space-x-2">
+                <li><a href="{{ route('home') }}" class="hover:text-blue-600">Beranda</a></li>
+                <li><span>/</span></li>
+                <li><a href="{{ route('agendas.index') }}" class="hover:text-blue-600">Kalender Agenda</a></li>
+                <li><span>/</span></li>
+                <li class="text-slate-700 dark:text-slate-200 truncate max-w-xs">{{ $agenda->title }}</li>
+            </ol>
         </nav>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            <!-- Event Main Sheet (8 cols) -->
             <div class="lg:col-span-8 space-y-6">
-                <div class="pb-6 border-b-2 border-rule-strong space-y-3">
-                    <div class="flex flex-wrap items-center gap-2">
-                        <span class="editorial-tag editorial-tag-vermilion">{{ $agenda->categoryLabel() }}</span>
-                        <span class="editorial-tag editorial-tag-forest">{{ $agenda->timingLabel() }}</span>
-                        <span class="editorial-tag">{{ $agenda->audienceLabel() }}</span>
+                <div class="p-6 sm:p-8 rounded-2xl bg-white dark:bg-gray-900 border border-slate-200 dark:border-slate-800 shadow-xs space-y-6">
+                    <div class="space-y-3 pb-5 border-b border-slate-200 dark:border-slate-800">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="px-3 py-1 rounded-full text-xs font-bold bg-blue-100 text-blue-800 dark:bg-blue-900/60 dark:text-blue-200">{{ $agenda->categoryLabel() }}</span>
+                            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-300">{{ $agenda->timingLabel() }}</span>
+                            <span class="px-3 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300">{{ $agenda->audienceLabel() }}</span>
+                        </div>
+                        <h1 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white leading-tight">
+                            {{ $agenda->title }}
+                        </h1>
                     </div>
 
-                    <h1 class="font-editorial text-3xl sm:text-4xl font-bold text-ink leading-tight">
-                        {{ $agenda->title }}
-                    </h1>
-                </div>
-
-                <!-- Event Metadata Table -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 p-5 rounded-[4px] border border-rule bg-surface text-sm">
-                    <div class="space-y-1">
-                        <div class="text-xs text-ink-muted">Mulai Pelaksanaan</div>
-                        <div class="font-semibold text-ink tabular-nums-mono">
-                            {{ $agenda->starts_at->translatedFormat('l, d F Y, H:i') }} WIB
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 p-5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 text-sm">
+                        <div>
+                            <div class="text-xs text-slate-500 dark:text-slate-400">Mulai Pelaksanaan</div>
+                            <div class="font-bold text-slate-900 dark:text-white tabular-nums-mono mt-0.5">{{ $agenda->starts_at->translatedFormat('l, d F Y, H:i') }} WIB</div>
+                        </div>
+                        <div>
+                            <div class="text-xs text-slate-500 dark:text-slate-400">Selesai Pelaksanaan</div>
+                            <div class="font-bold text-slate-900 dark:text-white tabular-nums-mono mt-0.5">{{ $agenda->ends_at->translatedFormat('l, d F Y, H:i') }} WIB</div>
+                        </div>
+                        <div>
+                            <div class="text-xs text-slate-500 dark:text-slate-400">Lokasi Ruang</div>
+                            <div class="font-bold text-slate-900 dark:text-white mt-0.5">{{ $agenda->location }}</div>
+                        </div>
+                        <div>
+                            <div class="text-xs text-slate-500 dark:text-slate-400">Lingkup Peserta &amp; Penyelenggara</div>
+                            <div class="font-bold text-slate-900 dark:text-white mt-0.5">{{ $agenda->department_scope }} — {{ $agenda->organizer }}</div>
                         </div>
                     </div>
-                    <div class="space-y-1">
-                        <div class="text-xs text-ink-muted">Selesai Pelaksanaan</div>
-                        <div class="font-semibold text-ink tabular-nums-mono">
-                            {{ $agenda->ends_at->translatedFormat('l, d F Y, H:i') }} WIB
+
+                    <div class="space-y-2">
+                        <h2 class="text-lg font-bold text-slate-900 dark:text-white">Uraian Kegiatan</h2>
+                        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed whitespace-pre-line">{{ $agenda->description }}</p>
+                    </div>
+
+                    <div class="p-5 rounded-xl bg-blue-50 dark:bg-blue-950/50 border border-blue-200 dark:border-blue-900 flex flex-wrap items-center justify-between gap-4">
+                        <div>
+                            <div class="text-sm font-bold text-slate-900 dark:text-white">Simpan Jadwal ke Perangkat</div>
+                            <div class="text-xs text-slate-600 dark:text-slate-300">Tambahkan pengingat otomatis ke Google Calendar atau aplikasi kalender ponsel (.ics).</div>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <a href="{{ $agenda->googleCalendarUrl() }}" target="_blank" rel="noopener noreferrer" class="uiv-btn-primary text-xs py-2 px-4">Simpan ke Google Calendar</a>
+                            <a href="{{ route('agendas.ics', $agenda) }}" class="uiv-btn-secondary text-xs py-2 px-4">Unduh Berkas .ics</a>
                         </div>
                     </div>
-                    <div class="space-y-1">
-                        <div class="text-xs text-ink-muted">Lokasi Kegiatan</div>
-                        <div class="font-semibold text-ink">{{ $agenda->location }}</div>
-                    </div>
-                    <div class="space-y-1">
-                        <div class="text-xs text-ink-muted">Lingkup Peserta &amp; Penyelenggara</div>
-                        <div class="font-semibold text-ink">{{ $agenda->department_scope }} — {{ $agenda->organizer }}</div>
-                    </div>
                 </div>
 
-                <div class="space-y-3">
-                    <h2 class="font-editorial text-xl font-bold text-ink">Uraian Kegiatan</h2>
-                    <p class="text-base text-ink-secondary leading-relaxed whitespace-pre-line">{{ $agenda->description }}</p>
-                </div>
-
-                <!-- Export Calendar Action Bar -->
-                <div class="p-5 rounded-[4px] border border-rule bg-surface flex flex-wrap items-center justify-between gap-4">
-                    <div class="space-y-0.5">
-                        <div class="text-sm font-bold text-ink">Simpan Pengingat Otomatis ke Perangkat</div>
-                        <div class="text-xs text-ink-secondary">Tambahkan jadwal ini ke Google Calendar atau aplikasi kalender ponsel (.ics).</div>
-                    </div>
-                    <div class="flex flex-wrap gap-2.5">
-                        <a href="{{ $agenda->googleCalendarUrl() }}" target="_blank" rel="noopener noreferrer" class="btn-press-primary text-xs">
-                            Simpan ke Google Calendar
-                        </a>
-                        <a href="{{ route('agendas.ics', $agenda) }}" class="btn-press-outline text-xs">
-                            Unduh Berkas .ics
-                        </a>
-                    </div>
-                </div>
-
-                <!-- Attendee RSVP Ledger -->
-                <section class="pt-6 border-t border-rule space-y-4">
-                    <h2 class="font-editorial text-xl font-bold text-ink">
-                        Daftar Konfirmasi Kehadiran Warga Sekolah ({{ $agenda->rsvps_count }})
+                <!-- RSVP Section -->
+                <section class="p-6 sm:p-8 rounded-2xl bg-white dark:bg-gray-900 border border-slate-200 dark:border-slate-800 shadow-xs space-y-5">
+                    <h2 class="text-lg font-bold text-slate-900 dark:text-white">
+                        Konfirmasi Kehadiran Warga Sekolah ({{ $agenda->rsvps_count }})
                     </h2>
 
                     @auth
-                        <form method="POST" action="{{ route('agendas.rsvp', $agenda) }}" class="p-4 rounded-[4px] border border-rule bg-surface space-y-3">
+                        <form method="POST" action="{{ route('agendas.rsvp', $agenda) }}" class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-3">
                             @csrf
-                            <div class="text-sm font-semibold text-ink">
-                                Catat kehadiran atau pengingat kamu ({{ auth()->user()->name }})
+                            <div class="text-xs font-bold text-slate-800 dark:text-slate-200">
+                                Catat kehadiran kamu ({{ auth()->user()->name }})
                             </div>
                             <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
                                 <div class="sm:col-span-4">
-                                    <label for="attendance-status" class="sr-only">Status kehadiran</label>
-                                    <select id="attendance-status" name="attendance_status" class="editorial-input text-sm">
+                                    <select name="attendance_status" class="fb-input text-xs">
                                         <option value="going" @selected($userRsvp?->attendance_status === 'going')>Hadir / Mengikuti</option>
                                         <option value="interested" @selected($userRsvp?->attendance_status === 'interested')>Tandai Pengingat</option>
                                         @if ($userRsvp)
@@ -94,42 +87,32 @@
                                     </select>
                                 </div>
                                 <div class="sm:col-span-5">
-                                    <label for="rsvp-note" class="sr-only">Catatan singkat</label>
-                                    <input
-                                        id="rsvp-note"
-                                        type="text"
-                                        name="note"
-                                        value="{{ old('note', $userRsvp?->note) }}"
-                                        placeholder="Keterangan kelas/perwakilan (opsional)"
-                                        class="editorial-input text-sm"
-                                    >
+                                    <input type="text" name="note" value="{{ old('note', $userRsvp?->note) }}" placeholder="Keterangan kelas/perwakilan (opsional)" class="fb-input text-xs">
                                 </div>
                                 <div class="sm:col-span-3">
-                                    <button type="submit" class="btn-press-ink w-full text-xs py-2.5">
-                                        Simpan Konfirmasi
-                                    </button>
+                                    <button type="submit" class="uiv-btn-primary w-full justify-center text-xs py-2.5">Simpan</button>
                                 </div>
                             </div>
                         </form>
                     @else
-                        <div class="p-4 rounded-[4px] border border-rule bg-surface flex flex-wrap items-center justify-between gap-3 text-sm text-ink-secondary">
-                            <span>Masuk akun warga sekolah untuk mencatat konfirmasi kehadiran pada agenda ini.</span>
-                            <a href="{{ route('login') }}" class="btn-press-outline text-xs">Masuk Akun</a>
+                        <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 flex flex-wrap items-center justify-between gap-3 text-sm text-slate-600 dark:text-slate-300">
+                            <span>Masuk akun warga sekolah untuk konfirmasi kehadiran pada agenda ini.</span>
+                            <a href="{{ route('login') }}" class="uiv-btn-secondary text-xs py-1.5 px-3.5">Masuk Akun</a>
                         </div>
                     @endauth
 
                     @if ($agenda->rsvps->isNotEmpty())
-                        <div class="divide-y divide-rule border border-rule rounded-[4px] bg-surface">
+                        <div class="divide-y divide-slate-100 dark:divide-slate-800 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden">
                             @foreach ($agenda->rsvps as $rsvp)
-                                <div class="px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+                                <div class="px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs bg-white dark:bg-gray-900">
                                     <div>
-                                        <strong class="text-ink">{{ $rsvp->user->name }}</strong>
-                                        <span class="text-ink-muted">({{ $rsvp->user->unit ?? $rsvp->user->roleLabel() }})</span>
+                                        <strong class="text-slate-900 dark:text-white">{{ $rsvp->user->name }}</strong>
+                                        <span class="text-slate-500">({{ $rsvp->user->unit ?? $rsvp->user->roleLabel() }})</span>
                                         @if ($rsvp->note)
-                                            <span class="block text-ink-secondary mt-0.5">{{ $rsvp->note }}</span>
+                                            <span class="block text-slate-600 dark:text-slate-400 mt-0.5">{{ $rsvp->note }}</span>
                                         @endif
                                     </div>
-                                    <span class="editorial-tag {{ $rsvp->attendance_status === 'going' ? 'editorial-tag-forest' : '' }}">
+                                    <span class="px-2.5 py-0.5 rounded-full font-semibold {{ $rsvp->attendance_status === 'going' ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-300' : 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300' }}">
                                         {{ $rsvp->attendance_status === 'going' ? 'Siap Hadir' : 'Pengingat' }}
                                     </span>
                                 </div>
@@ -139,51 +122,48 @@
                 </section>
             </div>
 
-            <!-- Right Rail: Live Countdown + Other Agendas -->
             <aside class="lg:col-span-4 space-y-5">
                 <div
-                    class="p-5 rounded-[4px] border border-rule-strong bg-surface space-y-3"
+                    class="p-6 rounded-2xl bg-white dark:bg-gray-900 border border-slate-200 dark:border-slate-800 shadow-xs space-y-4"
                     data-countdown-target="{{ $agenda->starts_at->toIso8601String() }}"
                 >
-                    <div class="text-xs font-semibold text-ink-muted">Hitung Mundur Menuju Acara</div>
-                    <div class="grid grid-cols-4 gap-2 text-center py-2.5 px-2 rounded-[3px] bg-surface-muted border border-rule">
-                        <div>
-                            <span data-cd-days class="block tabular-nums-mono text-xl font-bold text-ink">00</span>
-                            <span class="block text-xs text-ink-muted">Hari</span>
+                    <h2 class="text-sm font-bold text-slate-900 dark:text-white">Hitung Mundur Pelaksanaan</h2>
+                    <div class="grid grid-cols-4 gap-2">
+                        <div class="uiv-digit-tile">
+                            <span data-cd-days class="tabular-nums-mono text-xl font-bold leading-none">00</span>
+                            <span class="text-xs text-slate-400 mt-1">Hari</span>
                         </div>
-                        <div>
-                            <span data-cd-hours class="block tabular-nums-mono text-xl font-bold text-ink">00</span>
-                            <span class="block text-xs text-ink-muted">Jam</span>
+                        <div class="uiv-digit-tile">
+                            <span data-cd-hours class="tabular-nums-mono text-xl font-bold leading-none">00</span>
+                            <span class="text-xs text-slate-400 mt-1">Jam</span>
                         </div>
-                        <div>
-                            <span data-cd-mins class="block tabular-nums-mono text-xl font-bold text-ink">00</span>
-                            <span class="block text-xs text-ink-muted">Menit</span>
+                        <div class="uiv-digit-tile">
+                            <span data-cd-mins class="tabular-nums-mono text-xl font-bold leading-none">00</span>
+                            <span class="text-xs text-slate-400 mt-1">Menit</span>
                         </div>
-                        <div>
-                            <span data-cd-secs class="block tabular-nums-mono text-xl font-bold text-accent">00</span>
-                            <span class="block text-xs text-ink-muted">Detik</span>
+                        <div class="uiv-digit-tile">
+                            <span data-cd-secs class="tabular-nums-mono text-xl font-bold text-blue-400 leading-none">00</span>
+                            <span class="text-xs text-slate-400 mt-1">Detik</span>
                         </div>
                     </div>
-                    <p data-cd-status class="text-xs text-ink-secondary">
-                        Waktu lokal sekolah (WIB)
-                    </p>
+                    <p data-cd-status class="text-xs text-slate-500 dark:text-slate-400">Zona waktu sekolah (WIB)</p>
                 </div>
 
                 @if ($otherAgendas->isNotEmpty())
-                    <div class="p-5 rounded-[4px] border border-rule bg-surface space-y-3">
-                        <h2 class="font-editorial text-lg font-bold text-ink pb-2 border-b border-rule">
+                    <div class="p-6 rounded-2xl bg-white dark:bg-gray-900 border border-slate-200 dark:border-slate-800 shadow-xs space-y-3">
+                        <h2 class="text-base font-bold text-slate-900 dark:text-white pb-2 border-b border-slate-100 dark:border-slate-800">
                             Agenda Terdekat Lainnya
                         </h2>
-                        <div class="divide-y divide-rule">
+                        <div class="space-y-3">
                             @foreach ($otherAgendas as $other)
-                                <div class="py-2.5 first:pt-0 last:pb-0 space-y-1">
-                                    <div class="text-xs tabular-nums-mono text-accent font-semibold">
+                                <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 space-y-1">
+                                    <div class="text-xs tabular-nums-mono text-blue-600 dark:text-blue-400 font-semibold">
                                         {{ $other->starts_at->translatedFormat('d M Y, H:i') }} WIB
                                     </div>
-                                    <a href="{{ route('agendas.show', $other) }}" class="block font-editorial text-sm font-bold text-ink hover:text-accent">
+                                    <a href="{{ route('agendas.show', $other) }}" class="block text-sm font-bold text-slate-900 dark:text-white hover:text-blue-600">
                                         {{ $other->title }}
                                     </a>
-                                    <div class="text-xs text-ink-muted">{{ $other->location }}</div>
+                                    <div class="text-xs text-slate-500">{{ $other->location }}</div>
                                 </div>
                             @endforeach
                         </div>

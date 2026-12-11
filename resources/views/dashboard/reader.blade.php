@@ -3,83 +3,81 @@
 @section('title', 'Ruang Pembaca Warga Sekolah — Warta BM3')
 
 @section('content')
-    <section class="broadsheet-shell pt-8 space-y-8">
-        <div class="pb-5 border-b-2 border-rule-strong flex flex-wrap items-end justify-between gap-4">
+    <section class="portal-container pt-8 space-y-6">
+        <div class="p-6 sm:p-8 rounded-2xl bg-white dark:bg-gray-900 border border-slate-200 dark:border-slate-800 shadow-xs flex flex-wrap items-center justify-between gap-4">
             <div class="space-y-1">
-                <span class="editorial-tag editorial-tag-forest">{{ $user->roleLabel() }}</span>
-                <h1 class="font-editorial text-3xl font-bold text-ink">Halo, {{ $user->name }}</h1>
-                <p class="text-sm text-ink-secondary">{{ $user->unit ?? 'Warga SMK Bina Mandiri Multimedia' }}</p>
+                <span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-300">{{ $user->roleLabel() }}</span>
+                <h1 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">Halo, {{ $user->name }}</h1>
+                <p class="text-sm text-slate-500 dark:text-slate-400">{{ $user->unit ?? 'Warga SMK Bina Mandiri Multimedia' }}</p>
             </div>
-            <div class="flex gap-2">
-                <a href="{{ route('posts.index') }}" class="btn-press-outline text-xs">Jelajahi Berita</a>
-                <a href="{{ route('agendas.index') }}" class="btn-press-primary text-xs">Buka Kalender Agenda</a>
+            <div class="flex gap-2.5">
+                <a href="{{ route('posts.index') }}" class="uiv-btn-secondary text-xs">Jelajahi Berita</a>
+                <a href="{{ route('agendas.index') }}" class="uiv-btn-primary text-xs">Kalender Agenda</a>
             </div>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            <!-- Saved Reading List -->
-            <section class="lg:col-span-7 space-y-3">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <section class="lg:col-span-7 p-6 rounded-2xl bg-white dark:bg-gray-900 border border-slate-200 dark:border-slate-800 shadow-xs space-y-4">
                 <div class="flex items-center justify-between">
-                    <h2 class="font-editorial text-xl font-bold text-ink">Bacaan Tersimpan Saya</h2>
-                    <a href="{{ route('bookmarks.index') }}" class="text-xs font-semibold text-accent hover:underline underline-offset-4">Lihat semua</a>
+                    <h2 class="text-lg font-bold text-slate-900 dark:text-white">Bacaan Tersimpan Saya</h2>
+                    <a href="{{ route('bookmarks.index') }}" class="text-xs font-bold text-blue-600 hover:underline">Lihat semua</a>
                 </div>
-                <div class="rounded-[4px] border border-rule bg-surface divide-y divide-rule">
+                <div class="divide-y divide-slate-100 dark:divide-slate-800">
                     @forelse ($bookmarkedPosts as $post)
-                        <div class="p-4 space-y-1">
-                            <span class="text-xs font-semibold text-accent">{{ $post->category->name }}</span>
-                            <a href="{{ route('posts.show', $post) }}" class="block font-editorial font-bold text-ink hover:text-accent">
+                        <div class="py-3.5 first:pt-0 last:pb-0 space-y-1">
+                            <span class="text-xs font-bold text-blue-600 dark:text-blue-400">{{ $post->category->name }}</span>
+                            <a href="{{ route('posts.show', $post) }}" class="block font-bold text-slate-900 dark:text-white hover:text-blue-600">
                                 {{ $post->title }}
                             </a>
-                            <div class="text-xs text-ink-muted tabular-nums-mono">
-                                {{ $post->published_at?->translatedFormat('d M Y') }} — {{ $post->reading_time_minutes }} menit baca
+                            <div class="text-xs text-slate-400 tabular-nums-mono">
+                                {{ $post->published_at?->translatedFormat('d M Y') }} · {{ $post->reading_time_minutes }} mnt baca
                             </div>
                         </div>
                     @empty
-                        <p class="p-6 text-sm text-ink-muted">Belum ada artikel yang kamu simpan.</p>
+                        <p class="text-sm text-slate-500 py-4">Belum ada artikel yang disimpan.</p>
                     @endforelse
                 </div>
             </section>
 
-            <!-- Confirmed Agendas & Comments -->
             <div class="lg:col-span-5 space-y-6">
-                <section class="p-5 rounded-[4px] border border-rule bg-surface space-y-3">
-                    <h2 class="font-editorial text-lg font-bold text-ink pb-2 border-b border-rule">
+                <section class="p-6 rounded-2xl bg-white dark:bg-gray-900 border border-slate-200 dark:border-slate-800 shadow-xs space-y-3">
+                    <h2 class="text-base font-bold text-slate-900 dark:text-white pb-2 border-b border-slate-100 dark:border-slate-800">
                         Agenda yang Saya Ikuti ({{ $myRsvps->count() }})
                     </h2>
-                    <div class="divide-y divide-rule text-xs">
+                    <div class="space-y-3 text-xs">
                         @forelse ($myRsvps as $rsvp)
                             @if ($rsvp->agenda)
-                                <div class="py-2.5 first:pt-0 last:pb-0 space-y-1">
-                                    <a href="{{ route('agendas.show', $rsvp->agenda) }}" class="font-semibold text-sm text-ink hover:text-accent block">
+                                <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 space-y-1">
+                                    <a href="{{ route('agendas.show', $rsvp->agenda) }}" class="font-bold text-sm text-slate-900 dark:text-white hover:text-blue-600 block">
                                         {{ $rsvp->agenda->title }}
                                     </a>
-                                    <div class="tabular-nums-mono text-ink-muted">
+                                    <div class="tabular-nums-mono text-slate-500">
                                         {{ $rsvp->agenda->starts_at->translatedFormat('d M Y, H:i') }} WIB — {{ $rsvp->agenda->location }}
                                     </div>
                                 </div>
                             @endif
                         @empty
-                            <p class="text-ink-muted py-2">Belum ada konfirmasi kehadiran agenda.</p>
+                            <p class="text-slate-500">Belum ada konfirmasi kehadiran agenda.</p>
                         @endforelse
                     </div>
                 </section>
 
-                <section class="p-5 rounded-[4px] border border-rule bg-surface space-y-3">
-                    <h2 class="font-editorial text-lg font-bold text-ink pb-2 border-b border-rule">
-                        Tanggapan Terakhir Saya
+                <section class="p-6 rounded-2xl bg-white dark:bg-gray-900 border border-slate-200 dark:border-slate-800 shadow-xs space-y-3">
+                    <h2 class="text-base font-bold text-slate-900 dark:text-white pb-2 border-b border-slate-100 dark:border-slate-800">
+                        Komentar Terakhir Saya
                     </h2>
-                    <div class="divide-y divide-rule text-xs">
+                    <div class="space-y-3 text-xs">
                         @forelse ($myComments as $comment)
                             @if ($comment->post)
-                                <div class="py-2.5 first:pt-0 last:pb-0 space-y-1">
-                                    <a href="{{ route('posts.show', $comment->post) }}#diskusi" class="font-semibold text-ink hover:text-accent block">
+                                <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 space-y-1">
+                                    <a href="{{ route('posts.show', $comment->post) }}#diskusi" class="font-bold text-slate-900 dark:text-white hover:text-blue-600 block">
                                         {{ $comment->post->title }}
                                     </a>
-                                    <p class="text-ink-secondary">"{{ $comment->body }}"</p>
+                                    <p class="text-slate-600 dark:text-slate-400">"{{ $comment->body }}"</p>
                                 </div>
                             @endif
                         @empty
-                            <p class="text-ink-muted py-2">Belum ada tanggapan pada berita.</p>
+                            <p class="text-slate-500">Belum ada komentar pada berita.</p>
                         @endforelse
                     </div>
                 </section>

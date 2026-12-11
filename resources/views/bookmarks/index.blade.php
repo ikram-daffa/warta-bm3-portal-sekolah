@@ -3,53 +3,51 @@
 @section('title', 'Daftar Bacaan Tersimpan — Warta BM3')
 
 @section('content')
-    <section class="broadsheet-shell pt-8">
-        <div class="pb-5 border-b-2 border-rule-strong flex flex-wrap items-baseline justify-between gap-3">
+    <section class="portal-container pt-8 space-y-6">
+        <div class="p-6 rounded-2xl bg-white dark:bg-gray-900 border border-slate-200 dark:border-slate-800 shadow-xs flex flex-wrap items-center justify-between gap-4">
             <div>
-                <h1 class="font-editorial text-3xl font-bold text-ink">Daftar Bacaan Tersimpan</h1>
-                <p class="text-sm text-ink-secondary mt-1">Kumpulan edaran akademik dan artikel berita yang kamu tandai untuk dibaca kembali.</p>
+                <h1 class="text-2xl font-bold text-slate-900 dark:text-white">Daftar Bacaan Tersimpan</h1>
+                <p class="text-sm text-slate-500 dark:text-slate-400 mt-0.5">Kumpulan edaran dan artikel berita yang kamu simpan untuk dibaca kembali.</p>
             </div>
-            <a href="{{ route('posts.index') }}" class="btn-press-outline text-xs">Jelajahi Semua Berita</a>
+            <a href="{{ route('posts.index') }}" class="uiv-btn-secondary text-xs">Jelajahi Semua Berita</a>
         </div>
 
-        <div class="pt-6">
-            @if ($posts->isEmpty())
-                <div class="p-10 rounded-[4px] border border-rule bg-surface text-center space-y-3">
-                    <h2 class="font-editorial text-xl font-bold text-ink">Belum ada artikel yang disimpan</h2>
-                    <p class="text-sm text-ink-secondary max-w-md mx-auto">
-                        Tekan tombol "Simpan Bacaan" saat membaca berita atau pengumuman penting agar mudah ditemukan kembali di halaman ini.
-                    </p>
-                    <a href="{{ route('home') }}" class="btn-press-primary text-xs">Kembali ke Edisi Hari Ini</a>
-                </div>
-            @else
-                <div class="divide-y divide-rule border-b border-rule">
-                    @foreach ($posts as $post)
-                        <article class="py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                            <div class="space-y-1.5 max-w-2xl">
-                                <div class="flex items-center gap-2">
-                                    <span class="editorial-tag editorial-tag-vermilion">{{ $post->category->name }}</span>
-                                    <span class="text-xs tabular-nums-mono text-ink-muted">{{ $post->published_at?->translatedFormat('d M Y') }}</span>
-                                </div>
-                                <h2 class="font-editorial text-xl font-bold text-ink">
-                                    <a href="{{ route('posts.show', $post) }}" class="hover:text-accent">{{ $post->title }}</a>
-                                </h2>
-                                <p class="text-sm text-ink-secondary">{{ $post->excerpt }}</p>
+        @if ($posts->isEmpty())
+            <div class="p-12 rounded-2xl bg-white dark:bg-gray-900 border border-slate-200 dark:border-slate-800 text-center space-y-3">
+                <h2 class="text-lg font-bold text-slate-900 dark:text-white">Belum ada artikel tersimpan</h2>
+                <p class="text-sm text-slate-500 dark:text-slate-400 max-w-md mx-auto">
+                    Klik tombol "Simpan" saat membaca berita atau pengumuman penting agar tersimpan di halaman ini.
+                </p>
+                <a href="{{ route('home') }}" class="uiv-btn-primary text-xs">Kembali ke Beranda</a>
+            </div>
+        @else
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                @foreach ($posts as $post)
+                    <article class="uiv-card flex flex-col justify-between">
+                        <div class="p-5 space-y-2.5">
+                            <div class="flex items-center justify-between text-xs">
+                                <span class="px-2.5 py-0.5 rounded-full font-bold bg-blue-100 text-blue-800 dark:bg-blue-900/60 dark:text-blue-200">{{ $post->category->name }}</span>
+                                <span class="tabular-nums-mono text-slate-400">{{ $post->published_at?->translatedFormat('d M Y') }}</span>
                             </div>
-                            <div class="flex items-center gap-2 shrink-0">
-                                <a href="{{ route('posts.show', $post) }}" class="btn-press-outline text-xs py-1.5 px-3">Baca</a>
-                                <form method="POST" action="{{ route('bookmarks.toggle', $post) }}">
-                                    @csrf
-                                    <button type="submit" class="btn-press-outline text-xs py-1.5 px-3 text-accent">Hapus</button>
-                                </form>
-                            </div>
-                        </article>
-                    @endforeach
-                </div>
+                            <h2 class="text-lg font-bold text-slate-900 dark:text-white leading-snug">
+                                <a href="{{ route('posts.show', $post) }}" class="hover:text-blue-600">{{ $post->title }}</a>
+                            </h2>
+                            <p class="text-sm text-slate-600 dark:text-slate-400 line-clamp-2">{{ $post->excerpt }}</p>
+                        </div>
+                        <div class="px-5 py-3.5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2">
+                            <a href="{{ route('posts.show', $post) }}" class="uiv-btn-primary text-xs py-1.5 px-3">Baca Artikel</a>
+                            <form method="POST" action="{{ route('bookmarks.toggle', $post) }}">
+                                @csrf
+                                <button type="submit" class="uiv-btn-secondary text-xs py-1.5 px-3 text-red-600 dark:text-red-400">Hapus</button>
+                            </form>
+                        </div>
+                    </article>
+                @endforeach
+            </div>
 
-                @if ($posts->hasPages())
-                    <div class="pt-6">{{ $posts->links() }}</div>
-                @endif
+            @if ($posts->hasPages())
+                <div>{{ $posts->links() }}</div>
             @endif
-        </div>
+        @endif
     </section>
 @endsection

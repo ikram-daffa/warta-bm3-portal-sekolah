@@ -5,21 +5,21 @@ primary_target: "resources/views/home.blade.php"
 related_targets: ["resources/views/posts/show.blade.php","resources/views/agendas/index.blade.php","resources/views/dashboard/index.blade.php"]
 ---
 
-# Surface Brief: Warta BM3 Front Page & Editorial Portal
+# Surface Brief: Warta BM3 — Flowbite & Uiverse Modern Campus Portal Redesign
 
-- **Scope & Mode**: Portal publik berita & agenda sekolah (`Read` untuk halaman beranda/artikel redaksi, `Operate` untuk kalender agenda interaktif & dashboard meja redaksi multi-peran).
-- **Audience & Job**: Siswa, guru, pengurus OSIS, dan orang tua SMK Bina Mandiri Multimedia memeriksa berita utama, buletin resmi, serta agenda kegiatan terdekat tanpa tertimbun chat grup.
+- **Scope & Mode**: Redesign penuh seluruh antarmuka publik dan dasbor redaksi Warta BM3 atas permintaan langsung pengguna ("ambil desain di uiverse ama flowbite aja"), menggantikan total tampilan kertas koran krem lama dengan komponen struktural **Flowbite** dan mikro-interaksi **Uiverse**.
+- **Audience & Job**: Siswa, guru, pengurus OSIS, wali murid, dan dewan juri lomba PPLG SMK Bina Mandiri Multimedia menjelajahi berita utama, edaran resmi, dan kalender agenda interaktif dengan antarmuka web modern yang tajam, responsif, dan interaktif.
 
 ## Direction contract
 
-THESIS: Halaman depan berfungsi sebagai edisi harian surat kabar kampus hidup yang memadukan liputan utama redaksi siswa dan radar hitung mundur agenda sekolah terdekat dalam satu tatapan asimetris, menolak tata letak kartu seragam tiga kolom bergaya template SaaS.
+THESIS: Portal berita dan agenda sekolah dibangun dengan blok struktural Flowbite modern (Sticky Navbar ber-dropdown, Bento Hero Overlay Card, Vertical Agenda Timeline, Blog Card Grid 3 kolom, dan Data Table Dasbor) yang diperkaya komponen mikro-interaksi khas Uiverse (sakelar tema matahari/bulan geser, tombol kapsul ikon meluncur, bilah pencarian `Ctrl+K`, ubin hitung mundur digital, serta kartu angkat-sorot).
 
-OWN-WORLD: Kertas koran hangat (`#F6F3EC`) dan lembaran baca terang (`#FDFBF7`) dengan tinta cetak pekat (`#161514`), garis kolom struktural 1px (`#D5CEC2`) serta garis tajuk 2px, dipadukan aksen merah bata redaksi (`#B93822`) dan hijau terverifikasi (`#1F5E43`); tipografi `Literata` untuk tajuk/bacaan, `Archivo` untuk navigasi dan kontrol UI, serta `JetBrains Mono` khusus angka tabular hitung mundur dan penanggalan, dilengkapi mode malam ruang cetak (`#131210`).
+OWN-WORLD: Kanvas bersih `slate-50` (`#F8FAFC`) dan kartu putih tajam (`#FFFFFF`) berbingkai `slate-200` (`#E2E8F0`) dengan mode gelap penuh `slate-950`/`gray-900` (`#0B1120` / `#111827`), aksen utama Flowbite Royal Blue (`#2563EB` / `#1D4ED8`), Emerald (`#059669`) untuk agenda & status terverifikasi, serta Amber (`#D97706`) untuk kurasi redaksi; seluruh tipografi memakai sans modern `Archivo` dan angka tabular `JetBrains Mono` dengan sudut kartu `12px–16px` (`rounded-xl` / `rounded-2xl`).
 
-STORY: Pengunjung langsung mengenali edisi hari ini, menangkap berita utama sekolah atau pengumuman penting yang disematkan, melihat hitung mundur acara sekolah berikutnya, lalu menyaring berita per kategori/audiens atau menyimpan agenda ke Google Calendar / `.ics`.
+STORY: Pengunjung disambut navbar Flowbite lengket dan banner edaran penting, langsung melihat Bento Hero foto liputan penuh berdampingan dengan widget hitung mundur digital & timeline agenda terdekat, lalu menyaring kartu berita 3 kolom secara live atau mengekspor jadwal ke Google Calendar / `.ics`.
 
-FIRST VIEWPORT: Masthead surat kabar di puncak dengan edisi tanggal, pemilih lensa audiens (Semua, Siswa, Guru, Wali Murid), dan tombol mode terang/gelap; di bawahnya grid 12 kolom asimetris berbatas garis vertikal nyata: kolom 1–8 memuat Berita Utama (foto liputan proporsional, judul `Literata` tegas, ringkasan satu kalimat, penulis/estimasi waktu baca, dan tombol baca liputan), sedangkan kolom 9–12 memuat Panel Radar Agenda Terdekat dengan hitung mundur langsung dan 3 jadwal berikutnya beserta aksi ekspor kalender.
+FIRST VIEWPORT: Flowbite Sticky Navbar di puncak (logo BM3, menu pill, dropdown Lensa Pembaca, sakelar tema Uiverse, tombol akun), diikuti banner edaran penting yang dapat ditutup dan Bento Grid 12 kolom: kolom 1–7 memuat Hero Overlay Story Card berfoto penuh dengan tombol Uiverse "Baca Liputan Utama", sementara kolom 8–12 memuat Flowbite Agenda Radar Card berisi ubin hitung mundur digital 4 kotak, aksi ekspor kalender, dan timeline jadwal berikutnya.
 
-FORM: `seed: none (pinned)` — "Editorial Surat Kabar Modern (Tajam, tipografi koran/majalah kampus kayak The Verge / Bloomberg / Monocle, warna kertas hangat + aksen merah-bata/terracotta & tinta hitam, zero AI-slop)"
+FORM: `seed: none (pinned)` — "ambil desain di uiverse ama flowbiteaja"
 
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance

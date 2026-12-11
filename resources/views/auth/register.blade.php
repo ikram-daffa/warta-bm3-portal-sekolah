@@ -3,52 +3,52 @@
 @section('title', 'Daftar Akun Warga Sekolah — Warta BM3')
 
 @section('content')
-    <section class="broadsheet-shell pt-10">
-        <div class="max-w-xl mx-auto p-6 sm:p-8 rounded-[4px] border border-rule-strong bg-surface space-y-5">
-            <div class="space-y-1.5 pb-4 border-b border-rule">
-                <h1 class="font-editorial text-2xl sm:text-3xl font-bold text-ink">
-                    Registrasi Akun Warga Sekolah
+    <section class="portal-container pt-10">
+        <div class="max-w-xl mx-auto p-6 sm:p-8 rounded-2xl bg-white dark:bg-gray-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-6">
+            <div class="space-y-1.5">
+                <h1 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
+                    Buat Akun Warga Sekolah
                 </h1>
-                <p class="text-sm text-ink-secondary">
-                    Buat akun untuk menyimpan daftar bacaan edaran penting, berdiskusi pada artikel berita, serta konfirmasi kehadiran pada agenda kegiatan SMK Bina Mandiri Multimedia.
+                <p class="text-sm text-slate-500 dark:text-slate-400">
+                    Simpan daftar bacaan penting, ikut berdiskusi pada artikel berita, dan konfirmasi kehadiran pada agenda kegiatan.
                 </p>
             </div>
 
             <form method="POST" action="{{ route('register.store') }}" class="space-y-4">
                 @csrf
                 <div class="space-y-1.5">
-                    <label for="name" class="block text-sm font-semibold text-ink">Nama Lengkap</label>
-                    <input id="name" type="text" name="name" value="{{ old('name') }}" required placeholder="Contoh: Rizky Maulana" class="editorial-input">
+                    <label for="name" class="block text-xs font-bold text-slate-700 dark:text-slate-300">Nama Lengkap</label>
+                    <input id="name" type="text" name="name" value="{{ old('name') }}" required placeholder="Contoh: Rizky Maulana" class="fb-input">
                 </div>
 
                 <div class="space-y-1.5">
-                    <label for="unit" class="block text-sm font-semibold text-ink">Kelas / Jurusan / Peran di Sekolah</label>
-                    <input id="unit" type="text" name="unit" value="{{ old('unit') }}" required placeholder="Contoh: Siswa XI PPLG 1 atau Wali Murid Kelas X DKV" class="editorial-input">
+                    <label for="unit" class="block text-xs font-bold text-slate-700 dark:text-slate-300">Kelas / Jurusan / Peran</label>
+                    <input id="unit" type="text" name="unit" value="{{ old('unit') }}" required placeholder="Contoh: Siswa XI PPLG 1 atau Wali Murid Kelas X DKV" class="fb-input">
                 </div>
 
                 <div class="space-y-1.5">
-                    <label for="reg-email" class="block text-sm font-semibold text-ink">Alamat Surel</label>
-                    <input id="reg-email" type="email" name="email" value="{{ old('email') }}" required placeholder="nama@bm3.sch.id" class="editorial-input">
+                    <label for="reg-email" class="block text-xs font-bold text-slate-700 dark:text-slate-300">Alamat Surel</label>
+                    <input id="reg-email" type="email" name="email" value="{{ old('email') }}" required placeholder="nama@bm3.sch.id" class="fb-input">
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div class="space-y-1.5">
-                        <label for="reg-password" class="block text-sm font-semibold text-ink">Kata Sandi (min. 8 karakter)</label>
-                        <input id="reg-password" type="password" name="password" required class="editorial-input">
+                        <label for="reg-password" class="block text-xs font-bold text-slate-700 dark:text-slate-300">Kata Sandi (min. 8 karakter)</label>
+                        <input id="reg-password" type="password" name="password" required class="fb-input">
                     </div>
                     <div class="space-y-1.5">
-                        <label for="reg-password-confirm" class="block text-sm font-semibold text-ink">Ulangi Kata Sandi</label>
-                        <input id="reg-password-confirm" type="password" name="password_confirmation" required class="editorial-input">
+                        <label for="reg-password-confirm" class="block text-xs font-bold text-slate-700 dark:text-slate-300">Ulangi Kata Sandi</label>
+                        <input id="reg-password-confirm" type="password" name="password_confirmation" required class="fb-input">
                     </div>
                 </div>
 
-                <button type="submit" class="btn-press-primary w-full py-2.5">
-                    Daftarkan Akun Warga
+                <button type="submit" class="uiv-btn-primary w-full justify-center py-3">
+                    <span>Daftarkan Akun Warga</span>
                 </button>
 
-                <p class="text-xs text-center text-ink-secondary pt-1">
-                    Sudah memiliki akun?
-                    <a href="{{ route('login') }}" class="font-semibold text-accent hover:underline underline-offset-4">Masuk di sini</a>
+                <p class="text-xs text-center text-slate-500 dark:text-slate-400">
+                    Sudah punya akun?
+                    <a href="{{ route('login') }}" class="font-bold text-blue-600 dark:text-blue-400 hover:underline">Masuk di sini</a>
                 </p>
             </form>
         </div>
