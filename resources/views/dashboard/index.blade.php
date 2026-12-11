@@ -99,7 +99,7 @@
                                 <div class="flex flex-wrap items-center gap-2 text-xs">
                                     <span class="px-2.5 py-0.5 rounded-full font-bold bg-amber-100 text-amber-800 dark:bg-amber-900/60 dark:text-amber-200">Menunggu Kurasi</span>
                                     <span class="px-2.5 py-0.5 rounded-full font-semibold bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300">{{ $pendingPost->category->name }}</span>
-                                    <span class="text-slate-400">{{ $pendingPost->submitted_at?->diffForHumans() }}</span>
+                                    <span class="text-slate-500 dark:text-slate-400">{{ $pendingPost->submitted_at?->diffForHumans() }}</span>
                                 </div>
                                 <h3 class="text-lg font-bold text-slate-900 dark:text-white">
                                     <a href="{{ route('posts.show', $pendingPost) }}" class="hover:text-blue-600">{{ $pendingPost->title }}</a>
@@ -211,7 +211,7 @@
                                 <td class="px-5 py-4 text-xs font-medium">{{ $item->category->name }}</td>
                                 <td class="px-5 py-4 text-xs">
                                     <div class="font-bold text-slate-900 dark:text-white">{{ $item->author->name }}</div>
-                                    <div class="text-slate-400 tabular-nums-mono">{{ $item->updated_at->translatedFormat('d M Y, H:i') }}</div>
+                                    <div class="text-slate-500 dark:text-slate-400 tabular-nums-mono">{{ $item->updated_at->translatedFormat('d M Y, H:i') }}</div>
                                 </td>
                                 <td class="px-5 py-4">
                                     <span class="px-2.5 py-1 rounded-full text-xs font-bold {{ $item->status === 'published' ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-300' : ($item->status === 'needs_revision' ? 'bg-red-100 text-red-800 dark:bg-red-900/50 dark:text-red-300' : ($item->status === 'pending_review' ? 'bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-200' : 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300')) }}">
@@ -309,7 +309,7 @@
                                 <div class="absolute w-2.5 h-2.5 bg-blue-600 rounded-full mt-1 -start-1.5 border border-white dark:border-gray-900"></div>
                                 <div class="flex items-center justify-between gap-2">
                                     <strong class="text-slate-900 dark:text-white">{{ $rev->actor->name }}</strong>
-                                    <span class="tabular-nums-mono text-slate-400">{{ $rev->created_at->diffForHumans() }}</span>
+                                    <span class="tabular-nums-mono text-slate-500 dark:text-slate-400">{{ $rev->created_at->diffForHumans() }}</span>
                                 </div>
                                 <p class="text-slate-600 dark:text-slate-300 mt-0.5">
                                     Mengubah <em>"{{ \Illuminate\Support\Str::limit($rev->post->title ?? 'Artikel', 44) }}"</em> ke <strong class="text-blue-600 dark:text-blue-400">{{ $rev->to_status }}</strong>
@@ -335,7 +335,7 @@
                                 <div class="py-2 flex items-center justify-between gap-2">
                                     <div>
                                         <span class="font-bold text-slate-800 dark:text-slate-200">{{ $cat->name }}</span>
-                                        <span class="text-slate-400 tabular-nums-mono">({{ $cat->posts_count }})</span>
+                                        <span class="text-slate-500 dark:text-slate-400 tabular-nums-mono">({{ $cat->posts_count }})</span>
                                     </div>
                                     @if ($cat->posts_count === 0)
                                         <form method="POST" action="{{ route('editorial.categories.destroy', $cat) }}">

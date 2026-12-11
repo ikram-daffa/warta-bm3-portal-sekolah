@@ -196,7 +196,7 @@
                                         <span class="text-slate-500 dark:text-slate-400">({{ $comment->user->unit ?? $comment->user->roleLabel() }})</span>
                                     </div>
                                     <div class="flex items-center gap-3">
-                                        <span class="text-slate-400 tabular-nums-mono">{{ $comment->created_at->diffForHumans() }}</span>
+                                        <span class="text-slate-500 dark:text-slate-400 tabular-nums-mono">{{ $comment->created_at->diffForHumans() }}</span>
                                         @auth
                                             @if (auth()->user()->isAdmin() || auth()->id() === $comment->user_id)
                                                 <form method="POST" action="{{ route('comments.destroy', $comment) }}">
@@ -237,7 +237,7 @@
                                     <h3 class="text-sm font-bold text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 line-clamp-2 leading-snug">
                                         {{ $related->title }}
                                     </h3>
-                                    <span class="text-xs text-slate-400 tabular-nums-mono block">{{ $related->reading_time_minutes }} mnt baca</span>
+                                    <span class="text-xs text-slate-500 dark:text-slate-400 tabular-nums-mono block">{{ $related->reading_time_minutes }} mnt baca</span>
                                 </div>
                             </a>
                         @endforeach

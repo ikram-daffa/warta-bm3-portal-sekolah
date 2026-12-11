@@ -234,7 +234,7 @@
                                 <span class="text-xs text-slate-500 dark:text-slate-400">
                                     {{ $bulletin->audienceLabel() }}
                                 </span>
-                                <span class="text-xs tabular-nums-mono text-slate-400 dark:text-slate-500 ms-auto">
+                                <span class="text-xs tabular-nums-mono text-slate-500 dark:text-slate-400 ms-auto">
                                     {{ $bulletin->published_at?->translatedFormat('d M Y') }}
                                 </span>
                             </div>
@@ -303,7 +303,7 @@
             </div>
 
             <!-- Uiverse Pill Tabs for Categories & Audience -->
-            <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="pt-3 border-t border-slate-100 dark:border-slate-800 space-y-2.5">
                 <div class="flex flex-wrap items-center gap-2">
                     <button
                         type="button"
@@ -330,8 +330,9 @@
                     @endforeach
                 </div>
 
-                <div class="flex flex-wrap items-center gap-1.5">
-                    @foreach (['all' => 'Semua', 'students' => 'Siswa', 'teachers' => 'Guru', 'parents' => 'Wali Murid'] as $audKey => $audName)
+                <div class="flex flex-wrap items-center gap-2">
+                    <span class="text-xs font-semibold text-slate-500 dark:text-slate-400 mr-1">Sasaran pembaca:</span>
+                    @foreach (['all' => 'Semua Warga', 'students' => 'Siswa', 'teachers' => 'Guru & Staf', 'parents' => 'Wali Murid'] as $audKey => $audName)
                         <button
                             type="button"
                             data-filter-set

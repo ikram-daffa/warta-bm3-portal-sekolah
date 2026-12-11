@@ -167,7 +167,7 @@
                                     @if ($rev->note)
                                         <div class="text-slate-600 dark:text-slate-400">{{ $rev->note }}</div>
                                     @endif
-                                    <div class="text-slate-400 tabular-nums-mono">{{ $rev->created_at->translatedFormat('d M Y, H:i') }}</div>
+                                    <div class="text-slate-500 dark:text-slate-400 tabular-nums-mono">{{ $rev->created_at->translatedFormat('d M Y, H:i') }}</div>
                                 </div>
                             @endforeach
                         </div>

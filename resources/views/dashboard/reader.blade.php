@@ -29,7 +29,7 @@
                             <a href="{{ route('posts.show', $post) }}" class="block font-bold text-slate-900 dark:text-white hover:text-blue-600">
                                 {{ $post->title }}
                             </a>
-                            <div class="text-xs text-slate-400 tabular-nums-mono">
+                            <div class="text-xs text-slate-500 dark:text-slate-400 tabular-nums-mono">
                                 {{ $post->published_at?->translatedFormat('d M Y') }} · {{ $post->reading_time_minutes }} mnt baca
                             </div>
                         </div>

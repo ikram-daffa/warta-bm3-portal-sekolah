@@ -27,7 +27,7 @@
                         <div class="p-5 space-y-2.5">
                             <div class="flex items-center justify-between text-xs">
                                 <span class="px-2.5 py-0.5 rounded-full font-bold bg-blue-100 text-blue-800 dark:bg-blue-900/60 dark:text-blue-200">{{ $post->category->name }}</span>
-                                <span class="tabular-nums-mono text-slate-400">{{ $post->published_at?->translatedFormat('d M Y') }}</span>
+                                <span class="tabular-nums-mono text-slate-500 dark:text-slate-400">{{ $post->published_at?->translatedFormat('d M Y') }}</span>
                             </div>
                             <h2 class="text-lg font-bold text-slate-900 dark:text-white leading-snug">
                                 <a href="{{ route('posts.show', $post) }}" class="hover:text-blue-600">{{ $post->title }}</a>

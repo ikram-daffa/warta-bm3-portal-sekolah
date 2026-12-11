@@ -242,6 +242,19 @@
                                 <a href="{{ route('register') }}" class="uiv-btn-primary text-xs py-2 px-3 w-1/2 justify-center">Daftar</a>
                             </li>
                         @endauth
+                        <li class="sm:hidden pt-2.5 mt-2 border-t border-slate-200 dark:border-slate-800 space-y-1.5">
+                            <span class="block px-1 text-xs text-slate-500 dark:text-slate-400">Lensa Pembaca:</span>
+                            <div class="flex flex-wrap gap-1.5">
+                                @foreach ($audienceLabels as $lensKey => $lensLabel)
+                                    <a
+                                        href="{{ route($audienceTargetRoute, array_filter(['audiens' => $lensKey === 'all' ? null : $lensKey, 'kategori' => request()->query('kategori')])) }}"
+                                        class="uiv-pill text-xs py-1 px-2.5 {{ $activeAudience === $lensKey ? 'is-active' : '' }}"
+                                    >
+                                        {{ $lensLabel }}
+                                    </a>
+                                @endforeach
+                            </div>
+                        </li>
                     </ul>
                 </div>
             </div>
@@ -296,7 +309,7 @@
                     <p class="text-sm text-slate-600 dark:text-slate-400 max-w-md leading-relaxed">
                         Portal informasi satu pintu, meja redaksi jurnalisme siswa berjenjang, dan kalender agenda kegiatan interaktif SMK Bina Mandiri Multimedia.
                     </p>
-                    <p class="text-xs text-slate-500 dark:text-slate-500">
+                    <p class="text-xs text-slate-500 dark:text-slate-400">
                         Modul A Lomba Web Development Kelas 11 &amp; 12 PPLG. Konten awal merupakan data simulasi portal sekolah.
                     </p>
                 </div>
