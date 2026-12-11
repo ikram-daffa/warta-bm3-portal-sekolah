@@ -1,0 +1,39 @@
+{
+  "public/fonts/archivo-latin.woff2": {
+    "file": "assets/archivo-latin-BEIDiHaE.woff2",
+    "src": "public/fonts/archivo-latin.woff2"
+  },
+  "public/fonts/jetbrains-mono-latin.woff2": {
+    "file": "assets/jetbrains-mono-latin-Db4Uuiha.woff2",
+    "src": "public/fonts/jetbrains-mono-latin.woff2"
+  },
+  "public/fonts/literata-italic-latin.woff2": {
+    "file": "assets/literata-italic-latin-DSImpybi.woff2",
+    "src": "public/fonts/literata-italic-latin.woff2"
+  },
+  "public/fonts/literata-latin.woff2": {
+    "file": "assets/literata-latin-COBq-Zn3.woff2",
+    "src": "public/fonts/literata-latin.woff2"
+  },
+  "resources/css/app.css": {
+    "file": "assets/app-BdZ4QTvG.css",
+    "name": "app",
+    "names": [
+      "app.css"
+    ],
+    "src": "resources/css/app.css",
+    "isEntry": true,
+    "assets": [
+      "assets/literata-latin-COBq-Zn3.woff2",
+      "assets/literata-italic-latin-DSImpybi.woff2",
+      "assets/archivo-latin-BEIDiHaE.woff2",
+      "assets/jetbrains-mono-latin-Db4Uuiha.woff2"
+    ]
+  },
+  "resources/js/app.js": {
+    "file": "assets/app-f3wevBZa.js",
+    "name": "app",
+    "src": "resources/js/app.js",
+    "isEntry": true
+  }
+}

@@ -1,0 +1,126 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-11T19:45:00+07:00",
+  "title": "Design System: Warta BM3",
+  "extensions": {
+    "colorMeta": {
+      "vermilion-press": {
+        "role": "primary",
+        "displayName": "Vermilion Press",
+        "canonical": "#b93822",
+        "tonalRamp": ["#350d06", "#58160b", "#7a2011", "#942917", "#b93822", "#d8644f", "#eba89b", "#f5e4df"]
+      },
+      "academic-forest": {
+        "role": "secondary",
+        "displayName": "Academic Forest",
+        "canonical": "#1f5e43",
+        "tonalRamp": ["#0a2318", "#123827", "#194b35", "#1f5e43", "#2f7d5c", "#57a382", "#9fd0ba", "#dfeee6"]
+      },
+      "curation-amber": {
+        "role": "tertiary",
+        "displayName": "Curation Amber",
+        "canonical": "#8c5210",
+        "tonalRamp": ["#2c1803", "#4b2a06", "#6b3d0b", "#8c5210", "#b26f22", "#d49852", "#e8c699", "#f5ead8"]
+      },
+      "newsprint-paper": {
+        "role": "neutral",
+        "displayName": "Newsprint Paper",
+        "canonical": "#f6f3ec",
+        "tonalRamp": ["#161514", "#302d29", "#524d46", "#787167", "#a59e92", "#cfc8bc", "#ece7dc", "#f6f3ec"]
+      },
+      "carbon-ink": {
+        "role": "neutral",
+        "displayName": "Carbon Ink",
+        "canonical": "#161514",
+        "tonalRamp": ["#161514", "#282623", "#433f39", "#655f56", "#8d867b", "#b7b0a4", "#ded8cd", "#fdfbf7"]
+      }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display Serif", "purpose": "Judul berita utama halaman depan dan tajuk artikel penuh." },
+      "headline": { "displayName": "Section Headline", "purpose": "Kepala seksi utama beranda, kalender, dan meja redaksi." },
+      "title": { "displayName": "Story Title", "purpose": "Judul kartu arsip berita dan agenda." },
+      "body": { "displayName": "UI & Editorial Body", "purpose": "Navigasi, kontrol formulir, dan pengantar." },
+      "label": { "displayName": "Sentence-Case Tag", "purpose": "Lencana rubrik, sasaran pembaca, dan kepala tabel." }
+    },
+    "shadows": [
+      { "name": "press-lift", "value": "0 8px 24px -6px rgba(22, 21, 20, 0.08)", "purpose": "Elevasi halus saat kursor menyentuh tombol aksi utama." }
+    ],
+    "motion": [
+      { "name": "ease-press", "value": "cubic-bezier(0.22, 1, 0.36, 1)", "purpose": "Kurva respons taktil untuk tombol, filter, dan bilah progres." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Press Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Tombol aksi utama untuk membaca liputan utama, mengirim naskah, dan menerbitkan artikel.",
+      "html": "<button class=\"ds-btn-primary\">Baca liputan utama</button>",
+      "css": ".ds-btn-primary { background: #b93822; color: #fdfbf7; border: 1px solid #b93822; border-radius: 3px; padding: 10px 20px; font-family: 'Archivo', sans-serif; font-size: 14.8px; font-weight: 600; cursor: pointer; transition: background-color 160ms cubic-bezier(0.22,1,0.36,1), transform 140ms cubic-bezier(0.22,1,0.36,1); } .ds-btn-primary:hover { background: #942917; transform: translateY(-1px); } .ds-btn-primary:focus-visible { outline: 2px solid #b93822; outline-offset: 2px; }"
+    },
+    {
+      "name": "Outline Editorial Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Tombol sekunder untuk unduhan .ics, pratinjau naskah, dan navigasi bulan kalender.",
+      "html": "<button class=\"ds-btn-outline\">Unduh .ics</button>",
+      "css": ".ds-btn-outline { background: #fdfbf7; color: #161514; border: 1px solid #d5cec2; border-radius: 3px; padding: 9px 16px; font-family: 'Archivo', sans-serif; font-size: 14px; font-weight: 500; cursor: pointer; transition: border-color 150ms cubic-bezier(0.22,1,0.36,1), background-color 150ms cubic-bezier(0.22,1,0.36,1); } .ds-btn-outline:hover { border-color: #161514; background: #ece7dc; } .ds-btn-outline:focus-visible { outline: 2px solid #b93822; outline-offset: 2px; }"
+    },
+    {
+      "name": "Rubrik Filter Chip",
+      "kind": "chip",
+      "refersTo": "chip-filter",
+      "description": "Tombol saringan rubrik dan sasaran pembaca tanpa reload halaman.",
+      "html": "<button class=\"ds-chip\" aria-pressed=\"true\">Prestasi &amp; Kompetisi (2)</button>",
+      "css": ".ds-chip { background: #161514; color: #f6f3ec; border: 1px solid #161514; border-radius: 3px; padding: 7px 14px; font-family: 'Archivo', sans-serif; font-size: 14px; font-weight: 500; cursor: pointer; } .ds-chip:focus-visible { outline: 2px solid #b93822; outline-offset: 2px; }"
+    },
+    {
+      "name": "Editorial Search Input",
+      "kind": "input",
+      "refersTo": "button-outline",
+      "description": "Kolom pencarian instan berita dan edaran sekolah.",
+      "html": "<input class=\"ds-input\" type=\"search\" placeholder=\"Cari berita, lomba, PKL, atau edaran...\" />",
+      "css": ".ds-input { width: 100%; padding: 10px 14px; background: #fdfbf7; color: #161514; border: 1px solid #d5cec2; border-radius: 3px; font-family: 'Archivo', sans-serif; font-size: 15px; } .ds-input:hover { border-color: #433f39; } .ds-input:focus-visible { outline: 2px solid #b93822; outline-offset: 1px; border-color: #b93822; }"
+    },
+    {
+      "name": "Agenda Countdown Radar Card",
+      "kind": "custom",
+      "refersTo": "button-ink",
+      "description": "Panel hitung mundur waktu nyata menuju agenda sekolah terdekat.",
+      "html": "<div class=\"ds-radar\"><div class=\"ds-radar-title\">Presentasi Lomba Web Development PPLG</div><div class=\"ds-radar-grid\"><div><strong>09</strong><span>Hari</span></div><div><strong>12</strong><span>Jam</span></div><div><strong>40</strong><span>Menit</span></div><div><strong class=\"ds-accent\">18</strong><span>Detik</span></div></div></div>",
+      "css": ".ds-radar { padding: 16px; border: 1px solid #161514; border-radius: 4px; background: #fdfbf7; font-family: 'Archivo', sans-serif; } .ds-radar-title { font-family: 'Literata', Georgia, serif; font-weight: 700; font-size: 17px; color: #161514; margin-bottom: 12px; } .ds-radar-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; text-align: center; padding: 8px; background: #ece7dc; border: 1px solid #d5cec2; border-radius: 3px; } .ds-radar-grid strong { display: block; font-family: 'JetBrains Mono', monospace; font-size: 20px; color: #161514; } .ds-radar-grid strong.ds-accent { color: #b93822; } .ds-radar-grid span { font-size: 11px; color: #655f56; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Living Campus Broadsheet",
+    "overview": "Warta BM3 memperlakukan portal informasi SMK Bina Mandiri Multimedia layaknya edisi harian surat kabar kampus modern yang hidup, berwibawa, dan mudah dipindai dalam hitungan detik. Tata letaknya bertumpu pada hirarki tajuk berwibawa, pemisahan garis kolom struktural nyata, serta kepadatan informasi yang tenang—menghadirkan berita utama redaksi siswa berdampingan langsung dengan radar hitung mundur agenda kegiatan sekolah.",
+    "keyCharacteristics": [
+      "Grid surat kabar asimetris dengan pembatas garis kolom tipis (1px) dan garis tajuk tegas (2px).",
+      "Kontras tinta cetak pekat di atas kertas hangat yang dilengkapi mode malam ruang cetak (data-theme=\"dark\").",
+      "Tipografi swahost (self-hosted WOFF2) yang memadukan ketajaman serif bacaan Literata, kejelasan UI Archivo, dan presisi angka tabular JetBrains Mono.",
+      "Ilustrasi sampul bergaya etsa garis dan sapuan tinta transparan (pen-and-ink line & translucent wash)."
+    ],
+    "rules": [
+      { "name": "The Press Signal Rule", "body": "Aksen Vermilion Press dibatasi hanya untuk tindakan primer, status darurat/sorotan, serta indikator interaktif aktif agar mata pembaca langsung tertuju pada informasi paling krusial.", "section": "colors" },
+      { "name": "The Warm Ink Rule", "body": "Seluruh teks sekunder dan garis pemisah wajib mewarisi rona hangat kertas-tinta; abu-abu netral kebiruan dilarang di permukaan terang maupun gelap.", "section": "colors" },
+      { "name": "The Sentence-Case Tag Rule", "body": "Seluruh lencana rubrik, kepala tabel, dan tautan navigasi ditulis dalam huruf kalimat (sentence case) tanpa perenggangan huruf kapital berlebih.", "section": "typography" },
+      { "name": "The Tabular Time Rule", "body": "Penghitung mundur detik-demi-detik, tanggal kalender, dan jumlah kunjungan wajib memakai JetBrains Mono dengan font-variant-numeric: tabular-nums agar tata letak tidak bergeser saat angka berubah.", "section": "typography" },
+      { "name": "The Flat-At-Rest Rule", "body": "Seluruh panel berita, kotak agenda, dan tabel dasbor tampil rata dengan bingkai 1px saat diam; bayangan hanya hadir sebagai respons interaksi tombol.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do gunakan variabel token :root (--color-*, --font-*) untuk seluruh warna dan jenis huruf di setiap komponen.",
+      "Do batasi panjang baris bacaan artikel penuh menggunakan max-width: 68ch dengan kontrol skala ukuran teks (A-, Normal, A+).",
+      "Do gunakan hanya properti transform, opacity, dan warna eksplisit pada transisi interaktif disertai dukungan prefers-reduced-motion: reduce."
+    ],
+    "donts": [
+      "Don't menggunakan transition: all atau menganimasikan width, height, top, maupun left (bilah progres baca wajib memakai transform: scaleX()).",
+      "Don't menambahkan label huruf kapital berjarak lebar (eyebrow/kicker), tanda titik tengah pemisah metadata, panah menempel pada teks tautan, atau emoji sebagai ikon.",
+      "Don't menumpuk kartu di dalam kartu atau menerapkan gradasi warna dekoratif pada latar maupun teks."
+    ]
+  }
+}

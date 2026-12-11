@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" fill="none">
+  <defs>
+    <pattern id="vert-hatch" width="7" height="7" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="7" stroke="#161514" stroke-width="1" stroke-opacity="0.24"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="720" fill="#F4EFE6"/>
+  <rect x="36" y="36" width="1128" height="648" stroke="#161514" stroke-width="2"/>
+
+  <!-- Emerald & Vermilion ink wash -->
+  <rect x="190" y="138" width="840" height="440" fill="#1F5E43" fill-opacity="0.13"/>
+
+  <!-- Calendar Ledger & Official Academic Bulletin -->
+  <rect x="160" y="116" width="880" height="488" fill="#FDFBF7" stroke="#161514" stroke-width="2.4"/>
+  <rect x="160" y="116" width="880" height="76" fill="#161514"/>
+  <circle cx="236" cy="154" r="14" fill="#F4EFE6"/>
+  <circle cx="964" cy="154" r="14" fill="#F4EFE6"/>
+
+  <!-- Calendar Grid Plates -->
+  <g stroke="#161514" stroke-width="1.8">
+    <rect x="208" y="232" width="180" height="140" fill="#FDFBF7"/>
+    <rect x="412" y="232" width="180" height="140" fill="url(#vert-hatch)"/>
+    <rect x="616" y="232" width="180" height="140" fill="#FDFBF7"/>
+    <rect x="820" y="232" width="172" height="140" fill="#B93822" fill-opacity="0.24"/>
+
+    <rect x="208" y="396" width="180" height="156" fill="#1F5E43" fill-opacity="0.2"/>
+    <rect x="412" y="396" width="180" height="156" fill="#FDFBF7"/>
+    <rect x="616" y="396" width="376" height="156" fill="url(#vert-hatch)"/>
+  </g>
+
+  <!-- Highlighted Exam/Event Checkmarks & Rules -->
+  <path d="M868 298 L896 326 L952 268" stroke="#B93822" stroke-width="5" stroke-linecap="square"/>
+  <line x1="236" y1="268" x2="340" y2="268" stroke="#161514" stroke-width="3"/>
+  <line x1="236" y1="296" x2="312" y2="296" stroke="#161514" stroke-width="1.8"/>
+  <line x1="646" y1="442" x2="940" y2="442" stroke="#161514" stroke-width="3"/>
+  <line x1="646" y1="476" x2="888" y2="476" stroke="#161514" stroke-width="2"/>
+  <line x1="646" y1="508" x2="824" y2="508" stroke="#161514" stroke-width="2"/>
+</svg>
