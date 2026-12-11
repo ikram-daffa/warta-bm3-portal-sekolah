@@ -2,6 +2,9 @@
 
 Aplikasi **Modul A — Portal Berita dan Agenda Sekolah** berbasis **Laravel 13**, dirancang untuk Lomba Web Development Kelas 11 & 12 PPLG SMK Bina Mandiri Multimedia.
 
+- **Live Demo (Vercel):** https://warta-bm3-portal.vercel.app
+- **Repositori Kode Sumber (GitHub):** https://github.com/ikram-daffa/warta-bm3-portal-sekolah
+
 ## Fitur Utama
 
 - **Edisi Harian Surat Kabar Kampus & Buletin Resmi:** Menampilkan berita utama, sematan edaran penting, serta radar hitung mundur agenda sekolah terdekat dalam satu tampilan terstruktur.
