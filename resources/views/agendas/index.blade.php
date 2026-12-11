@@ -142,7 +142,7 @@
                             class="min-h-24 sm:min-h-28 p-2 border-r border-b border-rule text-left flex flex-col justify-between transition-colors cursor-pointer hover:bg-surface-muted/60 {{ $cell['isCurrentMonth'] ? 'bg-surface' : 'bg-surface-muted/25 opacity-60' }} {{ $cell['isToday'] ? 'bg-accent-soft/40' : '' }}"
                         >
                             <div class="flex items-center justify-between w-full">
-                                <span class="tabular-nums-mono text-xs font-bold {{ $cell['isToday'] ? 'px-1.5 py-0.5 rounded-[2px] bg-accent text-white' : 'text-ink' }}">
+                                <span class="tabular-nums-mono text-xs font-bold {{ $cell['isToday'] ? 'px-1.5 py-0.5 rounded-[2px] bg-accent text-on-accent' : 'text-ink' }}">
                                     {{ $cell['dayNumber'] }}
                                 </span>
                                 @if ($hasEvents)
@@ -172,8 +172,7 @@
             <!-- Interactive Day Inspector Panel (4 cols) -->
             <aside id="calendar-day-inspector" class="lg:col-span-4 p-5 rounded-[4px] border border-rule-strong bg-surface space-y-3">
                 <div class="pb-3 border-b border-rule">
-                    <div class="text-xs text-ink-muted">Rincian Tanggal Terpilih</div>
-                    <h2 data-inspector-date class="font-editorial text-xl font-bold text-ink mt-0.5">
+                    <h2 data-inspector-date class="font-editorial text-xl font-bold text-ink">
                         @if ($featuredCountdownAgenda)
                             {{ $featuredCountdownAgenda->starts_at->translatedFormat('l, d F Y') }}
                         @else

@@ -192,29 +192,28 @@
 
     <!-- SECOND SECTION: Instant Filterable Newsroom Feed (No Full Page Reload) -->
     <section class="broadsheet-shell pt-10" aria-labelledby="newsroom-stream-heading">
-        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-5 border-b border-rule">
-            <div>
-                <h2 id="newsroom-stream-heading" class="font-editorial text-2xl font-bold text-ink">
-                    Ruang Berita &amp; Buletin Warga Sekolah
-                </h2>
-                <p class="text-sm text-ink-secondary mt-1">
-                    Saring cepat berdasarkan rubrik, sasaran pembaca, atau kata kunci tanpa memuat ulang halaman.
-                </p>
-            </div>
+        <form
+            method="GET"
+            action="{{ route('home') }}"
+            data-live-filter
+            data-live-target="home-news-stream"
+            class="space-y-4"
+        >
+            <input type="hidden" name="kategori" value="{{ $selectedCategory }}">
+            <input type="hidden" name="audiens" value="{{ $selectedAudience }}">
 
-            <!-- Live Search & Filter Form -->
-            <form
-                method="GET"
-                action="{{ route('home') }}"
-                data-live-filter
-                data-live-target="home-news-stream"
-                class="w-full lg:w-auto space-y-3"
-            >
-                <input type="hidden" name="kategori" value="{{ $selectedCategory }}">
-                <input type="hidden" name="audiens" value="{{ $selectedAudience }}">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-5 border-b border-rule">
+                <div>
+                    <h2 id="newsroom-stream-heading" class="font-editorial text-2xl font-bold text-ink">
+                        Ruang Berita &amp; Buletin Warga Sekolah
+                    </h2>
+                    <p class="text-sm text-ink-secondary mt-1">
+                        Saring cepat berdasarkan rubrik, sasaran pembaca, atau kata kunci tanpa memuat ulang halaman.
+                    </p>
+                </div>
 
-                <div class="flex flex-col sm:flex-row gap-2">
-                    <div class="relative grow sm:min-w-72">
+                <div class="w-full lg:w-auto flex flex-col sm:flex-row gap-2">
+                    <div class="grow sm:w-96">
                         <label for="home-search-input" class="sr-only">Cari judul atau topik berita</label>
                         <input
                             id="home-search-input"
@@ -222,69 +221,58 @@
                             name="q"
                             value="{{ $searchQuery }}"
                             placeholder="Cari berita, lomba, PKL, atau edaran..."
-                            class="editorial-input pr-9"
+                            class="editorial-input"
                         >
                     </div>
                     <noscript>
                         <button type="submit" class="btn-press-ink">Terapkan</button>
                     </noscript>
                 </div>
-            </form>
-        </div>
+            </div>
 
-        <!-- Category & Audience Interactive Filter Bars linked to the same form -->
-        <form
-            method="GET"
-            action="{{ route('home') }}"
-            data-live-filter
-            data-live-target="home-news-stream"
-            class="py-4 border-b border-rule space-y-3"
-        >
-            <input type="hidden" name="q" value="{{ $searchQuery }}">
-            <input type="hidden" name="kategori" value="{{ $selectedCategory }}">
-            <input type="hidden" name="audiens" value="{{ $selectedAudience }}">
-
-            <div class="flex flex-wrap items-center gap-2">
-                <span class="text-xs font-semibold text-ink-muted mr-1">Rubrik:</span>
-                <button
-                    type="button"
-                    data-filter-set
-                    data-filter-field="kategori"
-                    data-filter-value=""
-                    aria-pressed="{{ $selectedCategory === '' ? 'true' : 'false' }}"
-                    class="filter-pill {{ $selectedCategory === '' ? 'is-active' : '' }}"
-                >
-                    Semua Rubrik
-                </button>
-                @foreach ($categories as $category)
+            <div class="pb-4 border-b border-rule space-y-3">
+                <div class="flex flex-wrap items-center gap-2">
+                    <span class="text-xs font-semibold text-ink-muted mr-1">Rubrik:</span>
                     <button
                         type="button"
                         data-filter-set
                         data-filter-field="kategori"
-                        data-filter-value="{{ $category->slug }}"
-                        aria-pressed="{{ $selectedCategory === $category->slug ? 'true' : 'false' }}"
-                        class="filter-pill {{ $selectedCategory === $category->slug ? 'is-active' : '' }}"
+                        data-filter-value=""
+                        aria-pressed="{{ $selectedCategory === '' ? 'true' : 'false' }}"
+                        class="filter-pill {{ $selectedCategory === '' ? 'is-active' : '' }}"
                     >
-                        <span>{{ $category->name }}</span>
-                        <span class="tabular-nums-mono text-xs opacity-75">({{ $category->published_posts_count }})</span>
+                        Semua Rubrik
                     </button>
-                @endforeach
-            </div>
+                    @foreach ($categories as $category)
+                        <button
+                            type="button"
+                            data-filter-set
+                            data-filter-field="kategori"
+                            data-filter-value="{{ $category->slug }}"
+                            aria-pressed="{{ $selectedCategory === $category->slug ? 'true' : 'false' }}"
+                            class="filter-pill {{ $selectedCategory === $category->slug ? 'is-active' : '' }}"
+                        >
+                            <span>{{ $category->name }}</span>
+                            <span class="tabular-nums-mono text-xs opacity-75">({{ $category->published_posts_count }})</span>
+                        </button>
+                    @endforeach
+                </div>
 
-            <div class="flex flex-wrap items-center gap-2">
-                <span class="text-xs font-semibold text-ink-muted mr-1">Sasaran pembaca:</span>
-                @foreach (['all' => 'Semua Warga', 'students' => 'Siswa', 'teachers' => 'Guru & Staf', 'parents' => 'Orang Tua / Wali'] as $audKey => $audName)
-                    <button
-                        type="button"
-                        data-filter-set
-                        data-filter-field="audiens"
-                        data-filter-value="{{ $audKey }}"
-                        aria-pressed="{{ $selectedAudience === $audKey ? 'true' : 'false' }}"
-                        class="filter-pill text-xs py-1 px-2.5 {{ $selectedAudience === $audKey ? 'is-active' : '' }}"
-                    >
-                        {{ $audName }}
-                    </button>
-                @endforeach
+                <div class="flex flex-wrap items-center gap-2">
+                    <span class="text-xs font-semibold text-ink-muted mr-1">Sasaran pembaca:</span>
+                    @foreach (['all' => 'Semua Warga', 'students' => 'Siswa', 'teachers' => 'Guru & Staf', 'parents' => 'Orang Tua / Wali'] as $audKey => $audName)
+                        <button
+                            type="button"
+                            data-filter-set
+                            data-filter-field="audiens"
+                            data-filter-value="{{ $audKey }}"
+                            aria-pressed="{{ $selectedAudience === $audKey ? 'true' : 'false' }}"
+                            class="filter-pill text-xs py-1 px-2.5 {{ $selectedAudience === $audKey ? 'is-active' : '' }}"
+                        >
+                            {{ $audName }}
+                        </button>
+                    @endforeach
+                </div>
             </div>
         </form>
 

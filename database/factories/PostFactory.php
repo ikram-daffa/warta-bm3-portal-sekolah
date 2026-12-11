@@ -31,7 +31,7 @@ class PostFactory extends Factory
             'slug' => Str::slug($title).'-'.fake()->unique()->numberBetween(100, 9999),
             'excerpt' => fake()->sentence(18),
             'body' => $paragraphs,
-            'cover_image' => '/images/covers/pplg-competition.svg',
+            'cover_image' => '/images/covers/pplg-competition.jpg',
             'cover_caption' => 'Dokumentasi simulasi redaksi SMK Bina Mandiri Multimedia.',
             'status' => Post::STATUS_PUBLISHED,
             'target_audience' => 'all',

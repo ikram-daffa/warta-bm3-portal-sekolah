@@ -129,8 +129,8 @@ class DatabaseSeeder extends Seeder
 <blockquote>Keberhasilan proyek tidak semata diukur dari tampilan antarmuka, melainkan dari kelengkapan alur kerja, kesiapan eksekusi lokal, kerapian basis data, serta kemampuan peserta menjelaskan keputusan teknis di balik kodenya.</blockquote>
 <h2>Persiapan Berkas & Demonstrasi 21 Desember 2026</h2>
 <p>Seluruh tautan repositori kode sumber wajib dapat diakses oleh juri lengkap dengan petunjuk instalasi lokal, daftar akun uji, skema ERD basis data, serta diagram alur sistem. Puncak presentasi dan demonstrasi langsung dijadwalkan berlangsung pada Senin, 21 Desember 2026.</p>',
-                'cover_image' => '/images/covers/pplg-competition.svg',
-                'cover_caption' => 'Ilustrasi meja arsitektur perangkat lunak kompetisi tiga modul PPLG SMK Bina Mandiri Multimedia (Data simulasi portal lomba).',
+                'cover_image' => '/images/covers/pplg-competition.jpg',
+                'cover_caption' => 'Kolaborasi siswa PPLG merancang arsitektur aplikasi web tiga modul di laboratorium komputer (Foto ilustrasi simulasi portal lomba).',
                 'status' => Post::STATUS_PUBLISHED,
                 'target_audience' => 'students',
                 'is_featured' => true,
@@ -156,8 +156,8 @@ class DatabaseSeeder extends Seeder
 <li>Melampirkan berkas perancangan berupa Entity Relationship Diagram (ERD) dan Flowchart alur kerja utama aplikasi.</li>
 </ul>
 <p>Peserta diimbau melakukan uji coba mandiri pada perangkat presentasi minimal sehari sebelum jadwal demonstrasi tanggal 21 Desember 2026 agar proses penilaian berjalan tepat waktu dan tertib.</p>',
-                'cover_image' => '/images/covers/academic-schedule.svg',
-                'cover_caption' => 'Ringkasan daftar periksa teknis peserta demonstrasi proyek akhir semester.',
+                'cover_image' => '/images/covers/academic-edaran.jpg',
+                'cover_caption' => 'Berkas edaran teknis dan penjadwalan demonstrasi proyek akhir semester (Foto ilustrasi simulasi redaksi).',
                 'status' => Post::STATUS_PUBLISHED,
                 'target_audience' => 'all',
                 'is_featured' => false,
@@ -178,8 +178,8 @@ class DatabaseSeeder extends Seeder
 <h2>Sinergi Teknis di Balik Layar</h2>
 <p>Tim siswa PPLG menyiapkan aplikasi web layanan kampus dan purwarupa gim edukasi, sementara rekan-rekan Desain Komunikasi Visual (DKV) merancang identitas visual pameran serta tata letak katalog cetak. Di sisi infrastruktur, siswa TJKT membangun jaringan lokal khusus server demonstrasi agar pengunjung dapat mencoba aplikasi langsung lewat ponsel masing-masing tanpa hambatan kuota.</p>
 <p>Seluruh rangkaian presentasi panggung direkam dan disiarkan melalui kanal internal oleh tim produksi Broadcasting dan Perfilman (BCF), menghadirkan standar dokumentasi acara layaknya ruang siar profesional.</p>',
-                'cover_image' => '/images/covers/multimedia-showcase.svg',
-                'cover_caption' => 'Ilustrasi panggung pameran kolaborasi proyek empat jurusan SMK Bina Mandiri Multimedia.',
+                'cover_image' => '/images/covers/multimedia-showcase.jpg',
+                'cover_caption' => 'Persiapan ruang pamer kolaborasi proyek empat jurusan SMK Bina Mandiri Multimedia (Foto ilustrasi simulasi redaksi).',
                 'status' => Post::STATUS_PUBLISHED,
                 'target_audience' => 'all',
                 'is_featured' => false,
@@ -200,8 +200,8 @@ class DatabaseSeeder extends Seeder
 <h2>Alur Tulis, Tinjau, dan Terbit</h2>
 <p>Melalui sistem meja redaksi Warta BM3, setiap pengurus OSIS dan koordinator ekstrakurikuler memiliki akses sebagai redaktur untuk menyusun draf berita lengkap dengan ringkasan, kategori rubrik, serta sasaran pembaca. Naskah yang diajukan otomatis masuk ke antrean kurasi pembina untuk diperiksa kelengkapan fakta dan bahasanya.</p>
 <p>Apabila terdapat data waktu atau lokasi yang belum rinci, pembina dapat mengembalikan draf dengan catatan revisi terstruktur yang langsung terlihat di dasbor penulis tanpa perlu bertukar berkas terpisah.</p>',
-                'cover_image' => '/images/covers/osis-press.svg',
-                'cover_caption' => 'Skema kerja redaksi jurnalisme siswa bersama pembina humas sekolah.',
+                'cover_image' => '/images/covers/osis-newsroom.jpg',
+                'cover_caption' => 'Rapat penyuntingan naskah redaksi jurnalisme siswa bersama tim dokumentasi (Foto ilustrasi simulasi redaksi).',
                 'status' => Post::STATUS_PUBLISHED,
                 'target_audience' => 'all',
                 'is_featured' => false,
@@ -225,8 +225,8 @@ class DatabaseSeeder extends Seeder
 <li><strong>Sesi Siang (10.30 – 12.30 WIB):</strong> Orang tua/wali siswa Kelas XI TJKT &amp; BCF serta seluruh Kelas XII.</li>
 </ul>
 <p>Bapak/Ibu dapat menyimpan jadwal ini langsung ke kalender ponsel melalui halaman Agenda Sekolah agar memperoleh pengingat otomatis sehari sebelum acara.</p>',
-                'cover_image' => '/images/covers/academic-schedule.svg',
-                'cover_caption' => 'Informasi pembagian sesi konsultasi akademik orang tua dan wali kelas.',
+                'cover_image' => '/images/covers/parent-rapor.jpg',
+                'cover_caption' => 'Penataan ruang kelas untuk sesi konsultasi akademik orang tua dan wali kelas (Foto ilustrasi simulasi redaksi).',
                 'status' => Post::STATUS_PUBLISHED,
                 'target_audience' => 'parents',
                 'is_featured' => false,
@@ -245,8 +245,8 @@ class DatabaseSeeder extends Seeder
                 'excerpt' => 'Hubungan Industri BM3 membekali siswa dengan kebiasaan dokumentasi proyek, pengelolaan versi kode, serta disiplin komunikasi kerja.',
                 'body' => '<p>Kesiapan teknis di ruang praktik perlu diimbangi dengan kerapian dokumentasi ketika siswa terjun ke lingkungan kerja profesional. Dalam sesi pembekalan Praktik Kerja Lapangan (PKL) pekan ini, tim Hubungan Industri menekankan pentingnya portofolio yang dapat diverifikasi secara langsung.</p>
 <p>Bagi siswa rumpun teknologi informasi dan kreatif, kerapian struktur repositori GitHub, kejelasan berkas dokumentasi proyek, serta ketepatan waktu pelaporan progres harian menjadi pembeda utama saat proses penempatan di mitra industri.</p>',
-                'cover_image' => '/images/covers/industry-pkl.svg',
-                'cover_caption' => 'Pembekalan kesiapan portofolio digital dan budaya kerja industri.',
+                'cover_image' => '/images/covers/industry-pkl.jpg',
+                'cover_caption' => 'Sesi pembekalan kesiapan portofolio digital dan budaya kerja industri siswa kelas 12 (Foto ilustrasi simulasi redaksi).',
                 'status' => Post::STATUS_PUBLISHED,
                 'target_audience' => 'students',
                 'is_featured' => false,
@@ -265,7 +265,7 @@ class DatabaseSeeder extends Seeder
                 'excerpt' => 'OSIS menyiapkan tiga cabang kompetisi persahabatan pasca-ujian untuk mempererat kekompakan siswa kelas 10 hingga kelas 12.',
                 'body' => '<p>Setelah merampungkan rangkaian penilaian akhir semester, pengurus OSIS SMK Bina Mandiri Multimedia telah menyusun bagan pertandingan Pekan Classmeet yang menggabungkan olahraga lapangan dan tantangan kreatif khas sekolah multimedia.</p>
 <p>Selain turnamen futsal antarkelas di lapangan utama, tahun ini panitia menambahkan cabang <em>Speed Poster Challenge</em> selama 90 menit serta kuis cepat pemecahan masalah algoritma bagi perwakilan kelas.</p>',
-                'cover_image' => '/images/covers/osis-press.svg',
+                'cover_image' => '/images/covers/osis-newsroom.jpg',
                 'cover_caption' => 'Draf naskah OSIS yang siap ditinjau oleh pembina di Meja Redaksi.',
                 'status' => Post::STATUS_PENDING,
                 'target_audience' => 'students',
@@ -284,7 +284,7 @@ class DatabaseSeeder extends Seeder
                 'title' => 'Tata Cara Peminjaman Studio Kamera & Ruang Podcast BM3 untuk Proyek Ekstrakurikuler',
                 'excerpt' => 'Panduan alur reservasi alat dokumentasi dan ruang rekam suara bagi pengurus ekskul di luar jam praktikum.',
                 'body' => '<p>Untuk menjaga ketersediaan perangkat produksi bersama, peminjaman ruang podcast dan unit kamera dokumentasi sekolah kini wajib didaftarkan minimal dua hari kerja sebelum kegiatan berlangsung.</p>',
-                'cover_image' => '/images/covers/multimedia-showcase.svg',
+                'cover_image' => '/images/covers/multimedia-showcase.jpg',
                 'cover_caption' => 'Draf panduan penggunaan studio bersama.',
                 'status' => Post::STATUS_REVISION,
                 'revision_note' => 'Tolong lengkapi jam operasional peminjaman sore hari (15.30 - 17.00 WIB) dan sebutkan nama kepala laboratorium yang menandatangani formulir izin sebelum diterbitkan.',

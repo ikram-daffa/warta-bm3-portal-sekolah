@@ -116,6 +116,7 @@ html[data-theme='dark'] {
     --color-ink: var(--color-ink);
     --color-ink-secondary: var(--color-ink-secondary);
     --color-ink-muted: var(--color-ink-muted);
+    --color-on-accent: var(--color-on-accent);
     --color-rule: var(--color-rule);
     --color-rule-strong: var(--color-rule-strong);
     --color-accent: var(--color-accent);

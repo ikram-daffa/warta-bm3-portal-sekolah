@@ -20,11 +20,12 @@ class EditorialPostController extends Controller
     private function coverPresets(): array
     {
         return [
-            '/images/covers/pplg-competition.svg' => 'Ilustrasi Arsitektur & Kompetisi PPLG',
-            '/images/covers/academic-schedule.svg' => 'Ilustrasi Edaran & Jadwal Akademik',
-            '/images/covers/multimedia-showcase.svg' => 'Ilustrasi Panggung & Pameran Multimedia',
-            '/images/covers/osis-press.svg' => 'Ilustrasi Lembar Redaksi & Kegiatan OSIS',
-            '/images/covers/industry-pkl.svg' => 'Ilustrasi Kemitraan Industri & PKL',
+            '/images/covers/pplg-competition.jpg' => 'Foto Liputan Lab & Kompetisi PPLG',
+            '/images/covers/academic-edaran.jpg' => 'Foto Meja Edaran & Jadwal Akademik',
+            '/images/covers/multimedia-showcase.jpg' => 'Foto Pameran & Siaran Multimedia',
+            '/images/covers/osis-newsroom.jpg' => 'Foto Ruang Redaksi OSIS & Jurnalistik',
+            '/images/covers/parent-rapor.jpg' => 'Foto Ruang Konsultasi Rapor Orang Tua',
+            '/images/covers/industry-pkl.jpg' => 'Foto Lokakarya Industri & Persiapan PKL',
         ];
     }
 
@@ -35,7 +36,7 @@ class EditorialPostController extends Controller
         return view('dashboard.posts.form', [
             'post' => new Post([
                 'target_audience' => 'all',
-                'cover_image' => '/images/covers/osis-press.svg',
+                'cover_image' => '/images/covers/osis-newsroom.jpg',
             ]),
             'categories' => Category::query()->orderBy('sort_order')->get(),
             'coverPresets' => $this->coverPresets(),
@@ -48,7 +49,7 @@ class EditorialPostController extends Controller
         $user = $request->user();
         $validated = $request->validated();
 
-        $coverPath = $validated['cover_preset'] ?? '/images/covers/osis-press.svg';
+        $coverPath = $validated['cover_preset'] ?? '/images/covers/osis-newsroom.jpg';
         if ($request->hasFile('cover_upload')) {
             $coverPath = $request->file('cover_upload')->store('covers', 'public');
         }

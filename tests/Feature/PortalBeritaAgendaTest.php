@@ -80,7 +80,7 @@ class PortalBeritaAgendaTest extends TestCase
                 'excerpt' => 'Pengurus OSIS menyusun jadwal cabang futsal, poster cepat, dan adu logika algoritma.',
                 'body' => str_repeat('Paragraf liputan lengkap kegiatan siswa SMK Bina Mandiri Multimedia. ', 8),
                 'target_audience' => 'students',
-                'cover_preset' => '/images/covers/osis-press.svg',
+                'cover_preset' => '/images/covers/osis-newsroom.jpg',
                 'submit_action' => 'submit',
             ])
             ->assertRedirect(route('dashboard.index'));

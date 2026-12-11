@@ -232,7 +232,7 @@ class Post extends Model
             return asset('storage/'.$this->cover_image);
         }
 
-        return asset('images/covers/osis-press.svg');
+        return asset('images/covers/osis-newsroom.jpg');
     }
 
     public function wordCount(): int

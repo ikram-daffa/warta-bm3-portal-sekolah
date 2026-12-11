@@ -28,16 +28,32 @@
     @yield('top_rail')
 
     <header class="border-b-2 border-rule-strong bg-surface">
-        <!-- Top Utility Ledger -->
+        <!-- Top Utility Ledger with Masthead Audience Lens Selector -->
+        @php
+            $activeAudience = request()->query('audiens', 'all');
+            $audienceTargetRoute = request()->routeIs('posts.index')
+                ? 'posts.index'
+                : (request()->routeIs('agendas.index') ? 'agendas.index' : 'home');
+        @endphp
         <div class="border-b border-rule bg-surface-muted/60">
             <div class="broadsheet-shell py-2 flex flex-wrap items-center justify-between gap-3 text-xs text-ink-secondary">
-                <div class="flex flex-wrap items-center gap-4">
+                <div class="flex flex-wrap items-center gap-3">
                     <span class="tabular-nums-mono font-medium text-ink">
                         {{ now()->translatedFormat('l, d F Y') }}
                     </span>
-                    <span class="hidden sm:inline text-ink-muted">
-                        SMK Bina Mandiri Multimedia (PPLG, DKV, TJKT, BCF)
+                    <span class="hidden xl:inline text-ink-muted">
+                        SMK Bina Mandiri Multimedia
                     </span>
+                    <nav aria-label="Pemilih lensa audiens" class="inline-flex flex-wrap items-center gap-1 pl-0 sm:pl-2 sm:border-l sm:border-rule">
+                        @foreach (['all' => 'Semua', 'students' => 'Siswa', 'teachers' => 'Guru', 'parents' => 'Wali Murid'] as $lensKey => $lensLabel)
+                            <a
+                                href="{{ route($audienceTargetRoute, array_filter(['audiens' => $lensKey === 'all' ? null : $lensKey, 'kategori' => request()->query('kategori')])) }}"
+                                class="px-2 py-0.5 rounded-[3px] font-medium {{ $activeAudience === $lensKey ? 'bg-ink text-paper' : 'text-ink-secondary hover:text-ink hover:bg-surface' }}"
+                            >
+                                {{ $lensLabel }}
+                            </a>
+                        @endforeach
+                    </nav>
                 </div>
 
                 <div class="flex items-center gap-2.5">
@@ -68,7 +84,7 @@
         <!-- Main Newspaper Masthead -->
         <div class="broadsheet-shell py-4 flex items-center justify-between gap-4">
             <a href="{{ route('home') }}" class="group flex items-baseline gap-3 no-underline">
-                <span class="inline-flex items-center justify-center w-9 h-9 rounded-[3px] bg-accent text-white font-editorial font-bold text-lg shrink-0">
+                <span class="inline-flex items-center justify-center w-9 h-9 rounded-[3px] bg-accent text-on-accent font-editorial font-bold text-lg shrink-0">
                     B
                 </span>
                 <div>
@@ -105,7 +121,7 @@
                 @auth
                     <a
                         href="{{ route('dashboard.index') }}"
-                        class="px-3.5 py-2 rounded-[3px] text-sm font-medium {{ request()->routeIs('dashboard.*') || request()->routeIs('editorial.*') ? 'bg-accent text-white' : 'text-ink-secondary hover:text-ink hover:bg-surface-muted' }}"
+                        class="px-3.5 py-2 rounded-[3px] text-sm font-medium {{ request()->routeIs('dashboard.*') || request()->routeIs('editorial.*') ? 'bg-accent text-on-accent' : 'text-ink-secondary hover:text-ink hover:bg-surface-muted' }}"
                     >
                         {{ auth()->user()->canAccessEditorialDesk() ? 'Meja Redaksi' : 'Ruang Pembaca' }}
                     </a>
@@ -160,7 +176,7 @@
                     <a href="{{ route('posts.index') }}" class="px-3 py-2 rounded-[3px] text-sm font-medium {{ request()->routeIs('posts.*') ? 'bg-ink text-paper' : 'text-ink' }}">Arsip Berita</a>
                     <a href="{{ route('agendas.index') }}" class="px-3 py-2 rounded-[3px] text-sm font-medium {{ request()->routeIs('agendas.*') ? 'bg-ink text-paper' : 'text-ink' }}">Kalender Agenda</a>
                     @auth
-                        <a href="{{ route('dashboard.index') }}" class="px-3 py-2 rounded-[3px] text-sm font-medium {{ request()->routeIs('dashboard.*') ? 'bg-accent text-white' : 'text-ink' }}">
+                        <a href="{{ route('dashboard.index') }}" class="px-3 py-2 rounded-[3px] text-sm font-medium {{ request()->routeIs('dashboard.*') ? 'bg-accent text-on-accent' : 'text-ink' }}">
                             {{ auth()->user()->canAccessEditorialDesk() ? 'Meja Redaksi' : 'Ruang Pembaca' }}
                         </a>
                     @endauth
