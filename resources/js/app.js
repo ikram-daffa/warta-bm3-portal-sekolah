@@ -41,6 +41,75 @@ import { initFlowbite } from 'flowbite';
 
     applyTheme(root.classList.contains('dark') ? 'dark' : 'light');
 
+    // 1b. Floating Auto-Dismiss Toast Notifications
+    function dismissToast(toastEl) {
+        if (!toastEl || toastEl.classList.contains('is-dismissing')) {
+            return;
+        }
+        toastEl.classList.add('is-dismissing');
+        setTimeout(() => {
+            toastEl.remove();
+        }, 200);
+    }
+
+    function wireToast(toastEl) {
+        const duration = parseInt(toastEl.getAttribute('data-toast-duration') || '3800', 10);
+        toastEl.style.setProperty('--toast-ms', `${duration}ms`);
+
+        let remaining = duration;
+        let startedAt = Date.now();
+        let timerId = setTimeout(() => dismissToast(toastEl), remaining);
+
+        toastEl.addEventListener('mouseenter', () => {
+            clearTimeout(timerId);
+            remaining = Math.max(600, remaining - (Date.now() - startedAt));
+        });
+
+        toastEl.addEventListener('mouseleave', () => {
+            startedAt = Date.now();
+            timerId = setTimeout(() => dismissToast(toastEl), remaining);
+        });
+
+        const closeBtn = toastEl.querySelector('[data-toast-close]');
+        if (closeBtn) {
+            closeBtn.addEventListener('click', () => {
+                clearTimeout(timerId);
+                dismissToast(toastEl);
+            });
+        }
+    }
+
+    document.querySelectorAll('[data-bm3-toast]').forEach(wireToast);
+
+    function showToast(message) {
+        const stack = document.getElementById('bm3-toast-stack');
+        if (!stack || !message) {
+            return;
+        }
+        const toast = document.createElement('div');
+        toast.setAttribute('data-bm3-toast', '');
+        toast.setAttribute('data-toast-duration', '3000');
+        toast.setAttribute('role', 'status');
+        toast.className = 'bm3-toast pointer-events-auto';
+        toast.innerHTML = `
+            <div class="flex items-center gap-3 px-3.5 py-3">
+                <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-emerald-100 text-emerald-700 dark:bg-emerald-900/60 dark:text-emerald-300 shrink-0" aria-hidden="true">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M20 6 9 17l-5-5"/>
+                    </svg>
+                </span>
+                <div class="text-xs sm:text-sm font-semibold text-slate-900 dark:text-slate-100 leading-snug grow min-w-0">${escapeHtml(message)}</div>
+                <button type="button" data-toast-close aria-label="Tutup notifikasi" class="inline-flex items-center justify-center w-7 h-7 shrink-0 rounded-md text-slate-400 hover:text-slate-700 hover:bg-slate-100 dark:hover:text-slate-200 dark:hover:bg-slate-800 cursor-pointer">
+                    <svg class="w-3.5 h-3.5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 14 14">
+                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m1 1 6 6m0 0 6 6M7 7l6-6M7 7l-6 6"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="bm3-toast-timer" aria-hidden="true"></div>`;
+        stack.appendChild(toast);
+        wireToast(toast);
+    }
+
     // 2. Smooth Mobile Header Drawer
     const mobileToggleBtn = document.querySelector('[data-mobile-menu-toggle]');
     const mobileDrawer = document.getElementById('mobile-nav-drawer');
@@ -420,6 +489,7 @@ import { initFlowbite } from 'flowbite';
             const labelEl = copyBtn.querySelector('[data-copy-label]');
             if (navigator.clipboard) {
                 navigator.clipboard.writeText(url).then(() => {
+                    showToast('Tautan artikel berhasil disalin.');
                     if (labelEl) {
                         const prev = labelEl.textContent;
                         labelEl.textContent = 'Tautan disalin';
@@ -511,9 +581,11 @@ import { initFlowbite } from 'flowbite';
         const emailInput = document.querySelector('input[name="email"]');
         const passInput = document.querySelector('input[name="password"]');
         if (emailInput && passInput) {
-            emailInput.value = demoBtn.getAttribute('data-demo-email') || '';
+            const pickedEmail = demoBtn.getAttribute('data-demo-email') || '';
+            emailInput.value = pickedEmail;
             passInput.value = demoBtn.getAttribute('data-demo-password') || 'password123';
             emailInput.focus();
+            showToast(`Akun uji ${pickedEmail} siap dimasukkan.`);
         }
     });
 

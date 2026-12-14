@@ -316,32 +316,70 @@
         </nav>
     </header>
 
-    <!-- Status & Validation Alerts (clean spacing so close icon never crowds text) -->
-    @if (session('status'))
-        <div class="portal-container pt-3">
-            <div id="flash-status-alert" class="flex items-start sm:items-center justify-between gap-3 px-4 py-3 text-emerald-900 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 dark:text-emerald-200 border border-emerald-200 dark:border-emerald-800/70" role="status">
-                <div class="text-xs sm:text-sm font-semibold leading-snug">{{ session('status') }}</div>
-                <button type="button" data-dismiss-target="#flash-status-alert" aria-label="Tutup pemberitahuan" class="inline-flex items-center justify-center w-7 h-7 shrink-0 text-emerald-700 dark:text-emerald-300 rounded-md hover:bg-emerald-200/60 dark:hover:bg-emerald-900/50 cursor-pointer">
-                    <svg class="w-3.5 h-3.5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 14 14">
-                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m1 1 6 6m0 0 6 6M7 7l6-6M7 7l-6 6"/>
-                    </svg>
-                </button>
+    <!-- Floating Toast Notification Stack (non-intrusive overlay, never shifts page layout) -->
+    <div
+        id="bm3-toast-stack"
+        class="fixed z-[70] bottom-[4.35rem] inset-x-3.5 sm:inset-x-auto sm:bottom-5 sm:right-5 sm:w-[23rem] flex flex-col gap-2 pointer-events-none"
+        aria-live="polite"
+        aria-atomic="true"
+    >
+        @if (session('status'))
+            <div data-bm3-toast data-toast-duration="3800" class="bm3-toast pointer-events-auto" role="status">
+                <div class="flex items-center gap-3 px-3.5 py-3">
+                    <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-emerald-100 text-emerald-700 dark:bg-emerald-900/60 dark:text-emerald-300 shrink-0" aria-hidden="true">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M20 6 9 17l-5-5"/>
+                        </svg>
+                    </span>
+                    <div class="text-xs sm:text-sm font-semibold text-slate-900 dark:text-slate-100 leading-snug grow min-w-0">
+                        {{ session('status') }}
+                    </div>
+                    <button
+                        type="button"
+                        data-toast-close
+                        aria-label="Tutup notifikasi"
+                        class="inline-flex items-center justify-center w-7 h-7 shrink-0 rounded-md text-slate-400 hover:text-slate-700 hover:bg-slate-100 dark:text-slate-400 dark:hover:text-slate-200 dark:hover:bg-slate-800 cursor-pointer"
+                    >
+                        <svg class="w-3.5 h-3.5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 14 14">
+                            <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m1 1 6 6m0 0 6 6M7 7l6-6M7 7l-6 6"/>
+                        </svg>
+                    </button>
+                </div>
+                <div class="bm3-toast-timer" aria-hidden="true"></div>
             </div>
-        </div>
-    @endif
+        @endif
 
-    @if ($errors->any())
-        <div class="portal-container pt-3">
-            <div class="px-4 py-3 text-sm text-red-800 rounded-xl bg-red-50 dark:bg-red-950/60 dark:text-red-300 border border-red-200 dark:border-red-900" role="alert">
-                <div class="font-bold mb-1">Periksa kembali isian berikut:</div>
-                <ul class="list-disc list-inside text-xs space-y-0.5">
-                    @foreach ($errors->all() as $error)
-                        <li>{{ $error }}</li>
-                    @endforeach
-                </ul>
+        @if ($errors->any())
+            <div data-bm3-toast data-toast-duration="6500" class="bm3-toast is-error pointer-events-auto" role="alert">
+                <div class="flex items-start gap-3 px-3.5 py-3">
+                    <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-red-100 text-red-700 dark:bg-red-900/60 dark:text-red-300 shrink-0 mt-0.5" aria-hidden="true">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                            <circle cx="12" cy="12" r="9"/><path stroke-linecap="round" d="M12 8v4.5m0 3.5h.01"/>
+                        </svg>
+                    </span>
+                    <div class="text-xs text-slate-800 dark:text-slate-100 grow min-w-0 space-y-1">
+                        <div class="font-bold text-red-700 dark:text-red-300">Periksa kembali isian berikut:</div>
+                        <ul class="list-disc list-inside space-y-0.5 text-slate-600 dark:text-slate-300">
+                            @foreach ($errors->all() as $error)
+                                <li>{{ $error }}</li>
+                            @endforeach
+                        </ul>
+                    </div>
+                    <button
+                        type="button"
+                        data-toast-close
+                        aria-label="Tutup notifikasi"
+                        class="inline-flex items-center justify-center w-7 h-7 shrink-0 rounded-md text-slate-400 hover:text-slate-700 hover:bg-slate-100 dark:hover:text-slate-200 dark:hover:bg-slate-800 cursor-pointer"
+                    >
+                        <svg class="w-3.5 h-3.5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 14 14">
+                            <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m1 1 6 6m0 0 6 6M7 7l6-6M7 7l-6 6"/>
+                        </svg>
+                    </button>
+                </div>
+                <div class="bm3-toast-timer" aria-hidden="true"></div>
             </div>
-        </div>
-    @endif
+        @endif
+    </div>
 
     <main id="page-stage" class="page-stage grow">
         @yield('content')
