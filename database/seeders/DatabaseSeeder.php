@@ -141,23 +141,23 @@ class DatabaseSeeder extends Seeder
                 'published_at' => $now->copy()->subDays(2),
             ],
             [
-                'slug' => 'edaran-resmi-ketentuan-pengumpulan-kode-sumber-dan-berkas-demo-lomba-pplg',
+                'slug' => 'edaran-resmi-jadwal-ujian-praktik-kejuruan-dan-pengumpulan-proyek-akhir-semester',
                 'category_id' => $categories['pengumuman-akademik']->id,
                 'author_id' => $pembina->id,
                 'reviewer_id' => $pembina->id,
-                'title' => 'Edaran Resmi: Ketentuan Pengumpulan Repositori, Akun Uji, dan Diagram Pendukung Demonstrasi 21 Desember',
-                'excerpt' => 'Seluruh peserta lomba Web Development kelas 11 dan 12 PPLG wajib memastikan aplikasi berjalan di lingkungan lokal beserta dokumen ERD dan panduan eksekusi.',
-                'body' => '<p>Diberitahukan kepada seluruh perwakilan kelas 11 dan kelas 12 PPLG SMK Bina Mandiri Multimedia bahwa pengumpulan karya kompetisi tiga modul harus memenuhi daftar periksa kesiapan teknis sebelum hari presentasi.</p>
-<h2>Daftar Periksa Wajib Peserta</h2>
+                'title' => 'Edaran Resmi: Jadwal Ujian Praktik Kejuruan & Pengumpulan Proyek Akhir Semester Ganjil',
+                'excerpt' => 'Bidang Kurikulum SMK Bina Mandiri Multimedia menetapkan jadwal ujian praktik laboratorium serta batas pengumpulan karya akhir semester bagi siswa kelas 10 hingga kelas 12.',
+                'body' => '<p>Diberitahukan kepada seluruh siswa/i kelas 10, 11, dan 12 SMK Bina Mandiri Multimedia bahwa rangkaian Penilaian Praktik Kejuruan dan pengumpulan proyek terpadu semester ganjil dilaksanakan sesuai jadwal laboratorium masing-masing program keahlian.</p>
+<h2>Ketentuan Pelaksanaan di Laboratorium</h2>
 <ul>
-<li>Tautan kode sumber (GitHub atau repositori daring) untuk masing-masing modul telah diatur publik atau dapat diakses penuh oleh tim juri.</li>
-<li>Aplikasi Modul A wajib menggunakan framework Laravel dan dapat dijalankan secara lokal tanpa kendala koneksi basis data.</li>
-<li>Menyertakan dokumen petunjuk menjalankan aplikasi secara lokal (README), daftar akun uji setiap peran, serta data awal (seeder).</li>
-<li>Melampirkan berkas perancangan berupa Entity Relationship Diagram (ERD) dan Flowchart alur kerja utama aplikasi.</li>
+<li>Setiap siswa wajib hadir 15 menit sebelum sesi praktik dimulai dengan mengenakan seragam produktif jurusan dan kartu pelajar aktif.</li>
+<li>Pengumpulan berkas proyek perangkat lunak (PPLG), aset desain (DKV), konfigurasi jaringan (TJKT), serta materi produksi siaran (BCF) dikoordinasikan bersama guru pengampu produktif.</li>
+<li>Peminjaman ruang laboratorium tambahan di luar jam pelajaran wajib tercatat melalui wali kelas dan kepala laboratorium.</li>
+<li>Hasil karya terpilih dari tiap kelas akan ditampilkan pada agenda Gelar Karya Akhir Semester di Aula Utama.</li>
 </ul>
-<p>Peserta diimbau melakukan uji coba mandiri pada perangkat presentasi minimal sehari sebelum jadwal demonstrasi tanggal 21 Desember 2026 agar proses penilaian berjalan tepat waktu dan tertib.</p>',
+<p>Seluruh siswa diimbau memeriksa kelengkapan proyeknya lebih awal agar pelaksanaan ujian praktik dan sesi presentasi berjalan tertib tepat waktu.</p>',
                 'cover_image' => '/images/covers/academic-edaran.jpg',
-                'cover_caption' => 'Berkas edaran teknis dan penjadwalan demonstrasi proyek akhir semester (Foto ilustrasi simulasi redaksi).',
+                'cover_caption' => 'Persiapan berkas akademik dan jadwal pelaksanaan ujian praktik semester ganjil di SMK Bina Mandiri Multimedia.',
                 'status' => Post::STATUS_PUBLISHED,
                 'target_audience' => 'all',
                 'is_featured' => false,
@@ -365,13 +365,13 @@ class DatabaseSeeder extends Seeder
                 'registration_link' => null,
             ],
             [
-                'slug' => 'klinik-teknis-pengecekan-lokal-xampp-dan-berkas-erd-peserta-lomba',
+                'slug' => 'gladi-bersih-presentasi-karya-dan-kesiapan-laboratorium-pplg',
                 'creator_id' => $osisEditor->id,
-                'title' => 'Sesi Uji Coba Mandiri & Pengecekan Berkas Pendukung Peserta Lomba PPLG',
+                'title' => 'Gladi Bersih Presentasi Karya Aplikasi & Pengecekan Perangkat Lab PPLG',
                 'category' => 'lomba',
                 'target_audience' => 'students',
                 'department_scope' => 'Delegasi Kelas 11 & 12 PPLG',
-                'description' => 'Pemeriksaan akhir kesiapan server lokal XAMPP, kelengkapan data uji seeder, aksesibilitas repositori GitHub, serta diagram ERD & Flowchart sebelum hari penjurian.',
+                'description' => 'Sesi latihan pemaparan karya aplikasi siswa, uji koneksi proyektor ruang presentasi, serta pengecekan kesiapan perangkat laboratorium menjelang hari penjurian.',
                 'location' => 'Lab Pengembangan Perangkat Lunak 2',
                 'organizer' => 'Klub Pemrograman & Jurnalistik PPLG BM3',
                 'starts_at' => $now->copy()->addDays(3)->setTime(13, 30),
@@ -502,25 +502,25 @@ class DatabaseSeeder extends Seeder
                 'user_id' => $student->id,
             ],
             [
-                'body' => 'Sangat membantu adanya daftar periksa berkas ERD dan panduan lokal di satu portal, jadi tim kelas kami tidak takut ada syarat yang terlewat.',
+                'body' => 'Informasi jadwalnya sangat jelas, tim kelas kami sedang memantapkan pengujian fitur sebelum hari presentasi.',
                 'is_approved' => true,
             ]
         );
 
         Comment::query()->updateOrCreate(
             [
-                'post_id' => $createdPosts['edaran-resmi-ketentuan-pengumpulan-kode-sumber-dan-berkas-demo-lomba-pplg']->id,
+                'post_id' => $createdPosts['edaran-resmi-jadwal-ujian-praktik-kejuruan-dan-pengumpulan-proyek-akhir-semester']->id,
                 'user_id' => $osisEditor->id,
             ],
             [
-                'body' => 'Jadwal presentasi tanggal 21 Desember sudah kami tautkan juga ke menu Agenda Sekolah lengkap dengan unduhan pengingat kalender.',
+                'body' => 'Jadwal lengkap tiap sesi juga sudah terhubung ke Kalender Agenda Sekolah beserta fitur pengingat otomatis.',
                 'is_approved' => true,
             ]
         );
 
         Bookmark::query()->updateOrCreate([
             'user_id' => $student->id,
-            'post_id' => $createdPosts['edaran-resmi-ketentuan-pengumpulan-kode-sumber-dan-berkas-demo-lomba-pplg']->id,
+            'post_id' => $createdPosts['edaran-resmi-jadwal-ujian-praktik-kejuruan-dan-pengumpulan-proyek-akhir-semester']->id,
         ]);
     }
 }

@@ -8,7 +8,7 @@
     "src": "public/fonts/source-sans-3-latin.woff2"
   },
   "resources/css/app.css": {
-    "file": "assets/app-xTM--2hH.css",
+    "file": "assets/app-nHeMlu89.css",
     "name": "app",
     "names": [
       "app.css"
@@ -21,7 +21,7 @@
     ]
   },
   "resources/js/app.js": {
-    "file": "assets/app-Cw05jQpG.js",
+    "file": "assets/app-DldvK4p9.js",
     "name": "app",
     "src": "resources/js/app.js",
     "isEntry": true

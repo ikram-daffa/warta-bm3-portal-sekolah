@@ -3,9 +3,15 @@ import { initFlowbite } from 'flowbite';
 
 (function () {
     const root = document.documentElement;
+    const prefersReducedMotion = () =>
+        window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    // 1. Dark Mode Switcher (.dark on <html>)
-    function applyTheme(theme) {
+    // 1. Zero-Flicker Dark Mode Switcher (.dark on <html>)
+    function applyTheme(theme, withoutTransition = false) {
+        if (withoutTransition) {
+            root.setAttribute('data-theme-switching', '');
+        }
+
         const isDark = theme === 'dark';
         root.classList.toggle('dark', isDark);
         root.setAttribute('data-theme', theme);
@@ -13,20 +19,162 @@ import { initFlowbite } from 'flowbite';
             localStorage.setItem('bm3_theme', theme);
         } catch (_) {}
 
-        document.querySelectorAll('[data-theme-checkbox]').forEach((cb) => {
-            cb.checked = isDark;
+        document.querySelectorAll('[data-theme-toggle]').forEach((btn) => {
+            btn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
         });
+
+        if (withoutTransition) {
+            void document.body.offsetHeight;
+            requestAnimationFrame(() => {
+                root.removeAttribute('data-theme-switching');
+            });
+        }
     }
 
-    document.addEventListener('change', (event) => {
-        if (event.target.matches('[data-theme-checkbox]')) {
-            applyTheme(event.target.checked ? 'dark' : 'light');
+    document.addEventListener('click', (event) => {
+        const toggleBtn = event.target.closest('[data-theme-toggle]');
+        if (toggleBtn) {
+            const nextTheme = root.classList.contains('dark') ? 'light' : 'dark';
+            applyTheme(nextTheme, true);
         }
     });
 
     applyTheme(root.classList.contains('dark') ? 'dark' : 'light');
 
-    // 2. Live Countdown Timers
+    // 2. Smooth Mobile Header Drawer
+    const mobileToggleBtn = document.querySelector('[data-mobile-menu-toggle]');
+    const mobileDrawer = document.getElementById('mobile-nav-drawer');
+
+    function setMobileDrawerOpen(open) {
+        if (!mobileToggleBtn || !mobileDrawer) {
+            return;
+        }
+        mobileDrawer.classList.toggle('is-open', open);
+        mobileDrawer.setAttribute('aria-hidden', open ? 'false' : 'true');
+        mobileToggleBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+
+        const openIcon = mobileToggleBtn.querySelector('.drawer-icon-open');
+        const closeIcon = mobileToggleBtn.querySelector('.drawer-icon-close');
+        if (openIcon && closeIcon) {
+            openIcon.classList.toggle('hidden', open);
+            closeIcon.classList.toggle('hidden', !open);
+        }
+    }
+
+    if (mobileToggleBtn && mobileDrawer) {
+        mobileToggleBtn.addEventListener('click', () => {
+            const isOpen = mobileDrawer.classList.contains('is-open');
+            setMobileDrawerOpen(!isOpen);
+        });
+
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape' && mobileDrawer.classList.contains('is-open')) {
+                setMobileDrawerOpen(false);
+                mobileToggleBtn.focus();
+            }
+        });
+
+        document.addEventListener('click', (event) => {
+            if (
+                mobileDrawer.classList.contains('is-open') &&
+                !mobileDrawer.contains(event.target) &&
+                !mobileToggleBtn.contains(event.target)
+            ) {
+                setMobileDrawerOpen(false);
+            }
+        });
+    }
+
+    // 3. Smooth Multi-Page Navigation Feedback & Transitions
+    const navProgress = document.getElementById('page-nav-progress');
+    const pageStage = document.getElementById('page-stage');
+    const supportsCrossDocVT =
+        typeof CSS !== 'undefined' &&
+        typeof CSS.supports === 'function' &&
+        CSS.supports('view-transition-name: page-main');
+    let navTimer = null;
+
+    function resetPageTransitionState() {
+        clearTimeout(navTimer);
+        if (navProgress) {
+            navProgress.classList.remove('is-active');
+            navProgress.style.setProperty('--nav-progress', '0');
+        }
+        if (pageStage) {
+            pageStage.classList.remove('is-leaving');
+        }
+    }
+
+    window.addEventListener('pageshow', () => {
+        resetPageTransitionState();
+        setMobileDrawerOpen(false);
+    });
+
+    document.addEventListener('click', (event) => {
+        if (
+            event.defaultPrevented ||
+            event.button !== 0 ||
+            event.metaKey ||
+            event.ctrlKey ||
+            event.shiftKey ||
+            event.altKey
+        ) {
+            return;
+        }
+
+        const link = event.target.closest('a[href]');
+        if (!link) {
+            return;
+        }
+
+        if (
+            link.hasAttribute('download') ||
+            (link.target && link.target !== '_self') ||
+            link.hasAttribute('data-live-reset') ||
+            link.closest('[data-live-target] nav[role="navigation"]')
+        ) {
+            return;
+        }
+
+        let targetUrl;
+        try {
+            targetUrl = new URL(link.href, window.location.href);
+        } catch (_) {
+            return;
+        }
+
+        if (targetUrl.origin !== window.location.origin) {
+            return;
+        }
+
+        if (targetUrl.pathname.endsWith('.ics')) {
+            return;
+        }
+
+        if (
+            targetUrl.pathname === window.location.pathname &&
+            targetUrl.search === window.location.search
+        ) {
+            return;
+        }
+
+        setMobileDrawerOpen(false);
+
+        if (navProgress) {
+            navProgress.classList.add('is-active');
+            navProgress.style.setProperty('--nav-progress', '0.38');
+            clearTimeout(navTimer);
+            navTimer = setTimeout(() => {
+                navProgress.style.setProperty('--nav-progress', '0.78');
+            }, 90);
+        }
+
+        if (pageStage && !prefersReducedMotion() && !supportsCrossDocVT) {
+            pageStage.classList.add('is-leaving');
+        }
+    });
+
+    // 4. Live Countdown Timers
     function updateCountdowns() {
         const nodes = document.querySelectorAll('[data-countdown-target]');
         if (!nodes.length) {
@@ -77,7 +225,24 @@ import { initFlowbite } from 'flowbite';
     updateCountdowns();
     setInterval(updateCountdowns, 1000);
 
-    // 3. Instant Blade-Fragment Filtering & Live Search (No Full Reload)
+    // Helper: run DOM update inside Same-Document View Transition or subtle entrance class
+    function swapDomSmoothly(container, applyHtml) {
+        if (document.startViewTransition && !prefersReducedMotion()) {
+            document.startViewTransition(() => {
+                applyHtml();
+            });
+            return;
+        }
+
+        applyHtml();
+        if (!prefersReducedMotion()) {
+            container.classList.remove('fragment-swap-enter');
+            void container.offsetWidth;
+            container.classList.add('fragment-swap-enter');
+        }
+    }
+
+    // 5. Instant Blade-Fragment Filtering & Live Search (No Full Reload)
     function initLiveFilterForms() {
         document.querySelectorAll('form[data-live-filter]').forEach((form) => {
             const targetId = form.getAttribute('data-live-target');
@@ -95,7 +260,7 @@ import { initFlowbite } from 'flowbite';
                 }
                 activeController = new AbortController();
                 container.setAttribute('aria-busy', 'true');
-                container.style.opacity = '0.55';
+                container.style.opacity = '0.6';
 
                 try {
                     const response = await fetch(url, {
@@ -107,7 +272,10 @@ import { initFlowbite } from 'flowbite';
                     });
 
                     if (response.ok) {
-                        container.innerHTML = await response.text();
+                        const html = await response.text();
+                        swapDomSmoothly(container, () => {
+                            container.innerHTML = html;
+                        });
                         window.history.replaceState({}, '', url);
                         try {
                             initFlowbite();
@@ -208,7 +376,7 @@ import { initFlowbite } from 'flowbite';
 
     initLiveFilterForms();
 
-    // 4. Reading Progress, Font Scale, and Share Link Copy
+    // 6. Reading Progress, Font Scale, and Share Link Copy
     const articleBody = document.querySelector('[data-reading-article]');
     const progressRail = document.querySelector('[data-reading-progress]');
     if (articleBody && progressRail) {
@@ -264,7 +432,7 @@ import { initFlowbite } from 'flowbite';
         }
     });
 
-    // 5. Interactive Calendar Day Selection (with smooth mobile scroll to inspector)
+    // 7. Interactive Calendar Day Selection (with smooth transition & mobile scroll)
     const calendarDataScript = document.getElementById('bm3-agenda-events-json');
     const dayInspector = document.getElementById('calendar-day-inspector');
     if (calendarDataScript && dayInspector) {
@@ -277,22 +445,15 @@ import { initFlowbite } from 'flowbite';
             const matched = eventsList.filter((ev) => ev.date_key === dateKey);
             const headingEl = dayInspector.querySelector('[data-inspector-date]');
             const listEl = dayInspector.querySelector('[data-inspector-list]');
-            if (headingEl) {
-                headingEl.textContent = readableDate || dateKey;
-            }
             if (!listEl) {
                 return;
             }
 
-            if (!matched.length) {
-                listEl.innerHTML =
-                    '<div class="p-5 rounded-lg bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 text-sm text-slate-600 dark:text-slate-400">Tidak ada agenda terjadwal pada tanggal ini. Ketuk tanggal bertanda titik hijau atau biru di kalender.</div>';
-                return;
-            }
-
-            listEl.innerHTML = matched
-                .map(
-                    (ev) => `
+            const html = !matched.length
+                ? '<div class="p-5 rounded-lg bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 text-sm text-slate-600 dark:text-slate-400">Tidak ada agenda terjadwal pada tanggal ini. Ketuk tanggal bertanda titik hijau atau biru di kalender.</div>'
+                : matched
+                      .map(
+                          (ev) => `
                 <article class="p-4 rounded-lg bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-2.5">
                     <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
                         <span class="font-semibold text-blue-700 dark:text-blue-400">${escapeHtml(ev.category)}</span>
@@ -313,8 +474,15 @@ import { initFlowbite } from 'flowbite';
                         <a href="${escapeAttr(ev.ics_url)}" class="uiv-btn-secondary text-xs py-1.5 px-3">Unduh .ics</a>
                     </div>
                 </article>`
-                )
-                .join('');
+                      )
+                      .join('');
+
+            swapDomSmoothly(listEl, () => {
+                if (headingEl) {
+                    headingEl.textContent = readableDate || dateKey;
+                }
+                listEl.innerHTML = html;
+            });
         }
 
         document.addEventListener('click', (event) => {
@@ -329,12 +497,12 @@ import { initFlowbite } from 'flowbite';
             renderDayEvents(cell.getAttribute('data-calendar-date'), cell.getAttribute('data-calendar-label'));
 
             if (window.innerWidth < 1024) {
-                dayInspector.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                dayInspector.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'nearest' });
             }
         });
     }
 
-    // 6. Quick-fill Demo Account Buttons on Login Page
+    // 8. Quick-fill Demo Account Buttons on Login Page
     document.addEventListener('click', (event) => {
         const demoBtn = event.target.closest('[data-demo-email]');
         if (!demoBtn) {
@@ -349,7 +517,7 @@ import { initFlowbite } from 'flowbite';
         }
     });
 
-    // 7. Rich Editorial Toolbar & Live Word/Reading-Time Estimator
+    // 9. Rich Editorial Toolbar & Live Word/Reading-Time Estimator
     const editorSurface = document.getElementById('editorial-rich-surface');
     const hiddenBodyInput = document.getElementById('editorial-body-input');
     if (editorSurface && hiddenBodyInput) {

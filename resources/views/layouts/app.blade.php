@@ -26,6 +26,11 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="min-h-screen flex flex-col pb-16 md:pb-0 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 antialiased">
+    <!-- Top Page Navigation Progress Indicator -->
+    <div id="page-nav-progress" class="page-nav-progress" aria-hidden="true">
+        <div class="page-nav-progress-bar"></div>
+    </div>
+
     @yield('top_rail')
 
     @php
@@ -41,33 +46,71 @@
         ];
     @endphp
 
-    <!-- Clean Sticky Header -->
-    <header class="sticky top-0 z-50 bg-white/95 dark:bg-gray-900/95 backdrop-blur-sm border-b border-slate-200 dark:border-slate-800">
-        <nav class="portal-container py-2.5" aria-label="Navigasi utama">
-            <div class="flex flex-wrap items-center justify-between gap-2.5">
-                <!-- School Brand Identity -->
-                <a href="{{ route('home') }}" class="flex items-center gap-2.5">
-                    <span class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-blue-700 text-white font-bold text-sm shrink-0">
+    <!-- Single-Row Responsive Sticky Header (never wraps onto an awkward second row on mobile) -->
+    <header class="site-header sticky top-0 z-50 bg-white/95 dark:bg-gray-900/95 backdrop-blur-sm border-b border-slate-200 dark:border-slate-800">
+        <nav class="portal-container" aria-label="Navigasi utama">
+            <div class="flex items-center justify-between gap-2.5 h-14 sm:h-16">
+                <!-- Left: School Brand Lockup -->
+                <a href="{{ route('home') }}" class="flex items-center gap-2.5 min-w-0">
+                    <span class="inline-flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-blue-700 text-white font-bold text-xs sm:text-sm shrink-0">
                         BM3
                     </span>
-                    <div>
-                        <span class="block text-base sm:text-lg font-bold text-slate-900 dark:text-white leading-tight">
+                    <div class="min-w-0">
+                        <span class="block text-base sm:text-lg font-bold text-slate-900 dark:text-white leading-tight truncate">
                             Warta BM3
                         </span>
-                        <span class="block text-xs text-slate-500 dark:text-slate-400 leading-tight">
+                        <span class="block text-xs text-slate-500 dark:text-slate-400 leading-tight truncate">
                             SMK Bina Mandiri Multimedia
                         </span>
                     </div>
                 </a>
 
-                <!-- Right Controls -->
-                <div class="flex items-center gap-2 md:order-2">
-                    <!-- Audience Lens Dropdown (Desktop/Tablet) -->
+                <!-- Center: Desktop Navigation Links -->
+                <ul class="hidden lg:flex items-center gap-1 font-semibold text-sm">
+                    <li>
+                        <a
+                            href="{{ route('home') }}"
+                            class="block py-1.5 px-3 rounded-lg transition-colors {{ request()->routeIs('home') ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-900' : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800' }}"
+                        >
+                            Beranda
+                        </a>
+                    </li>
+                    <li>
+                        <a
+                            href="{{ route('posts.index') }}"
+                            class="block py-1.5 px-3 rounded-lg transition-colors {{ request()->routeIs('posts.*') ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-900' : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800' }}"
+                        >
+                            Berita &amp; Edaran
+                        </a>
+                    </li>
+                    <li>
+                        <a
+                            href="{{ route('agendas.index') }}"
+                            class="block py-1.5 px-3 rounded-lg transition-colors {{ request()->routeIs('agendas.*') ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-900' : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800' }}"
+                        >
+                            Agenda Sekolah
+                        </a>
+                    </li>
+                    @auth
+                        <li>
+                            <a
+                                href="{{ route('dashboard.index') }}"
+                                class="block py-1.5 px-3 rounded-lg transition-colors {{ request()->routeIs('dashboard.*') || request()->routeIs('editorial.*') ? 'bg-blue-700 text-white' : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800' }}"
+                            >
+                                {{ auth()->user()->canAccessEditorialDesk() ? 'Meja Redaksi' : 'Ruang Pembaca' }}
+                            </a>
+                        </li>
+                    @endauth
+                </ul>
+
+                <!-- Right: Compact Unified Controls -->
+                <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                    <!-- Audience Lens Dropdown (Desktop) -->
                     <button
                         id="audienceDropdownButton"
                         data-dropdown-toggle="audienceDropdownMenu"
                         type="button"
-                        class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg hover:border-slate-400 cursor-pointer"
+                        class="hidden lg:inline-flex items-center gap-1.5 h-9 px-3 text-xs font-semibold text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg hover:border-slate-400 cursor-pointer"
                     >
                         <span>{{ $audienceLabels[$activeAudience] ?? 'Semua Warga' }}</span>
                         <svg class="w-3 h-3 opacity-70" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
@@ -95,30 +138,35 @@
                         </ul>
                     </div>
 
-                    <!-- Theme Switch -->
-                    <label class="uiv-theme-switch" title="Ganti mode terang atau gelap">
-                        <input type="checkbox" data-theme-checkbox aria-label="Ganti mode terang atau gelap">
-                        <span class="uiv-theme-track">
-                            <svg class="w-3 h-3 text-amber-500" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                                <circle cx="12" cy="12" r="5"/>
-                                <path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/>
-                            </svg>
-                            <svg class="w-3 h-3 text-slate-400 dark:text-blue-200" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                                <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79Z"/>
-                            </svg>
-                            <span class="uiv-theme-thumb"></span>
-                        </span>
-                    </label>
+                    <!-- Tactile Square Theme Icon Button (replaces clunky wide pill track) -->
+                    <button
+                        type="button"
+                        data-theme-toggle
+                        aria-label="Ganti mode terang atau gelap"
+                        title="Ganti mode terang atau gelap"
+                        class="uiv-icon-btn"
+                    >
+                        <!-- Sun (shown in dark mode) -->
+                        <svg class="theme-icon-sun w-4 h-4 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                            <circle cx="12" cy="12" r="4"/>
+                            <path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/>
+                        </svg>
+                        <!-- Moon (shown in light mode) -->
+                        <svg class="theme-icon-moon w-4 h-4 text-slate-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79Z"/>
+                        </svg>
+                    </button>
 
+                    <!-- Desktop Account Dropdown / Guest Buttons -->
                     @auth
-                        <!-- User Menu Dropdown -->
                         <button
                             id="userMenuButton"
                             data-dropdown-toggle="userMenuDropdown"
                             type="button"
-                            class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-slate-400 text-xs font-semibold text-slate-800 dark:text-slate-100 cursor-pointer"
+                            class="hidden lg:inline-flex items-center gap-1.5 h-9 px-3 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-slate-400 text-xs font-semibold text-slate-800 dark:text-slate-100 cursor-pointer"
                         >
-                            <span class="max-w-24 sm:max-w-32 truncate">{{ auth()->user()->name }}</span>
+                            <span class="w-2 h-2 rounded-full bg-emerald-500 shrink-0" aria-hidden="true"></span>
+                            <span class="max-w-36 truncate">{{ auth()->user()->name }}</span>
                             <svg class="w-3 h-3 text-slate-500 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
                                 <path d="m6 9 6 6 6-6"/>
                             </svg>
@@ -153,88 +201,104 @@
                                 <form method="POST" action="{{ route('logout') }}">
                                     @csrf
                                     <button type="submit" class="w-full text-left px-3.5 py-2 text-xs font-semibold text-red-600 dark:text-red-400 hover:bg-slate-100 dark:hover:bg-slate-700 cursor-pointer">
-                                        Keluar
+                                        Keluar Sesi
                                     </button>
                                 </form>
                             </div>
                         </div>
                     @else
-                        <a href="{{ route('login') }}" class="hidden sm:inline-flex uiv-btn-secondary text-xs py-1.5 px-3">
+                        <a href="{{ route('login') }}" class="hidden lg:inline-flex uiv-btn-secondary text-xs h-9 px-3">
                             Masuk
                         </a>
-                        <a href="{{ route('register') }}" class="hidden sm:inline-flex uiv-btn-primary text-xs py-1.5 px-3.5">
+                        <a href="{{ route('register') }}" class="hidden lg:inline-flex uiv-btn-primary text-xs h-9 px-3.5">
                             Daftar
                         </a>
                     @endauth
 
-                    <!-- Mobile Menu Toggle -->
+                    <!-- Mobile & Tablet Unified Drawer Button (matching 36x36 geometry, zero wrap) -->
                     <button
-                        data-collapse-toggle="navbar-bm3-collapse"
                         type="button"
-                        class="inline-flex items-center p-2 w-9 h-9 justify-center text-slate-600 rounded-lg md:hidden hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800 cursor-pointer"
-                        aria-controls="navbar-bm3-collapse"
+                        data-mobile-menu-toggle
+                        aria-controls="mobile-nav-drawer"
                         aria-expanded="false"
+                        aria-label="Buka menu dan akun"
+                        class="uiv-icon-btn lg:hidden relative"
                     >
-                        <span class="sr-only">Buka menu</span>
-                        <svg class="w-5 h-5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 17 14">
-                            <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M1 1h15M1 7h15M1 13h15"/>
+                        @auth
+                            <span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-emerald-500 ring-2 ring-white dark:ring-gray-900" aria-hidden="true"></span>
+                        @endauth
+                        <svg class="drawer-icon-open w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true">
+                            <path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/>
+                        </svg>
+                        <svg class="drawer-icon-close w-4 h-4 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true">
+                            <path stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/>
                         </svg>
                     </button>
                 </div>
+            </div>
 
-                <!-- Main Desktop Links & Mobile Collapse Drawer -->
-                <div class="items-center justify-between hidden w-full md:flex md:w-auto md:order-1" id="navbar-bm3-collapse">
-                    <ul class="flex flex-col p-3 md:p-0 mt-2.5 font-semibold border border-slate-200 rounded-xl bg-slate-50 md:space-x-1 md:flex-row md:mt-0 md:border-0 md:bg-transparent dark:bg-slate-900 md:dark:bg-transparent dark:border-slate-800 text-sm">
-                        <li>
+            <!-- Animated Mobile & Tablet Drawer Sheet -->
+            <div id="mobile-nav-drawer" class="mobile-drawer-shell lg:hidden" aria-hidden="true">
+                <div class="mobile-drawer-inner">
+                    <div class="pb-3.5 pt-1 space-y-3 border-t border-slate-200/80 dark:border-slate-800">
+                        @auth
+                            <!-- Clean Full-Width Mobile Account Card -->
+                            <div class="p-3 rounded-lg bg-slate-100/90 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 space-y-2.5">
+                                <div class="flex items-start justify-between gap-2">
+                                    <div class="min-w-0">
+                                        <div class="text-sm font-bold text-slate-900 dark:text-white truncate">{{ auth()->user()->name }}</div>
+                                        <div class="text-xs font-semibold text-blue-700 dark:text-blue-400">{{ auth()->user()->roleLabel() }}</div>
+                                        <div class="text-xs text-slate-500 dark:text-slate-400 truncate">{{ auth()->user()->email }}</div>
+                                    </div>
+                                    <form method="POST" action="{{ route('logout') }}" class="shrink-0">
+                                        @csrf
+                                        <button type="submit" class="px-2.5 py-1.5 rounded-md text-xs font-semibold text-red-700 bg-red-50 border border-red-200 hover:bg-red-100 dark:bg-red-950/60 dark:text-red-300 dark:border-red-900 cursor-pointer">
+                                            Keluar
+                                        </button>
+                                    </form>
+                                </div>
+
+                                <div class="grid grid-cols-2 gap-2">
+                                    <a href="{{ route('dashboard.index') }}" class="uiv-btn-primary text-xs py-2 px-3">
+                                        {{ auth()->user()->canAccessEditorialDesk() ? 'Meja Redaksi' : 'Ruang Pembaca' }}
+                                    </a>
+                                    <a href="{{ route('bookmarks.index') }}" class="uiv-btn-secondary text-xs py-2 px-3">
+                                        Bacaan Tersimpan
+                                    </a>
+                                </div>
+                            </div>
+                        @else
+                            <div class="grid grid-cols-2 gap-2 pt-1">
+                                <a href="{{ route('login') }}" class="uiv-btn-secondary text-xs py-2">Masuk Akun</a>
+                                <a href="{{ route('register') }}" class="uiv-btn-primary text-xs py-2">Daftar Warga</a>
+                            </div>
+                        @endauth
+
+                        <!-- Tablet/Mobile Navigation Links -->
+                        <div class="grid grid-cols-3 gap-1.5 text-xs font-semibold">
                             <a
                                 href="{{ route('home') }}"
-                                class="block py-1.5 px-3 rounded-lg {{ request()->routeIs('home') ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-900' : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800' }}"
+                                class="py-2 px-2.5 rounded-lg text-center {{ request()->routeIs('home') ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-900' : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300' }}"
                             >
                                 Beranda
                             </a>
-                        </li>
-                        <li>
                             <a
                                 href="{{ route('posts.index') }}"
-                                class="block py-1.5 px-3 rounded-lg {{ request()->routeIs('posts.*') ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-900' : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800' }}"
+                                class="py-2 px-2.5 rounded-lg text-center {{ request()->routeIs('posts.*') ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-900' : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300' }}"
                             >
-                                Berita &amp; Edaran
+                                Berita
                             </a>
-                        </li>
-                        <li>
                             <a
                                 href="{{ route('agendas.index') }}"
-                                class="block py-1.5 px-3 rounded-lg {{ request()->routeIs('agendas.*') ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-900' : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800' }}"
+                                class="py-2 px-2.5 rounded-lg text-center {{ request()->routeIs('agendas.*') ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-900' : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300' }}"
                             >
-                                Agenda Sekolah
+                                Agenda
                             </a>
-                        </li>
-                        <li>
-                            <a
-                                href="{{ route('system.guide') }}"
-                                class="block py-1.5 px-3 rounded-lg {{ request()->routeIs('system.guide') ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-900' : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800' }}"
-                            >
-                                Panduan &amp; Diagram
-                            </a>
-                        </li>
-                        @auth
-                            <li>
-                                <a
-                                    href="{{ route('dashboard.index') }}"
-                                    class="block py-1.5 px-3 rounded-lg {{ request()->routeIs('dashboard.*') || request()->routeIs('editorial.*') ? 'bg-blue-700 text-white' : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800' }}"
-                                >
-                                    {{ auth()->user()->canAccessEditorialDesk() ? 'Meja Redaksi' : 'Ruang Pembaca' }}
-                                </a>
-                            </li>
-                        @else
-                            <li class="sm:hidden pt-2 mt-2 border-t border-slate-200 dark:border-slate-800 grid grid-cols-2 gap-2">
-                                <a href="{{ route('login') }}" class="uiv-btn-secondary text-xs py-2">Masuk</a>
-                                <a href="{{ route('register') }}" class="uiv-btn-primary text-xs py-2">Daftar</a>
-                            </li>
-                        @endauth
+                        </div>
 
-                        <li class="sm:hidden pt-2.5 mt-2 border-t border-slate-200 dark:border-slate-800 space-y-1.5">
-                            <span class="block px-1 text-xs text-slate-500 dark:text-slate-400">Sasaran informasi:</span>
+                        <!-- Audience Filter Chips -->
+                        <div class="space-y-1.5">
+                            <span class="block text-xs font-semibold text-slate-500 dark:text-slate-400">Sasaran pembaca:</span>
                             <div class="flex flex-wrap gap-1.5">
                                 @foreach ($audienceLabels as $lensKey => $lensLabel)
                                     <a
@@ -245,19 +309,19 @@
                                     </a>
                                 @endforeach
                             </div>
-                        </li>
-                    </ul>
+                        </div>
+                    </div>
                 </div>
             </div>
         </nav>
     </header>
 
-    <!-- Status & Validation Alerts -->
+    <!-- Status & Validation Alerts (clean spacing so close icon never crowds text) -->
     @if (session('status'))
         <div class="portal-container pt-3">
-            <div id="flash-status-alert" class="flex items-center p-3.5 text-emerald-800 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/70" role="status">
-                <div class="text-sm font-semibold">{{ session('status') }}</div>
-                <button type="button" data-dismiss-target="#flash-status-alert" aria-label="Tutup" class="ms-auto text-emerald-700 dark:text-emerald-300 p-1 rounded-md hover:bg-emerald-100 dark:hover:bg-emerald-900/50 cursor-pointer">
+            <div id="flash-status-alert" class="flex items-start sm:items-center justify-between gap-3 px-4 py-3 text-emerald-900 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 dark:text-emerald-200 border border-emerald-200 dark:border-emerald-800/70" role="status">
+                <div class="text-xs sm:text-sm font-semibold leading-snug">{{ session('status') }}</div>
+                <button type="button" data-dismiss-target="#flash-status-alert" aria-label="Tutup pemberitahuan" class="inline-flex items-center justify-center w-7 h-7 shrink-0 text-emerald-700 dark:text-emerald-300 rounded-md hover:bg-emerald-200/60 dark:hover:bg-emerald-900/50 cursor-pointer">
                     <svg class="w-3.5 h-3.5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 14 14">
                         <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m1 1 6 6m0 0 6 6M7 7l6-6M7 7l-6 6"/>
                     </svg>
@@ -268,7 +332,7 @@
 
     @if ($errors->any())
         <div class="portal-container pt-3">
-            <div class="p-3.5 text-sm text-red-800 rounded-xl bg-red-50 dark:bg-red-950/60 dark:text-red-300 border border-red-200 dark:border-red-900" role="alert">
+            <div class="px-4 py-3 text-sm text-red-800 rounded-xl bg-red-50 dark:bg-red-950/60 dark:text-red-300 border border-red-200 dark:border-red-900" role="alert">
                 <div class="font-bold mb-1">Periksa kembali isian berikut:</div>
                 <ul class="list-disc list-inside text-xs space-y-0.5">
                     @foreach ($errors->all() as $error)
@@ -279,62 +343,60 @@
         </div>
     @endif
 
-    <main class="grow">
+    <main id="page-stage" class="page-stage grow">
         @yield('content')
     </main>
 
-    <!-- Footer -->
+    <!-- Authentic School Footer (no meta competition links) -->
     <footer class="mt-14 bg-white dark:bg-gray-900 border-t border-slate-200 dark:border-slate-800">
         <div class="portal-container py-8">
             <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
                 <div class="md:col-span-5 space-y-2">
                     <div class="text-base font-bold text-slate-900 dark:text-white">Warta BM3 — SMK Bina Mandiri Multimedia</div>
                     <p class="text-sm text-slate-600 dark:text-slate-400 max-w-md leading-relaxed">
-                        Portal berita kegiatan siswa, pengumuman akademik resmi, dan jadwal agenda sekolah terpadu.
-                    </p>
-                    <p class="text-xs text-slate-500 dark:text-slate-400">
-                        Modul A Lomba Web Development Kelas 11 &amp; 12 PPLG. Data awal merupakan simulasi redaksi sekolah.
+                        Portal informasi satu pintu untuk berita kegiatan siswa, edaran akademik resmi, dan kalender agenda sekolah.
                     </p>
                 </div>
 
                 <div class="md:col-span-3 space-y-2">
-                    <h2 class="text-sm font-bold text-slate-900 dark:text-white">Halaman</h2>
+                    <h2 class="text-sm font-bold text-slate-900 dark:text-white">Navigasi</h2>
                     <ul class="text-sm text-slate-600 dark:text-slate-400 space-y-1.5">
-                        <li><a href="{{ route('home') }}" class="hover:text-blue-700 dark:hover:text-blue-400">Beranda</a></li>
+                        <li><a href="{{ route('home') }}" class="hover:text-blue-700 dark:hover:text-blue-400">Beranda Utama</a></li>
                         <li><a href="{{ route('posts.index') }}" class="hover:text-blue-700 dark:hover:text-blue-400">Arsip Berita &amp; Edaran</a></li>
-                        <li><a href="{{ route('agendas.index') }}" class="hover:text-blue-700 dark:hover:text-blue-400">Kalender Agenda (.ics)</a></li>
-                        <li><a href="{{ route('system.guide') }}" class="hover:text-blue-700 dark:hover:text-blue-400">Berkas ERD, Flowchart &amp; XAMPP</a></li>
+                        <li><a href="{{ route('agendas.index') }}" class="hover:text-blue-700 dark:hover:text-blue-400">Kalender Agenda Sekolah</a></li>
                     </ul>
                 </div>
 
                 <div class="md:col-span-4 space-y-2.5">
-                    <h2 class="text-sm font-bold text-slate-900 dark:text-white">Redaksi OSIS &amp; Pembina</h2>
+                    <h2 class="text-sm font-bold text-slate-900 dark:text-white">Layanan Redaksi &amp; Warga</h2>
                     <p class="text-sm text-slate-600 dark:text-slate-400">
-                        Pengurus OSIS dan ekstrakurikuler dapat mengirim draf liputan atau usulan agenda melalui meja redaksi.
+                        Pengurus OSIS, ekstrakurikuler, dan warga sekolah dapat mengirim liputan kegiatan serta memantau jadwal acara.
                     </p>
                     <div>
                         @auth
-                            <a href="{{ route('dashboard.index') }}" class="uiv-btn-secondary text-xs py-1.5 px-3">Buka Meja Redaksi</a>
+                            <a href="{{ route('dashboard.index') }}" class="uiv-btn-secondary text-xs py-1.5 px-3">
+                                {{ auth()->user()->canAccessEditorialDesk() ? 'Buka Meja Redaksi' : 'Buka Ruang Pembaca' }}
+                            </a>
                         @else
-                            <a href="{{ route('login') }}" class="uiv-btn-secondary text-xs py-1.5 px-3">Masuk Akun Redaksi / Siswa</a>
+                            <a href="{{ route('login') }}" class="uiv-btn-secondary text-xs py-1.5 px-3">Masuk Akun Sekolah</a>
                         @endauth
                     </div>
                 </div>
             </div>
 
             <div class="mt-6 pt-5 border-t border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
-                <span>SMK Bina Mandiri Multimedia — Program Keahlian PPLG, DKV, TJKT &amp; BCF</span>
-                <span>Presentasi &amp; Demonstrasi Karya: 21 Desember 2026</span>
+                <span>&copy; {{ date('Y') }} SMK Bina Mandiri Multimedia — Humas &amp; Redaksi Jurnalistik Siswa</span>
+                <span>Program Keahlian PPLG, DKV, TJKT &amp; BCF</span>
             </div>
         </div>
     </footer>
 
     <!-- Mobile Ergonomic Bottom Navigation Bar (<768px) -->
-    <nav aria-label="Navigasi cepat seluler" class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 dark:bg-gray-900/95 backdrop-blur-sm border-t border-slate-200 dark:border-slate-800">
+    <nav aria-label="Navigasi cepat seluler" class="mobile-bottom-nav md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 dark:bg-gray-900/95 backdrop-blur-sm border-t border-slate-200 dark:border-slate-800">
         <div class="grid grid-cols-4 h-14 text-xs font-semibold">
             <a
                 href="{{ route('home') }}"
-                class="flex flex-col items-center justify-center gap-0.5 {{ request()->routeIs('home') ? 'text-blue-700 dark:text-blue-400' : 'text-slate-500 dark:text-slate-400' }}"
+                class="mobile-tab-link flex flex-col items-center justify-center gap-0.5 {{ request()->routeIs('home') ? 'text-blue-700 dark:text-blue-400' : 'text-slate-500 dark:text-slate-400' }}"
             >
                 <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                     <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>
@@ -344,7 +406,7 @@
 
             <a
                 href="{{ route('posts.index') }}"
-                class="flex flex-col items-center justify-center gap-0.5 {{ request()->routeIs('posts.*') ? 'text-blue-700 dark:text-blue-400' : 'text-slate-500 dark:text-slate-400' }}"
+                class="mobile-tab-link flex flex-col items-center justify-center gap-0.5 {{ request()->routeIs('posts.*') ? 'text-blue-700 dark:text-blue-400' : 'text-slate-500 dark:text-slate-400' }}"
             >
                 <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                     <path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/>
@@ -354,7 +416,7 @@
 
             <a
                 href="{{ route('agendas.index') }}"
-                class="flex flex-col items-center justify-center gap-0.5 {{ request()->routeIs('agendas.*') ? 'text-blue-700 dark:text-blue-400' : 'text-slate-500 dark:text-slate-400' }}"
+                class="mobile-tab-link flex flex-col items-center justify-center gap-0.5 {{ request()->routeIs('agendas.*') ? 'text-blue-700 dark:text-blue-400' : 'text-slate-500 dark:text-slate-400' }}"
             >
                 <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                     <rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/>
@@ -365,17 +427,17 @@
             @auth
                 <a
                     href="{{ route('dashboard.index') }}"
-                    class="flex flex-col items-center justify-center gap-0.5 {{ request()->routeIs('dashboard.*') || request()->routeIs('editorial.*') ? 'text-blue-700 dark:text-blue-400' : 'text-slate-500 dark:text-slate-400' }}"
+                    class="mobile-tab-link flex flex-col items-center justify-center gap-0.5 {{ request()->routeIs('dashboard.*') || request()->routeIs('editorial.*') ? 'text-blue-700 dark:text-blue-400' : 'text-slate-500 dark:text-slate-400' }}"
                 >
                     <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                         <rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/>
                     </svg>
-                    <span>Redaksi</span>
+                    <span>{{ auth()->user()->canAccessEditorialDesk() ? 'Redaksi' : 'Akun' }}</span>
                 </a>
             @else
                 <a
                     href="{{ route('login') }}"
-                    class="flex flex-col items-center justify-center gap-0.5 {{ request()->routeIs('login') || request()->routeIs('register') ? 'text-blue-700 dark:text-blue-400' : 'text-slate-500 dark:text-slate-400' }}"
+                    class="mobile-tab-link flex flex-col items-center justify-center gap-0.5 {{ request()->routeIs('login') || request()->routeIs('register') ? 'text-blue-700 dark:text-blue-400' : 'text-slate-500 dark:text-slate-400' }}"
                 >
                     <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                         <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>

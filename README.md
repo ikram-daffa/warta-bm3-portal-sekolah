@@ -56,11 +56,12 @@ Kata sandi untuk seluruh akun uji: **`password123`** (tersedia tombol isi-otomat
 
 ---
 
-## Berkas Desain & Diagram Lomba
+## Berkas Desain & Diagram Lomba (Sesuai Ketentuan Poin f & i)
 
-- **Halaman Visual Interaktif di Aplikasi (`/panduan-sistem`):** Buka menu **Panduan Sistem** di web (`http://127.0.0.1:8000/panduan-sistem` atau `https://warta-bm3-portal.vercel.app/panduan-sistem`) untuk melihat diagram ERD 8 tabel, Flowchart publikasi berjenjang, tabel akun uji, dan tombol **Cetak PDF**.
+Berkas desain, diagram, dan panduan lokal disimpan rapi sebagai dokumen repositori pendukung demonstrasi (tidak dicampur ke dalam menu navigasi publik portal sekolah):
+
+- **ERD Database 8 Tabel, Flowchart Alur Redaksi, & Panduan Tanya Jawab Juri:** Lihat [DOKUMEN_PENDUKUNG_LOMBA.md](./DOKUMEN_PENDUKUNG_LOMBA.md)
 - **Dump Database MySQL XAMPP Siap Impor:** [database/db_portal_bm3.sql](./database/db_portal_bm3.sql)
-- **ERD Database, Flowchart Alur Redaksi, & Panduan Tanya Jawab Juri:** Lihat [DOKUMEN_PENDUKUNG_LOMBA.md](./DOKUMEN_PENDUKUNG_LOMBA.md)
 - **Konteks Produk:** Lihat [PRODUCT.md](./PRODUCT.md)
 - **Dokumentasi Sistem Desain:** Lihat [DESIGN.md](./DESIGN.md)
 

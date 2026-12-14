@@ -185,13 +185,8 @@ class PortalBeritaAgendaTest extends TestCase
         ]);
     }
 
-    public function test_system_guide_page_and_admin_user_role_and_category_management_work(): void
+    public function test_admin_user_role_and_category_management_work(): void
     {
-        $this->get(route('system.guide'))
-            ->assertOk()
-            ->assertSeeText('Entity Relationship Diagram')
-            ->assertSeeText('Flowchart');
-
         $admin = User::factory()->admin()->create();
         $student = User::factory()->create(['role' => User::ROLE_STUDENT]);
         $category = Category::factory()->create(['name' => 'Rubrik Lama']);

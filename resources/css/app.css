@@ -9,6 +9,10 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+@view-transition {
+    navigation: auto;
+}
+
 /* Self-hosted Source Sans 3 (Natural Humanist Sans-Serif) */
 @font-face {
     font-family: 'Source Sans 3';
@@ -167,69 +171,148 @@ html.dark {
         display: none;
     }
 
-    /* Clean subtle Uiverse Theme Toggle Switch */
-    .uiv-theme-switch {
-        position: relative;
+    /* Tactile Square Header Icon Button (36x36, replaces wide clunky toggle switch) */
+    .uiv-icon-btn {
         display: inline-flex;
         align-items: center;
-        width: 3.15rem;
-        height: 1.75rem;
+        justify-content: center;
+        width: 2.25rem;
+        height: 2.25rem;
+        border-radius: 0.5rem;
+        background-color: var(--color-card-muted);
+        color: var(--color-fg);
+        border: 1px solid var(--color-border);
         cursor: pointer;
-        user-select: none;
         flex-shrink: 0;
+        touch-action: manipulation;
+        transition:
+            background-color 150ms var(--ease-ui),
+            border-color 150ms var(--ease-ui),
+            transform 120ms var(--ease-ui);
     }
 
-    .uiv-theme-switch input {
-        position: absolute;
+    .uiv-icon-btn:hover {
+        border-color: var(--color-border-strong);
+        background-color: #e2e8f0;
+    }
+
+    html.dark .uiv-icon-btn:hover {
+        background-color: #334155;
+    }
+
+    .uiv-icon-btn:active {
+        transform: scale(0.95);
+        transition-duration: 0ms;
+    }
+
+    .theme-icon-sun {
+        display: none;
+    }
+
+    .theme-icon-moon {
+        display: block;
+    }
+
+    html.dark .theme-icon-sun {
+        display: block;
+    }
+
+    html.dark .theme-icon-moon {
+        display: none;
+    }
+
+    /* Smooth Mobile & Tablet Header Drawer */
+    .mobile-drawer-shell {
+        display: grid;
+        grid-template-rows: 0fr;
         opacity: 0;
-        width: 0;
-        height: 0;
+        pointer-events: none;
+        transition:
+            grid-template-rows 220ms var(--ease-ui),
+            opacity 180ms var(--ease-ui);
     }
 
-    .uiv-theme-track {
-        position: relative;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
+    .mobile-drawer-shell.is-open {
+        grid-template-rows: 1fr;
+        opacity: 1;
+        pointer-events: auto;
+    }
+
+    .mobile-drawer-inner {
+        overflow: hidden;
+    }
+
+    /* Tactile Mobile Bottom Tab Press */
+    .mobile-tab-link {
+        touch-action: manipulation;
+        transition:
+            color 150ms var(--ease-ui),
+            transform 120ms var(--ease-ui);
+    }
+
+    .mobile-tab-link:active {
+        transform: scale(0.94);
+        transition-duration: 0ms;
+    }
+
+    /* Top Page Navigation Progress Bar (GPU transform only, never width) */
+    .page-nav-progress {
+        position: fixed;
+        inset-inline: 0;
+        top: 0;
+        height: 2.5px;
+        z-index: 80;
+        pointer-events: none;
+        opacity: 0;
+        transition: opacity 160ms var(--ease-ui);
+    }
+
+    .page-nav-progress.is-active {
+        opacity: 1;
+    }
+
+    .page-nav-progress-bar {
         width: 100%;
         height: 100%;
-        padding-inline: 0.36rem;
-        border-radius: 9999px;
-        background-color: #e2e8f0;
-        border: 1px solid #cbd5e1;
+        background-color: var(--color-brand);
+        transform-origin: left center;
+        transform: scaleX(var(--nav-progress, 0));
+        transition: transform 280ms var(--ease-ui);
+    }
+
+    /* Page Stage Continuity & Smooth Entrance/Exit */
+    .site-header {
+        view-transition-name: site-header;
+    }
+
+    .mobile-bottom-nav {
+        view-transition-name: mobile-bottom-nav;
+    }
+
+    .page-stage {
+        view-transition-name: page-main;
+        opacity: 1;
+        transform: translateY(0);
         transition:
-            background-color 200ms var(--ease-ui),
-            border-color 200ms var(--ease-ui);
+            opacity 210ms var(--ease-ui),
+            transform 210ms var(--ease-ui);
+
+        @starting-style {
+            opacity: 0.96;
+            transform: translateY(5px);
+        }
     }
 
-    html.dark .uiv-theme-track {
-        background-color: #1e293b;
-        border-color: #334155;
-    }
-
-    .uiv-theme-thumb {
-        position: absolute;
-        top: 2px;
-        left: 2px;
-        width: 1.35rem;
-        height: 1.35rem;
-        border-radius: 9999px;
-        background-color: #ffffff;
-        box-shadow: 0 1px 3px rgba(15, 23, 42, 0.18);
-        transform: translateX(0);
+    .page-stage.is-leaving {
+        opacity: 0.42;
+        transform: translateY(-4px);
         transition:
-            transform 200ms var(--ease-ui),
-            background-color 200ms var(--ease-ui);
+            opacity 130ms var(--ease-ui),
+            transform 130ms var(--ease-ui);
     }
 
-    html.dark .uiv-theme-thumb {
-        transform: translateX(1.4rem);
-        background-color: #3b82f6;
-    }
-
-    .uiv-theme-switch input:focus-visible + .uiv-theme-track {
-        outline: 2px solid var(--color-brand);
-        outline-offset: 2px;
+    .fragment-swap-enter {
+        animation: bm3-fragment-in 190ms var(--ease-ui);
     }
 
     /* Restrained Flowbite + Uiverse Primary Button (zero neon glow) */
@@ -464,7 +547,67 @@ html.dark {
     }
 }
 
+@keyframes bm3-page-out {
+    from {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    to {
+        opacity: 0;
+        transform: translateY(-5px);
+    }
+}
+
+@keyframes bm3-page-in {
+    from {
+        opacity: 0;
+        transform: translateY(7px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes bm3-fragment-in {
+    from {
+        opacity: 0;
+        transform: translateY(5px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+::view-transition-old(site-header),
+::view-transition-new(site-header),
+::view-transition-old(mobile-bottom-nav),
+::view-transition-new(mobile-bottom-nav) {
+    animation: none;
+    mix-blend-mode: normal;
+}
+
+::view-transition-old(page-main) {
+    animation: 130ms cubic-bezier(0.22, 1, 0.36, 1) both bm3-page-out;
+}
+
+::view-transition-new(page-main) {
+    animation: 220ms cubic-bezier(0.22, 1, 0.36, 1) both bm3-page-in;
+}
+
+[data-theme-switching],
+[data-theme-switching] *,
+[data-theme-switching] *::before,
+[data-theme-switching] *::after {
+    transition: none !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
+    @view-transition {
+        navigation: none;
+    }
+
     *,
     *::before,
     *::after {
