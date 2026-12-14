@@ -1,15 +1,15 @@
 ---
 name: Warta BM3
-description: Sistem desain portal berita dan agenda modern berbasis blok komponen Flowbite dan mikro-interaksi Uiverse untuk SMK Bina Mandiri Multimedia.
+description: Sistem desain portal berita dan agenda sekolah yang natural, bersih, dan ramah perangkat seluler berbasis komponen Flowbite dengan tipografi humanis Source Sans 3.
 colors:
-  royal-brand: "#2563eb"
-  royal-deep: "#1d4ed8"
-  royal-soft: "#eff6ff"
-  emerald-verified: "#059669"
+  school-blue: "#1d4ed8"
+  school-blue-deep: "#1e40af"
+  school-blue-soft: "#eff6ff"
+  emerald-verified: "#047857"
   emerald-soft: "#ecfdf5"
-  amber-curation: "#d97706"
+  amber-notice: "#b45309"
   amber-soft: "#fffbeb"
-  crimson-urgent: "#dc2626"
+  crimson-alert: "#b91c1c"
   slate-canvas: "#f8fafc"
   card-white: "#ffffff"
   slate-well: "#f1f5f9"
@@ -21,177 +21,162 @@ colors:
   midnight-card: "#111827"
 typography:
   display:
-    fontFamily: "Archivo, system-ui, -apple-system, sans-serif"
-    fontSize: "2.25rem"
+    fontFamily: "Source Sans 3, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif"
+    fontSize: "1.875rem"
     fontWeight: 700
-    lineHeight: 1.2
+    lineHeight: 1.25
   headline:
-    fontFamily: "Archivo, system-ui, -apple-system, sans-serif"
-    fontSize: "1.5rem"
+    fontFamily: "Source Sans 3, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif"
+    fontSize: "1.375rem"
     fontWeight: 700
-    lineHeight: 1.28
+    lineHeight: 1.3
   title:
-    fontFamily: "Archivo, system-ui, -apple-system, sans-serif"
+    fontFamily: "Source Sans 3, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif"
     fontSize: "1.125rem"
     fontWeight: 700
     lineHeight: 1.35
   body:
-    fontFamily: "Archivo, system-ui, -apple-system, sans-serif"
+    fontFamily: "Source Sans 3, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif"
     fontSize: "1rem"
     fontWeight: 400
-    lineHeight: 1.55
+    lineHeight: 1.6
   control:
-    fontFamily: "Archivo, system-ui, -apple-system, sans-serif"
-    fontSize: "0.875rem"
+    fontFamily: "Source Sans 3, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif"
+    fontSize: "0.9375rem"
     fontWeight: 600
-    lineHeight: 1.4
+    lineHeight: 1.35
   label:
-    fontFamily: "Archivo, system-ui, -apple-system, sans-serif"
-    fontSize: "0.8125rem"
+    fontFamily: "Source Sans 3, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif"
+    fontSize: "0.875rem"
     fontWeight: 600
     lineHeight: 1.3
   caption:
-    fontFamily: "Archivo, system-ui, -apple-system, sans-serif"
+    fontFamily: "Source Sans 3, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif"
     fontSize: "0.75rem"
     fontWeight: 500
     lineHeight: 1.35
-  mono:
-    fontFamily: "JetBrains Mono, ui-monospace, monospace"
-    fontSize: "0.875rem"
-    fontWeight: 700
-    lineHeight: 1.3
 rounded:
-  md: "12px"
-  lg: "16px"
+  sm: "6px"
+  md: "8px"
+  lg: "12px"
   pill: "9999px"
 spacing:
   xs: "4px"
   sm: "8px"
   md: "16px"
-  lg: "24px"
-  xl: "40px"
+  lg: "20px"
+  xl: "32px"
 components:
   button-primary:
-    backgroundColor: "{colors.royal-brand}"
+    backgroundColor: "{colors.school-blue}"
     textColor: "{colors.card-white}"
     rounded: "{rounded.md}"
-    padding: "11px 19px"
+    padding: "9px 17px"
   button-primary-hover:
-    backgroundColor: "{colors.royal-deep}"
+    backgroundColor: "{colors.school-blue-deep}"
   button-secondary:
     backgroundColor: "{colors.card-white}"
     textColor: "{colors.slate-ink}"
     rounded: "{rounded.md}"
-    padding: "10px 18px"
+    padding: "9px 16px"
   pill-filter:
     backgroundColor: "{colors.card-white}"
     textColor: "{colors.slate-body}"
-    rounded: "{rounded.pill}"
-    padding: "7px 15px"
+    rounded: "{rounded.md}"
+    padding: "6px 14px"
   pill-filter-active:
-    backgroundColor: "{colors.royal-brand}"
+    backgroundColor: "{colors.slate-ink}"
     textColor: "{colors.card-white}"
-    rounded: "{rounded.pill}"
-    padding: "7px 15px"
+    rounded: "{rounded.md}"
+    padding: "6px 14px"
 ---
 
 # Design System: Warta BM3
 
 ## Overview
 
-**Creative North Star: "Flowbite Architecture, Uiverse Tactile Craft"**
+**Creative North Star: "Natural Campus Clarity"**
 
-Warta BM3 menggabungkan ketegasan arsitektur blok UI **Flowbite** (Sticky Navbar dengan menu dropdown interaktif, Banner Pengumuman yang dapat ditutup, Bento Hero Overlay Card, Vertical Timeline, Blog Card Grid 3 kolom, dan Tabel Data Dasbor) dengan komponen mikro-interaksi terpoles khas **Uiverse** (sakelar tema matahari/bulan geser, tombol kapsul dengan ikon meluncur, bilah pencarian `Ctrl+K`, ubin penghitung mundur digital, serta kartu sorot angkat-halus).
+Warta BM3 dirancang sebagai portal berita dan agenda resmi SMK Bina Mandiri Multimedia yang terasa jujur, natural, dan nyaman diakses sehari-hari baik lewat ponsel siswa maupun layar laptop guru. Sistem ini memanfaatkan struktur interaktif **Flowbite** yang bersih serta kontrol taktil halus tanpa dekorasi berlebihan yang biasa ditemukan pada antarmuka generik buatan AI.
 
 **Key Characteristics:**
-- Permukaan kartu modern bersih (`#FFFFFF` di atas kanvas `#F8FAFC`, serta `#111827` di atas `#0B1120` pada mode gelap `.dark`).
-- Sudut kartu lembut modern (`12px` hingga `16px`) dengan bayangan bertingkat yang terangkat halus saat disentuh.
-- Komponen JS interaktif resmi Flowbite (`dropdown`, `collapse`, `dismiss`) dipadukan transisi CSS `transform` 60fps bergaya Uiverse.
-- Tipografi sans geometris modern `Archivo` swahost dengan angka digital tabular `JetBrains Mono`.
+- Tipografi humanis **`Source Sans 3`** swahost untuk seluruh judul, navigasi, isi bacaan, dan angka tabular (`tabular-nums`), memberikan proporsi huruf yang hangat dan alami dalam bahasa Indonesia.
+- Foto liputan tampil utuh tanpa tertutupi tumpukan lencana mengambang atau lapisan gradasi pekat di atas wajah subjek.
+- Optimalisasi mobile-first: bilah navigasi bawah khusus layar seluler, saringan rubrik geser satu baris (`overflow-x: auto`), indikator titik acara pada kalender seluler, dan tampilan kartu responsif pengganti tabel lebar di layar sempit.
+- Bebas efek pendaran neon, lompatan kartu berlebih, avatar inisial repetitif, maupun spanduk pemasaran SaaS.
 
 ## Colors
 
-Palet bertumpu pada kontras bersih Slate dengan sinyal utama Royal Blue khas Flowbite serta indikator status fungsional.
+Palet menggunakan spektrum Slate terang dan gelap yang bersih dengan aksen biru sekolah yang tenang serta warna status fungsional berasio kontras AA.
 
 ### Primary
-- **Royal Brand**: Digunakan untuk tombol aksi utama Uiverse, navigasi aktif, lencana rubrik utama, cincin fokus, dan sorotan garis atas kartu saat disentuh.
+- **School Blue**: Digunakan secara terukur pada tombol aksi utama, penanda rubrik berita, tanggal aktif pada kalender, serta bilah progres baca.
 
 ### Secondary
-- **Emerald Verified**: Menandai widget Agenda Terdekat, status artikel resmi terbit, dan konfirmasi kehadiran RSVP.
+- **Emerald Verified**: Menandai bagian agenda sekolah terdekat dan status artikel resmi terbit.
 
 ### Tertiary
-- **Amber Curation**: Menandai naskah siswa di antrean Meja Kurasi Pembina serta edaran resmi penting.
+- **Amber Notice**: Digunakan untuk bilah pengumuman/edaran penting di puncak beranda serta antrean naskah kurasi pembina.
 
 ### Neutral
-- **Slate Canvas & Midnight Canvas**: Latar belakang halaman utama pada mode terang dan gelap.
-- **Card White & Midnight Card**: Permukaan kartu berita, panel kalender, navbar, dan tabel dasbor.
-- **Slate Ink, Slate Body & Slate Muted**: Hirarki teks kontras tinggi untuk judul, isi artikel, dan metadata waktu.
-- **Slate Border**: Garis pembatas halus pada kartu, tabel, dan input formulir.
+- **Slate Canvas & Midnight Canvas**: Latar dasar halaman pada mode terang dan gelap.
+- **Card White & Midnight Card**: Permukaan kartu berita, panel kalender, navbar, dan meja redaksi.
+- **Slate Ink, Slate Body & Slate Muted**: Hirarki warna teks dengan kontras minimal 4.7:1 untuk metadata dan di atas 12:1 untuk judul.
+- **Slate Border**: Garis batas halus `1px` pada seluruh kontainer dan kontrol.
 
 ### Named Rules
-**The Clean Slate Rule.** Seluruh permukaan netral menggunakan spektrum Slate bersih dan tajam pada mode terang maupun gelap, tanpa rona krem kekuningan.
+**The Zero-Glow Rule.** Tombol dan kartu tidak pernah memakai bayangan berwarna berpendar (colored glow shadow); penekanan diperoleh dari kontras warna solid yang bersih.
 
 ## Typography
 
-**Display & Body Font:** Archivo (dengan fallback system-ui, sans-serif)
-**Label/Mono Font:** JetBrains Mono (untuk ubin hitung mundur digital, tanggal, dan penghitung statistik)
+**Display & Body Font:** Source Sans 3 (dengan fallback sistem `-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif`)
 
-**Character:** Penggunaan `Archivo` secara konsisten di seluruh tajuk, kartu, dan kontrol menghasilkan tampilan portal teknologi sekolah yang modern, ringkas, dan cepat dipindai, didukung `JetBrains Mono` untuk ketepatan angka waktu nyata.
+**Character:** `Source Sans 3` memiliki bukaan huruf lebar dan proporsi humanis yang tidak kaku, sehingga nyaman dibaca cepat pada layar ponsel kecil maupun artikel panjang.
 
 ### Hierarchy
-- **Display** (700, 1.875rem–2.25rem, line-height 1.2): Tajuk berita utama pada Bento Hero Overlay dan halaman baca artikel.
-- **Headline** (700, 1.25rem–1.5rem, line-height 1.28): Kepala seksi beranda, kalender bulanan, dan meja redaksi.
-- **Title** (700, 1.125rem, line-height 1.35): Judul kartu berita pada grid 3 kolom dan kartu agenda.
-- **Body** (400, 0.875rem–1.0625rem, line-height 1.55–1.8): Ringkasan kartu serta isi artikel penuh dengan lebar baca `70ch`.
-- **Label & Pill** (600–700, 0.75rem–0.8125rem): Lencana status berbentuk kapsul penuh (`rounded-full`).
+- **Display** (700, 1.5rem–1.875rem, line-height 1.25): Judul berita utama dan halaman baca artikel.
+- **Headline** (700, 1.125rem–1.375rem, line-height 1.3): Kepala seksi beranda, kalender, dan meja redaksi.
+- **Title** (700, 1rem–1.125rem, line-height 1.35): Judul kartu daftar berita dan agenda.
+- **Body** (400, 0.9375rem–1.0625rem, line-height 1.55–1.78): Teks antarmuka dan kolom baca artikel (`max-width: 68ch`).
+- **Label & Control** (600, 0.75rem–0.875rem): Tombol saringan, penanda kategori teks, dan metadata tanggal berfitur `font-variant-numeric: tabular-nums`.
 
 ## Layout
 
-Kontainer utama (`portal-container`) dibatasi pada `82rem` di tengah layar. Halaman depan dibuka dengan **Bento Grid 12 Kolom**: 7 kolom kiri untuk kartu Hero foto penuh berlapis scrim gelap bawah, dan 5 kolom kanan untuk kartu Radar Agenda Terdekat yang memuat 4 ubin hitung mundur digital beserta linimasa vertikal Flowbite. Daftar berita di bawahnya tersusun dalam grid responsif 3 kolom (`1 -> 2 -> 3` kolom).
+Kontainer utama (`portal-container`) dibatasi pada `78rem`. Di desktop, bagian atas halaman depan menampilkan grid 12 kolom (`7` kolom berita utama dengan foto bersih di atas teks + `5` kolom panel hitung mundur agenda terdekat). Di layar seluler (`<768px`), seluruh saringan rubrik menjadi baris geser horizontal tunggal, tabel dasbor berubah menjadi daftar kartu vertikal, kalender menampilkan titik penanda acara yang rapi, dan bilah navigasi tetap hadir di tepi bawah layar.
 
 ## Elevation & Depth
 
-Kartu memiliki bayangan dasar tipis (`--shadow-card`) saat diam dan terangkat `-4px` disertai bayangan lembut (`--shadow-lift`) serta garis aksen biru di tepi atas ketika disentuh kursor.
-
-### Shadow Vocabulary
-- **Card Rest** (`0 1px 3px rgba(15, 23, 42, 0.06)`): Bayangan dasar seluruh kartu putih.
-- **Uiverse Hover Lift** (`0 16px 32px -10px rgba(15, 23, 42, 0.14)`): Elevasi interaktif saat kartu berita atau peran akun uji disentuh.
+Permukaan kartu mengandalkan bingkai `1px` dan bayangan netral sangat tipis (`0 1px 2px rgba(15, 23, 42, 0.04)`), tanpa animasi angkat berlebih.
 
 ## Shapes
 
-Kartu kontainer menggunakan radius `16px` (`rounded-2xl`), tombol dan kolom input menggunakan radius `12px` (`rounded-xl`), sedangkan lencana status, sakelar tema, dan tab filter memakai bentuk kapsul penuh (`9999px`).
+Kontainer kartu menggunakan sudut natural `12px` (`rounded-xl`), sedangkan tombol, kolom input, ubin hitung mundur, dan tab saringan memakai sudut `8px` (`rounded-lg`).
 
 ## Components
 
 ### Buttons
-- **Shape:** Kapsul persegi-lembut (`12px` radius).
-- **Primary (`uiv-btn-primary`):** Latar Royal Brand dengan bayangan biru halus dan kotak ikon transparan di sisi kanan yang bergeser `3px` saat disentuh.
-- **Secondary (`uiv-btn-secondary`):** Tombol taktil Uiverse berbingkai tegas dengan bibir bayangan bawah `2px` yang menekan turun saat diklik.
+- **Shape:** Sudut `8px` (`rounded-lg`) tanpa kapsul ikon dekoratif tambahan.
+- **Primary (`uiv-btn-primary`):** Latar School Blue solid dengan teks putih bersih.
+- **Secondary (`uiv-btn-secondary`):** Latar Card White dengan bingkai Slate Border tegas.
 
 ### Chips
-- **Style (`uiv-pill`):** Kapsul penuh (`9999px`) berbingkai tipis Slate Border.
-- **State:** Status aktif mengubah latar menjadi Royal Brand penuh dengan teks putih dan bayangan biru lembut.
+- **Style (`uiv-pill`):** Tombol saringan `8px` tidak terbungkus (`whitespace-nowrap`) untuk geser horizontal mulus di layar ponsel; status aktif memakai latar Slate Ink kontras tinggi.
 
 ### Cards / Containers
-- **Corner Style:** `16px` (`rounded-2xl`) dengan animasi garis sorot atas `3px` (`transform: scaleX()`).
-- **Background:** Card White (`#FFFFFF`) di mode terang dan Midnight Card (`#111827`) di mode gelap.
+- **Corner Style:** `12px` (`rounded-xl`) dengan pemisahan jelas antara bingkai foto dan ruang teks di bawahnya.
 
 ### Inputs / Fields
-- **Style (`fb-input`):** Kolom masukan bergaya Flowbite dengan radius `12px`, ikon kaca pembesar di kiri, dan petunjuk pintasan `Ctrl K` di kanan.
-- **Focus:** Cincin fokus `2px` Royal Brand muncul seketika.
+- **Style (`fb-input`):** Kolom pencarian dan formulir `8px` bersih tanpa label pintasan pengembang yang tidak relevan bagi warga sekolah.
 
 ### Navigation
-- **Style:** Flowbite Sticky Navbar berlapis kaca halus (`backdrop-blur-md`) dengan dropdown Lensa Pembaca, sakelar matahari/bulan Uiverse, dropdown profil pengguna, serta menu lipat seluler resmi Flowbite.
-
-### Uiverse Sun/Moon Theme Switch & Digital Countdown Tiles
-Sakelar geser bulat dengan ikon matahari dan bulan sabit untuk mengganti tema `.dark` seketika, serta 4 kotak jam digital gelap (`uiv-digit-tile`) untuk hitung mundur detik nyata menuju acara sekolah terdekat.
+- **Style:** Sticky Header ringkas di seluruh ukuran layar, dilengkapi **Mobile Bottom Navigation Bar** 4 menu utama (`Beranda`, `Berita`, `Agenda`, `Redaksi`/`Masuk`) khusus perangkat seluler.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** gunakan pola komponen resmi Flowbite (`data-dropdown-toggle`, `data-collapse-toggle`, `data-dismiss-target`) bersama kelas interaksi `.uiv-*`.
-- **Do** pastikan setiap warna permukaan memiliki pasangan mode terang dan `.dark` yang kontras dan bersih.
+- **Do** tampilkan foto dokumentasi/liputan secara utuh tanpa menumpuk lencana di atas gambar.
+- **Do** gunakan `.scroll-strip` untuk baris tombol filter di layar seluler agar halaman tidak memanjang ke bawah.
 
 ### Don't:
-- **Don't** menggunakan `transition: all` atau menganimasikan properti tata letak (`width`, `height`, `left`, `top`).
-- **Don't** mengembalikan warna latar kertas krem atau tipografi koran jadul ke komponen mana pun.
+- **Don't** menambahkan bayangan biru berpendar, avatar inisial warna-warni berulang, atau blok spanduk promosi bergaya landing page SaaS.
+- **Don't** menggunakan `transition: all` atau menganimasikan properti tata letak (`width`, `height`, `top`, `left`).

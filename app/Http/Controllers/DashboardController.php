@@ -6,6 +6,7 @@ use App\Models\Agenda;
 use App\Models\Category;
 use App\Models\Post;
 use App\Models\PostRevision;
+use App\Models\User;
 use Illuminate\Contracts\View\View;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
@@ -81,6 +82,9 @@ class DashboardController extends Controller
             ->get();
 
         $categories = Category::query()->withCount('posts')->orderBy('sort_order')->get();
+        $managedUsers = $user->isAdmin()
+            ? User::query()->withCount('posts')->orderBy('role')->orderBy('name')->get()
+            : collect();
 
         $summaryCounts = [
             'published' => Post::query()
@@ -105,6 +109,7 @@ class DashboardController extends Controller
             'agendas' => $agendas,
             'recentRevisions' => $recentRevisions,
             'categories' => $categories,
+            'managedUsers' => $managedUsers,
             'summaryCounts' => $summaryCounts,
             'statusFilter' => $statusFilter,
         ]);

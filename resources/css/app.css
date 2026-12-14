@@ -9,27 +9,25 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* Self-hosted modern typefaces */
+/* Self-hosted Source Sans 3 (Natural Humanist Sans-Serif) */
 @font-face {
-    font-family: 'Archivo';
+    font-family: 'Source Sans 3';
     font-style: normal;
     font-weight: 400 700;
     font-display: swap;
-    src: url('../../public/fonts/archivo-latin.woff2') format('woff2');
+    src: url('../../public/fonts/source-sans-3-latin.woff2') format('woff2');
 }
 
 @font-face {
-    font-family: 'JetBrains Mono';
-    font-style: normal;
-    font-weight: 500 700;
+    font-family: 'Source Sans 3';
+    font-style: italic;
+    font-weight: 400 700;
     font-display: swap;
-    src: url('../../public/fonts/jetbrains-mono-latin.woff2') format('woff2');
+    src: url('../../public/fonts/source-sans-3-italic-latin.woff2') format('woff2');
 }
 
 :root {
-    --font-ui: 'Archivo', system-ui, -apple-system, sans-serif;
-    --font-reading: 'Archivo', system-ui, -apple-system, sans-serif;
-    --font-tabular: 'JetBrains Mono', ui-monospace, monospace;
+    --font-ui: 'Source Sans 3', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 
     --color-canvas: #f8fafc;
     --color-card: #ffffff;
@@ -42,20 +40,13 @@
     --color-border: #e2e8f0;
     --color-border-strong: #cbd5e1;
 
-    --color-brand: #2563eb;
-    --color-brand-hover: #1d4ed8;
+    --color-brand: #1d4ed8;
+    --color-brand-hover: #1e40af;
     --color-brand-soft: #eff6ff;
     --color-brand-border: #bfdbfe;
 
-    --color-emerald: #059669;
-    --color-emerald-soft: #ecfdf5;
-    --color-amber: #d97706;
-    --color-amber-soft: #fffbeb;
-    --color-danger: #dc2626;
-    --color-danger-soft: #fef2f2;
-
-    --shadow-card: 0 1px 3px 0 rgba(15, 23, 42, 0.06), 0 1px 2px -1px rgba(15, 23, 42, 0.04);
-    --shadow-lift: 0 16px 32px -10px rgba(15, 23, 42, 0.14), 0 4px 10px -4px rgba(37, 99, 235, 0.08);
+    --shadow-subtle: 0 1px 2px 0 rgba(15, 23, 42, 0.04);
+    --shadow-hover: 0 4px 12px -2px rgba(15, 23, 42, 0.07);
     --ease-ui: cubic-bezier(0.22, 1, 0.36, 1);
     --reading-scale: 1;
 }
@@ -69,28 +60,20 @@ html.dark {
     --color-fg-muted: #94a3b8;
     --color-on-brand: #ffffff;
 
-    --color-border: #1e293b;
-    --color-border-strong: #334155;
+    --color-border: #1f2937;
+    --color-border-strong: #374151;
 
-    --color-brand: #3b82f6;
-    --color-brand-hover: #2563eb;
+    --color-brand: #2563eb;
+    --color-brand-hover: #3b82f6;
     --color-brand-soft: #172554;
     --color-brand-border: #1e40af;
 
-    --color-emerald: #10b981;
-    --color-emerald-soft: #064e3b;
-    --color-amber: #f59e0b;
-    --color-amber-soft: #451a03;
-    --color-danger: #ef4444;
-    --color-danger-soft: #450a0a;
-
-    --shadow-card: 0 2px 6px 0 rgba(0, 0, 0, 0.35);
-    --shadow-lift: 0 20px 36px -12px rgba(0, 0, 0, 0.65), 0 4px 12px -4px rgba(59, 130, 246, 0.18);
+    --shadow-subtle: 0 1px 2px 0 rgba(0, 0, 0, 0.25);
+    --shadow-hover: 0 6px 16px -4px rgba(0, 0, 0, 0.45);
 }
 
 @theme {
     --font-sans: var(--font-ui);
-    --font-mono: var(--font-tabular);
 }
 
 @layer base {
@@ -104,6 +87,7 @@ html.dark {
         line-height: 1.55;
         caret-color: var(--color-brand);
         scrollbar-color: var(--color-fg-muted) var(--color-card-muted);
+        -webkit-tap-highlight-color: transparent;
     }
 
     ::selection {
@@ -112,8 +96,8 @@ html.dark {
     }
 
     ::-webkit-scrollbar {
-        width: 10px;
-        height: 10px;
+        width: 8px;
+        height: 8px;
     }
 
     ::-webkit-scrollbar-track {
@@ -121,8 +105,7 @@ html.dark {
     }
 
     ::-webkit-scrollbar-thumb {
-        background: var(--color-fg-muted);
-        border: 2px solid var(--color-card-muted);
+        background: var(--color-border-strong);
         border-radius: 9999px;
     }
 
@@ -133,7 +116,7 @@ html.dark {
         font-family: var(--font-ui);
         overflow-wrap: break-word;
         min-width: 0;
-        text-wrap: balance;
+        letter-spacing: -0.01em;
     }
 
     a,
@@ -153,27 +136,41 @@ html.dark {
 
 @layer components {
     .portal-container {
-        max-width: 82rem;
+        max-width: 78rem;
         margin-inline: auto;
-        padding-inline: clamp(1rem, 2.5vw, 2rem);
+        padding-inline: clamp(0.875rem, 2.5vw, 1.75rem);
     }
 
+    /* Natural tabular numbers using Source Sans 3 (not robotic monospace) */
+    .tabular-nums-clean,
     .tabular-nums-mono {
-        font-family: var(--font-tabular);
         font-variant-numeric: tabular-nums;
     }
 
-    /* ==========================================================
-       UIVERSE COMPONENT 1: Animated Sun/Moon Sliding Theme Switch
-       ========================================================== */
+    /* Hide horizontal scrollbar on mobile touch-scroll filter strips */
+    .scroll-strip {
+        display: flex;
+        align-items: center;
+        gap: 0.45rem;
+        overflow-x: auto;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+    }
+
+    .scroll-strip::-webkit-scrollbar {
+        display: none;
+    }
+
+    /* Clean subtle Uiverse Theme Toggle Switch */
     .uiv-theme-switch {
         position: relative;
         display: inline-flex;
         align-items: center;
-        width: 3.6rem;
-        height: 1.95rem;
+        width: 3.15rem;
+        height: 1.75rem;
         cursor: pointer;
         user-select: none;
+        flex-shrink: 0;
     }
 
     .uiv-theme-switch input {
@@ -190,13 +187,13 @@ html.dark {
         justify-content: space-between;
         width: 100%;
         height: 100%;
-        padding-inline: 0.42rem;
+        padding-inline: 0.36rem;
         border-radius: 9999px;
         background-color: #e2e8f0;
         border: 1px solid #cbd5e1;
         transition:
-            background-color 220ms var(--ease-ui),
-            border-color 220ms var(--ease-ui);
+            background-color 200ms var(--ease-ui),
+            border-color 200ms var(--ease-ui);
     }
 
     html.dark .uiv-theme-track {
@@ -208,19 +205,19 @@ html.dark {
         position: absolute;
         top: 2px;
         left: 2px;
-        width: 1.55rem;
-        height: 1.55rem;
+        width: 1.35rem;
+        height: 1.35rem;
         border-radius: 9999px;
         background-color: #ffffff;
-        box-shadow: 0 2px 6px rgba(15, 23, 42, 0.2);
+        box-shadow: 0 1px 3px rgba(15, 23, 42, 0.18);
         transform: translateX(0);
         transition:
-            transform 240ms var(--ease-ui),
-            background-color 220ms var(--ease-ui);
+            transform 200ms var(--ease-ui),
+            background-color 200ms var(--ease-ui);
     }
 
     html.dark .uiv-theme-thumb {
-        transform: translateX(1.65rem);
+        transform: translateX(1.4rem);
         background-color: #3b82f6;
     }
 
@@ -229,202 +226,147 @@ html.dark {
         outline-offset: 2px;
     }
 
-    /* ==========================================================
-       UIVERSE COMPONENT 2: Sliding-Icon Capsule Primary Button
-       ========================================================== */
+    /* Restrained Flowbite + Uiverse Primary Button (zero neon glow) */
     .uiv-btn-primary {
-        position: relative;
-        display: inline-flex;
-        align-items: center;
-        gap: 0.65rem;
-        padding: 0.68rem 1.2rem;
-        border-radius: 0.75rem;
-        background-color: var(--color-brand);
-        color: #ffffff;
-        font-size: 0.875rem;
-        font-weight: 600;
-        border: 1px solid var(--color-brand);
-        box-shadow: 0 4px 14px -3px rgba(37, 99, 235, 0.42);
-        cursor: pointer;
-        text-decoration: none;
-        transition:
-            background-color 180ms var(--ease-ui),
-            transform 160ms var(--ease-ui),
-            box-shadow 180ms var(--ease-ui);
-    }
-
-    .uiv-btn-primary:hover {
-        background-color: var(--color-brand-hover);
-        transform: translateY(-2px);
-        box-shadow: 0 8px 20px -4px rgba(37, 99, 235, 0.52);
-    }
-
-    .uiv-btn-primary:active {
-        transform: translateY(0);
-    }
-
-    .uiv-btn-primary .uiv-btn-icon {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        width: 1.45rem;
-        height: 1.45rem;
-        border-radius: 0.45rem;
-        background-color: rgba(255, 255, 255, 0.2);
-        transition: transform 180ms var(--ease-ui);
-    }
-
-    .uiv-btn-primary:hover .uiv-btn-icon {
-        transform: translateX(3px);
-    }
-
-    /* ==========================================================
-       UIVERSE COMPONENT 3: Tactile 3D Press Outline Button
-       ========================================================== */
-    .uiv-btn-secondary {
         display: inline-flex;
         align-items: center;
         justify-content: center;
         gap: 0.5rem;
-        padding: 0.62rem 1.1rem;
-        border-radius: 0.75rem;
-        background-color: var(--color-card);
-        color: var(--color-fg);
-        font-size: 0.875rem;
+        padding: 0.58rem 1.05rem;
+        border-radius: 0.5rem;
+        background-color: var(--color-brand);
+        color: #ffffff;
+        font-size: 0.9375rem;
         font-weight: 600;
-        border: 1px solid var(--color-border-strong);
-        box-shadow: 0 2px 0 0 var(--color-border);
+        line-height: 1.3;
+        border: 1px solid var(--color-brand);
         cursor: pointer;
         text-decoration: none;
         transition:
-            background-color 160ms var(--ease-ui),
-            border-color 160ms var(--ease-ui),
-            transform 140ms var(--ease-ui),
-            box-shadow 140ms var(--ease-ui);
+            background-color 150ms var(--ease-ui),
+            border-color 150ms var(--ease-ui),
+            transform 120ms var(--ease-ui);
+    }
+
+    .uiv-btn-primary:hover {
+        background-color: var(--color-brand-hover);
+        border-color: var(--color-brand-hover);
+    }
+
+    .uiv-btn-primary:active {
+        transform: translateY(1px);
+    }
+
+    /* Tactile Secondary Button */
+    .uiv-btn-secondary {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.45rem;
+        padding: 0.56rem 1rem;
+        border-radius: 0.5rem;
+        background-color: var(--color-card);
+        color: var(--color-fg);
+        font-size: 0.9375rem;
+        font-weight: 600;
+        line-height: 1.3;
+        border: 1px solid var(--color-border-strong);
+        box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+        cursor: pointer;
+        text-decoration: none;
+        transition:
+            background-color 150ms var(--ease-ui),
+            border-color 150ms var(--ease-ui),
+            transform 120ms var(--ease-ui);
     }
 
     .uiv-btn-secondary:hover {
         background-color: var(--color-card-muted);
-        border-color: var(--color-brand);
-        transform: translateY(-1px);
+        border-color: #94a3b8;
     }
 
     .uiv-btn-secondary:active {
         transform: translateY(1px);
-        box-shadow: 0 0 0 0 var(--color-border);
     }
 
-    /* ==========================================================
-       UIVERSE COMPONENT 4: Spotlight Hover-Lift Card with Top Beam
-       ========================================================== */
+    /* Clean Surface Card (no bouncy jump, no top neon beam) */
     .uiv-card {
-        position: relative;
         overflow: hidden;
-        border-radius: 1rem;
+        border-radius: 0.75rem;
         background-color: var(--color-card);
         border: 1px solid var(--color-border);
-        box-shadow: var(--shadow-card);
+        box-shadow: var(--shadow-subtle);
         transition:
-            transform 220ms var(--ease-ui),
-            box-shadow 220ms var(--ease-ui),
-            border-color 220ms var(--ease-ui);
-    }
-
-    .uiv-card::before {
-        content: '';
-        position: absolute;
-        inset-inline: 0;
-        top: 0;
-        height: 3px;
-        background-color: var(--color-brand);
-        transform: scaleX(0);
-        transform-origin: left center;
-        transition: transform 240ms var(--ease-ui);
-        z-index: 10;
+            border-color 160ms var(--ease-ui),
+            box-shadow 160ms var(--ease-ui);
     }
 
     .uiv-card:hover {
-        transform: translateY(-4px);
-        box-shadow: var(--shadow-lift);
-        border-color: var(--color-brand-border);
+        border-color: var(--color-border-strong);
+        box-shadow: var(--shadow-hover);
     }
 
-    .uiv-card:hover::before {
-        transform: scaleX(1);
-    }
-
-    /* ==========================================================
-       UIVERSE COMPONENT 5: Interactive Segmented Filter Pill
-       ========================================================== */
+    /* Clean Filter Tab Pill */
     .uiv-pill {
         display: inline-flex;
         align-items: center;
-        gap: 0.4rem;
-        padding: 0.45rem 0.95rem;
-        border-radius: 9999px;
-        font-size: 0.8125rem;
+        gap: 0.35rem;
+        padding: 0.38rem 0.85rem;
+        border-radius: 0.5rem;
+        font-size: 0.875rem;
         font-weight: 600;
+        white-space: nowrap;
+        flex-shrink: 0;
         background-color: var(--color-card);
         color: var(--color-fg-secondary);
         border: 1px solid var(--color-border);
         cursor: pointer;
         transition:
-            background-color 160ms var(--ease-ui),
-            color 160ms var(--ease-ui),
-            border-color 160ms var(--ease-ui),
-            transform 140ms var(--ease-ui);
+            background-color 140ms var(--ease-ui),
+            color 140ms var(--ease-ui),
+            border-color 140ms var(--ease-ui);
     }
 
     .uiv-pill:hover {
-        border-color: var(--color-brand);
-        color: var(--color-brand);
-        transform: translateY(-1px);
+        background-color: var(--color-card-muted);
+        color: var(--color-fg);
     }
 
     .uiv-pill[aria-pressed='true'],
     .uiv-pill.is-active {
-        background-color: var(--color-brand);
-        border-color: var(--color-brand);
-        color: #ffffff;
-        box-shadow: 0 4px 12px -2px rgba(37, 99, 235, 0.38);
+        background-color: var(--color-fg);
+        border-color: var(--color-fg);
+        color: var(--color-card);
     }
 
-    /* ==========================================================
-       UIVERSE COMPONENT 6: Digital Countdown Tile
-       ========================================================== */
+    /* Calm Countdown Tile */
     .uiv-digit-tile {
-        position: relative;
         display: flex;
         flex-direction: column;
         align-items: center;
         justify-content: center;
-        padding: 0.65rem 0.4rem;
-        border-radius: 0.75rem;
-        background-color: #0f172a;
-        color: #f8fafc;
-        border: 1px solid #1e293b;
-        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+        padding: 0.55rem 0.35rem;
+        border-radius: 0.625rem;
+        background-color: var(--color-card-muted);
+        color: var(--color-fg);
+        border: 1px solid var(--color-border);
     }
 
-    html.dark .uiv-digit-tile {
-        background-color: #020617;
-        border-color: #1e293b;
-    }
-
-    /* Flowbite Styled Form Input */
+    /* Flowbite Form Input */
     .fb-input {
         width: 100%;
-        padding: 0.65rem 0.95rem;
-        border-radius: 0.75rem;
+        padding: 0.58rem 0.875rem;
+        border-radius: 0.5rem;
         background-color: var(--color-card);
         color: var(--color-fg);
         border: 1px solid var(--color-border-strong);
-        font-size: 0.875rem;
-        transition: border-color 150ms var(--ease-ui);
+        font-size: 0.9375rem;
+        line-height: 1.4;
+        transition: border-color 140ms var(--ease-ui);
     }
 
     select.fb-input {
-        padding-right: 2.35rem;
+        padding-right: 2.25rem;
     }
 
     .fb-input::placeholder {
@@ -437,7 +379,7 @@ html.dark {
         outline-offset: 1px;
     }
 
-    /* Reading Progress Rail (transform-only) */
+    /* Reading Progress Rail */
     .reading-progress-rail {
         position: fixed;
         inset-inline: 0;
@@ -456,41 +398,41 @@ html.dark {
         transition: transform 90ms linear;
     }
 
-    /* Long-form Article Body */
+    /* Natural Article Reading Column */
     .article-prose {
-        font-family: var(--font-reading);
+        font-family: var(--font-ui);
         font-size: calc(1.0625rem * var(--reading-scale, 1));
-        line-height: 1.8;
+        line-height: 1.78;
         color: var(--color-fg-secondary);
-        max-width: 70ch;
+        max-width: 68ch;
     }
 
     .article-prose p {
-        margin-bottom: 1.35em;
+        margin-bottom: 1.25em;
     }
 
     .article-prose h2 {
-        font-size: calc(1.45rem * var(--reading-scale, 1));
+        font-size: calc(1.375rem * var(--reading-scale, 1));
         font-weight: 700;
         line-height: 1.3;
-        margin-top: 1.9em;
-        margin-bottom: 0.65em;
+        margin-top: 1.75em;
+        margin-bottom: 0.55em;
         color: var(--color-fg);
     }
 
     .article-prose h3 {
-        font-size: calc(1.2rem * var(--reading-scale, 1));
+        font-size: calc(1.15rem * var(--reading-scale, 1));
         font-weight: 700;
         line-height: 1.35;
-        margin-top: 1.5em;
-        margin-bottom: 0.5em;
+        margin-top: 1.4em;
+        margin-bottom: 0.45em;
         color: var(--color-fg);
     }
 
     .article-prose ul,
     .article-prose ol {
-        margin-bottom: 1.35em;
-        padding-left: 1.4em;
+        margin-bottom: 1.25em;
+        padding-left: 1.35em;
     }
 
     .article-prose ul {
@@ -502,17 +444,17 @@ html.dark {
     }
 
     .article-prose li {
-        margin-bottom: 0.45em;
+        margin-bottom: 0.4em;
     }
 
     .article-prose blockquote {
-        margin-block: 1.6em;
-        padding: 1.15rem 1.35rem;
-        border-radius: 0.875rem;
-        background-color: var(--color-brand-soft);
-        border: 1px solid var(--color-brand-border);
+        margin-block: 1.45em;
+        padding: 1rem 1.2rem;
+        border-radius: 0.625rem;
+        background-color: var(--color-card-muted);
+        border: 1px solid var(--color-border);
         color: var(--color-fg);
-        font-weight: 500;
+        font-style: italic;
     }
 }
 

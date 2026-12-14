@@ -9,8 +9,10 @@ use App\Http\Controllers\EditorialAgendaController;
 use App\Http\Controllers\EditorialCategoryController;
 use App\Http\Controllers\EditorialPostController;
 use App\Http\Controllers\EditorialReviewController;
+use App\Http\Controllers\EditorialUserController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\PostController;
+use App\Http\Controllers\SystemGuideController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', HomeController::class)->name('home');
@@ -21,6 +23,8 @@ Route::get('/berita/{post}', [PostController::class, 'show'])->name('posts.show'
 Route::get('/agenda', [AgendaController::class, 'index'])->name('agendas.index');
 Route::get('/agenda/{agenda}', [AgendaController::class, 'show'])->name('agendas.show');
 Route::get('/agenda/{agenda}/kalender.ics', [AgendaController::class, 'downloadIcs'])->name('agendas.ics');
+
+Route::get('/panduan-sistem', SystemGuideController::class)->name('system.guide');
 
 Route::middleware('guest')->group(function (): void {
     Route::get('/masuk', [AuthController::class, 'showLogin'])->name('login');
@@ -58,6 +62,9 @@ Route::middleware('auth')->group(function (): void {
         Route::delete('/agenda/{agenda}', [EditorialAgendaController::class, 'destroy'])->name('editorial.agendas.destroy');
 
         Route::post('/rubrik', [EditorialCategoryController::class, 'store'])->name('editorial.categories.store');
+        Route::put('/rubrik/{category}', [EditorialCategoryController::class, 'update'])->name('editorial.categories.update');
         Route::delete('/rubrik/{category}', [EditorialCategoryController::class, 'destroy'])->name('editorial.categories.destroy');
+
+        Route::put('/pengguna/{user}/peran', [EditorialUserController::class, 'updateRole'])->name('editorial.users.role');
     });
 });

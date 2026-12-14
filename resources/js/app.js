@@ -4,7 +4,7 @@ import { initFlowbite } from 'flowbite';
 (function () {
     const root = document.documentElement;
 
-    // 1. Flowbite + Uiverse Dark Mode Switcher (uses .dark class on <html>)
+    // 1. Dark Mode Switcher (.dark on <html>)
     function applyTheme(theme) {
         const isDark = theme === 'dark';
         root.classList.toggle('dark', isDark);
@@ -26,19 +26,7 @@ import { initFlowbite } from 'flowbite';
 
     applyTheme(root.classList.contains('dark') ? 'dark' : 'light');
 
-    // 2. Ctrl+K / Cmd+K Quick Search Shortcut
-    document.addEventListener('keydown', (event) => {
-        if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
-            const searchInput = document.querySelector('input[name="q"]');
-            if (searchInput) {
-                event.preventDefault();
-                searchInput.focus();
-                searchInput.select();
-            }
-        }
-    });
-
-    // 3. Live Countdown Timers
+    // 2. Live Countdown Timers
     function updateCountdowns() {
         const nodes = document.querySelectorAll('[data-countdown-target]');
         if (!nodes.length) {
@@ -69,7 +57,7 @@ import { initFlowbite } from 'flowbite';
                 if (hoursEl) hoursEl.textContent = '00';
                 if (minsEl) minsEl.textContent = '00';
                 if (secsEl) secsEl.textContent = '00';
-                if (statusEl) statusEl.textContent = 'Acara sedang berlangsung';
+                if (statusEl) statusEl.textContent = 'Kegiatan sedang berlangsung';
                 return;
             }
 
@@ -89,7 +77,7 @@ import { initFlowbite } from 'flowbite';
     updateCountdowns();
     setInterval(updateCountdowns, 1000);
 
-    // 4. Instant Blade-Fragment Filtering & Live Search (No Full Reload)
+    // 3. Instant Blade-Fragment Filtering & Live Search (No Full Reload)
     function initLiveFilterForms() {
         document.querySelectorAll('form[data-live-filter]').forEach((form) => {
             const targetId = form.getAttribute('data-live-target');
@@ -220,7 +208,7 @@ import { initFlowbite } from 'flowbite';
 
     initLiveFilterForms();
 
-    // 5. Reading Progress, Font Scale, and Share Link Copy
+    // 4. Reading Progress, Font Scale, and Share Link Copy
     const articleBody = document.querySelector('[data-reading-article]');
     const progressRail = document.querySelector('[data-reading-progress]');
     if (articleBody && progressRail) {
@@ -266,7 +254,7 @@ import { initFlowbite } from 'flowbite';
                 navigator.clipboard.writeText(url).then(() => {
                     if (labelEl) {
                         const prev = labelEl.textContent;
-                        labelEl.textContent = 'Tersalin!';
+                        labelEl.textContent = 'Tautan disalin';
                         setTimeout(() => {
                             labelEl.textContent = prev;
                         }, 2000);
@@ -276,7 +264,7 @@ import { initFlowbite } from 'flowbite';
         }
     });
 
-    // 6. Interactive Calendar Day Selection
+    // 5. Interactive Calendar Day Selection (with smooth mobile scroll to inspector)
     const calendarDataScript = document.getElementById('bm3-agenda-events-json');
     const dayInspector = document.getElementById('calendar-day-inspector');
     if (calendarDataScript && dayInspector) {
@@ -298,29 +286,29 @@ import { initFlowbite } from 'flowbite';
 
             if (!matched.length) {
                 listEl.innerHTML =
-                    '<div class="p-6 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-dashed border-slate-300 dark:border-slate-700 text-center text-sm text-slate-500 dark:text-slate-400">Tidak ada jadwal acara pada tanggal ini. Pilih tanggal berpenanda biru atau hijau di kalender.</div>';
+                    '<div class="p-5 rounded-lg bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 text-sm text-slate-600 dark:text-slate-400">Tidak ada agenda terjadwal pada tanggal ini. Ketuk tanggal bertanda titik hijau atau biru di kalender.</div>';
                 return;
             }
 
             listEl.innerHTML = matched
                 .map(
                     (ev) => `
-                <article class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-3">
-                    <div class="flex flex-wrap items-center justify-between gap-2">
-                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-blue-100 text-blue-800 dark:bg-blue-900/60 dark:text-blue-200">${escapeHtml(ev.category)}</span>
-                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-300">${escapeHtml(ev.timing_label)}</span>
+                <article class="p-4 rounded-lg bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-2.5">
+                    <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                        <span class="font-semibold text-blue-700 dark:text-blue-400">${escapeHtml(ev.category)}</span>
+                        <span class="text-slate-500 dark:text-slate-400">${escapeHtml(ev.timing_label)}</span>
                     </div>
                     <h3 class="text-base font-bold leading-snug text-slate-900 dark:text-white">
-                        <a href="${escapeAttr(ev.detail_url)}" class="hover:text-blue-600 dark:hover:text-blue-400">${escapeHtml(ev.title)}</a>
+                        <a href="${escapeAttr(ev.detail_url)}" class="hover:text-blue-700 dark:hover:text-blue-400">${escapeHtml(ev.title)}</a>
                     </h3>
                     <p class="text-sm text-slate-600 dark:text-slate-300">${escapeHtml(ev.description)}</p>
-                    <div class="text-xs text-slate-500 dark:text-slate-400 space-y-1 pt-1 border-t border-slate-200 dark:border-slate-700">
+                    <div class="text-xs text-slate-600 dark:text-slate-400 space-y-1 pt-2 border-t border-slate-200 dark:border-slate-700">
                         <div><strong class="text-slate-800 dark:text-slate-200">Waktu:</strong> ${escapeHtml(ev.starts_label)}</div>
                         <div><strong class="text-slate-800 dark:text-slate-200">Lokasi:</strong> ${escapeHtml(ev.location)}</div>
-                        <div><strong class="text-slate-800 dark:text-slate-200">Sasaran:</strong> ${escapeHtml(ev.scope)}</div>
+                        <div><strong class="text-slate-800 dark:text-slate-200">Peserta:</strong> ${escapeHtml(ev.scope)}</div>
                     </div>
                     <div class="flex flex-wrap gap-2 pt-1">
-                        <a href="${escapeAttr(ev.detail_url)}" class="uiv-btn-primary text-xs py-1.5 px-3">Detail &amp; RSVP</a>
+                        <a href="${escapeAttr(ev.detail_url)}" class="uiv-btn-primary text-xs py-1.5 px-3">Detail &amp; Kehadiran</a>
                         <a href="${escapeAttr(ev.gcal_url)}" target="_blank" rel="noopener noreferrer" class="uiv-btn-secondary text-xs py-1.5 px-3">Google Calendar</a>
                         <a href="${escapeAttr(ev.ics_url)}" class="uiv-btn-secondary text-xs py-1.5 px-3">Unduh .ics</a>
                     </div>
@@ -339,10 +327,14 @@ import { initFlowbite } from 'flowbite';
             });
             cell.classList.add('ring-2', 'ring-blue-600', 'z-10');
             renderDayEvents(cell.getAttribute('data-calendar-date'), cell.getAttribute('data-calendar-label'));
+
+            if (window.innerWidth < 1024) {
+                dayInspector.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
         });
     }
 
-    // 7. Quick-fill Demo Account Buttons on Login Page
+    // 6. Quick-fill Demo Account Buttons on Login Page
     document.addEventListener('click', (event) => {
         const demoBtn = event.target.closest('[data-demo-email]');
         if (!demoBtn) {
@@ -357,7 +349,7 @@ import { initFlowbite } from 'flowbite';
         }
     });
 
-    // 8. Rich Editorial Toolbar & Live Word/Reading-Time Estimator
+    // 7. Rich Editorial Toolbar & Live Word/Reading-Time Estimator
     const editorSurface = document.getElementById('editorial-rich-surface');
     const hiddenBodyInput = document.getElementById('editorial-body-input');
     if (editorSurface && hiddenBodyInput) {

@@ -1,14 +1,14 @@
 {
-  "public/fonts/archivo-latin.woff2": {
-    "file": "assets/archivo-latin-BEIDiHaE.woff2",
-    "src": "public/fonts/archivo-latin.woff2"
+  "public/fonts/source-sans-3-italic-latin.woff2": {
+    "file": "assets/source-sans-3-italic-latin-CuAkZzNX.woff2",
+    "src": "public/fonts/source-sans-3-italic-latin.woff2"
   },
-  "public/fonts/jetbrains-mono-latin.woff2": {
-    "file": "assets/jetbrains-mono-latin-Db4Uuiha.woff2",
-    "src": "public/fonts/jetbrains-mono-latin.woff2"
+  "public/fonts/source-sans-3-latin.woff2": {
+    "file": "assets/source-sans-3-latin-CN-6p9QN.woff2",
+    "src": "public/fonts/source-sans-3-latin.woff2"
   },
   "resources/css/app.css": {
-    "file": "assets/app-OtY-673q.css",
+    "file": "assets/app-CQHz2lfj.css",
     "name": "app",
     "names": [
       "app.css"
@@ -16,12 +16,12 @@
     "src": "resources/css/app.css",
     "isEntry": true,
     "assets": [
-      "assets/archivo-latin-BEIDiHaE.woff2",
-      "assets/jetbrains-mono-latin-Db4Uuiha.woff2"
+      "assets/source-sans-3-latin-CN-6p9QN.woff2",
+      "assets/source-sans-3-italic-latin-CuAkZzNX.woff2"
     ]
   },
   "resources/js/app.js": {
-    "file": "assets/app-BpnFnUuy.js",
+    "file": "assets/app-Cw05jQpG.js",
     "name": "app",
     "src": "resources/js/app.js",
     "isEntry": true

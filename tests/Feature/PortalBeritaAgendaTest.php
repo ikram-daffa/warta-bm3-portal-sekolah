@@ -184,4 +184,28 @@ class PortalBeritaAgendaTest extends TestCase
             'user_id' => $student->id,
         ]);
     }
+
+    public function test_system_guide_page_and_admin_user_role_and_category_management_work(): void
+    {
+        $this->get(route('system.guide'))
+            ->assertOk()
+            ->assertSeeText('Entity Relationship Diagram')
+            ->assertSeeText('Flowchart');
+
+        $admin = User::factory()->admin()->create();
+        $student = User::factory()->create(['role' => User::ROLE_STUDENT]);
+        $category = Category::factory()->create(['name' => 'Rubrik Lama']);
+
+        $this->actingAs($admin)
+            ->put(route('editorial.users.role', $student), ['role' => User::ROLE_EDITOR])
+            ->assertRedirect(route('dashboard.index'));
+
+        $this->assertSame(User::ROLE_EDITOR, $student->fresh()->role);
+
+        $this->actingAs($admin)
+            ->put(route('editorial.categories.update', $category), ['name' => 'Rubrik Baru BM3'])
+            ->assertRedirect(route('dashboard.index'));
+
+        $this->assertSame('Rubrik Baru BM3', $category->fresh()->name);
+    }
 }

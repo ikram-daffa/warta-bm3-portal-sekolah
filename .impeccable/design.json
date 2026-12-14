@@ -1,25 +1,25 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-11T20:28:00+07:00",
+  "generatedAt": "2026-12-14T18:50:00+07:00",
   "title": "Design System: Warta BM3",
   "extensions": {
     "colorMeta": {
-      "royal-brand": {
+      "school-blue": {
         "role": "primary",
-        "displayName": "Royal Brand Blue",
-        "canonical": "#2563eb",
+        "displayName": "School Blue",
+        "canonical": "#1d4ed8",
         "tonalRamp": ["#172554", "#1e3a8a", "#1e40af", "#1d4ed8", "#2563eb", "#3b82f6", "#93c5fd", "#eff6ff"]
       },
       "emerald-verified": {
         "role": "secondary",
         "displayName": "Emerald Verified",
-        "canonical": "#059669",
+        "canonical": "#047857",
         "tonalRamp": ["#064e3b", "#065f46", "#047857", "#059669", "#10b981", "#34d399", "#a7f3d0", "#ecfdf5"]
       },
-      "amber-curation": {
+      "amber-notice": {
         "role": "tertiary",
-        "displayName": "Amber Curation",
-        "canonical": "#d97706",
+        "displayName": "Amber Notice",
+        "canonical": "#b45309",
         "tonalRamp": ["#451a03", "#78350f", "#b45309", "#d97706", "#f59e0b", "#fbbf24", "#fde68a", "#fffbeb"]
       },
       "slate-canvas": {
@@ -30,18 +30,16 @@
       }
     },
     "typographyMeta": {
-      "display": { "displayName": "Hero Display Sans", "purpose": "Judul utama Bento Hero dan artikel penuh." },
+      "display": { "displayName": "Natural Display Sans", "purpose": "Judul utama berita dan halaman baca." },
       "headline": { "displayName": "Section Headline", "purpose": "Kepala seksi beranda, kalender, dan meja redaksi." },
-      "title": { "displayName": "Card Title", "purpose": "Judul kartu berita 3 kolom dan agenda." },
-      "body": { "displayName": "Portal Body", "purpose": "Teks antarmuka dan isi bacaan artikel." },
-      "mono": { "displayName": "Digital Tabular Mono", "purpose": "Angka hitung mundur digital dan cap waktu." }
+      "title": { "displayName": "Story Title", "purpose": "Judul kartu berita dan agenda." },
+      "body": { "displayName": "Humanist Body", "purpose": "Teks antarmuka dan isi bacaan artikel." }
     },
     "shadows": [
-      { "name": "card-rest", "value": "0 1px 3px 0 rgba(15, 23, 42, 0.06)", "purpose": "Bayangan dasar kartu Flowbite." },
-      { "name": "uiverse-lift", "value": "0 16px 32px -10px rgba(15, 23, 42, 0.14)", "purpose": "Elevasi kartu Uiverse saat disentuh." }
+      { "name": "card-subtle", "value": "0 1px 2px 0 rgba(15, 23, 42, 0.04)", "purpose": "Bayangan netral tipis kartu." }
     ],
     "motion": [
-      { "name": "ease-ui", "value": "cubic-bezier(0.22, 1, 0.36, 1)", "purpose": "Kurva transisi halus untuk tombol, sakelar, dan kartu Uiverse." }
+      { "name": "ease-ui", "value": "cubic-bezier(0.22, 1, 0.36, 1)", "purpose": "Transisi halus kontrol interaktif." }
     ],
     "breakpoints": [
       { "name": "sm", "value": "640px" },
@@ -51,65 +49,65 @@
   },
   "components": [
     {
-      "name": "Uiverse Sliding-Icon Primary Button",
+      "name": "Primary Action Button",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "Tombol aksi utama bergaya Uiverse dengan kapsul ikon panah meluncur.",
-      "html": "<button class=\"ds-uiv-btn\"><span>Baca Liputan Utama</span><span class=\"ds-uiv-icon\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\"><path d=\"M5 12h14m-6-6 6 6-6 6\"/></svg></span></button>",
-      "css": ".ds-uiv-btn { display: inline-flex; align-items: center; gap: 10px; padding: 11px 19px; border-radius: 12px; background: #2563eb; color: #fff; font-family: 'Archivo', sans-serif; font-size: 14px; font-weight: 600; border: 1px solid #2563eb; box-shadow: 0 4px 14px -3px rgba(37,99,235,0.42); cursor: pointer; transition: background-color 180ms ease, transform 160ms ease; } .ds-uiv-btn:hover { background: #1d4ed8; transform: translateY(-2px); } .ds-uiv-icon { display: inline-flex; align-items: center; justify-content: center; width: 23px; height: 23px; border-radius: 7px; background: rgba(255,255,255,0.2); transition: transform 180ms ease; } .ds-uiv-btn:hover .ds-uiv-icon { transform: translateX(3px); } .ds-uiv-btn:focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; }"
+      "description": "Tombol aksi utama bersih tanpa bayangan berpendar.",
+      "html": "<button class=\"ds-btn-primary\">Baca Liputan</button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; padding: 9px 17px; border-radius: 8px; background: #1d4ed8; color: #fff; font-family: 'Source Sans 3', sans-serif; font-size: 15px; font-weight: 600; border: 1px solid #1d4ed8; cursor: pointer; } .ds-btn-primary:hover { background: #1e40af; } .ds-btn-primary:focus-visible { outline: 2px solid #1d4ed8; outline-offset: 2px; }"
     },
     {
-      "name": "Uiverse Tactile Secondary Button",
+      "name": "Secondary Outline Button",
       "kind": "button",
       "refersTo": "button-secondary",
-      "description": "Tombol sekunder taktil dengan bibir bayangan bawah 2px.",
-      "html": "<button class=\"ds-uiv-sec\">Unduh .ics</button>",
-      "css": ".ds-uiv-sec { display: inline-flex; align-items: center; padding: 10px 18px; border-radius: 12px; background: #fff; color: #0f172a; font-family: 'Archivo', sans-serif; font-size: 14px; font-weight: 600; border: 1px solid #cbd5e1; box-shadow: 0 2px 0 0 #e2e8f0; cursor: pointer; transition: transform 140ms ease, border-color 150ms ease; } .ds-uiv-sec:hover { border-color: #2563eb; transform: translateY(-1px); } .ds-uiv-sec:active { transform: translateY(1px); box-shadow: none; } .ds-uiv-sec:focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; }"
+      "description": "Tombol sekunder berbingkai bersih.",
+      "html": "<button class=\"ds-btn-sec\">Unduh .ics</button>",
+      "css": ".ds-btn-sec { display: inline-flex; align-items: center; padding: 9px 16px; border-radius: 8px; background: #fff; color: #0f172a; font-family: 'Source Sans 3', sans-serif; font-size: 15px; font-weight: 600; border: 1px solid #cbd5e1; cursor: pointer; } .ds-btn-sec:hover { background: #f1f5f9; } .ds-btn-sec:focus-visible { outline: 2px solid #1d4ed8; outline-offset: 2px; }"
     },
     {
-      "name": "Uiverse Pill Filter Tab",
+      "name": "Swipeable Filter Tab",
       "kind": "chip",
       "refersTo": "pill-filter-active",
-      "description": "Tab filter kategori kapsul penuh interaktif.",
-      "html": "<button class=\"ds-pill\" aria-pressed=\"true\">Prestasi &amp; Kompetisi (1)</button>",
-      "css": ".ds-pill { padding: 7px 15px; border-radius: 9999px; background: #2563eb; color: #fff; border: 1px solid #2563eb; font-family: 'Archivo', sans-serif; font-size: 13px; font-weight: 600; box-shadow: 0 4px 12px -2px rgba(37,99,235,0.38); cursor: pointer; } .ds-pill:focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; }"
+      "description": "Tombol saringan rubrik ramah sentuh di ponsel.",
+      "html": "<button class=\"ds-pill\" aria-pressed=\"true\">Semua Rubrik</button>",
+      "css": ".ds-pill { padding: 6px 14px; border-radius: 8px; background: #0f172a; color: #fff; border: 1px solid #0f172a; font-family: 'Source Sans 3', sans-serif; font-size: 14px; font-weight: 600; cursor: pointer; } .ds-pill:focus-visible { outline: 2px solid #1d4ed8; outline-offset: 2px; }"
     },
     {
-      "name": "Flowbite Search Input",
+      "name": "Clean Search Field",
       "kind": "input",
       "refersTo": "button-secondary",
-      "description": "Kolom pencarian berita Flowbite dengan pintasan Ctrl K.",
-      "html": "<input class=\"ds-fb-input\" type=\"search\" placeholder=\"Cari berita, lomba, PKL, atau edaran...\" />",
-      "css": ".ds-fb-input { width: 100%; padding: 10px 15px; border-radius: 12px; background: #fff; color: #0f172a; border: 1px solid #cbd5e1; font-family: 'Archivo', sans-serif; font-size: 14px; } .ds-fb-input:focus-visible { border-color: #2563eb; outline: 2px solid #2563eb; outline-offset: 1px; }"
+      "description": "Kolom pencarian berita natural.",
+      "html": "<input class=\"ds-input\" type=\"search\" placeholder=\"Cari judul berita, lomba, atau PKL...\" />",
+      "css": ".ds-input { width: 100%; padding: 9px 14px; border-radius: 8px; background: #fff; color: #0f172a; border: 1px solid #cbd5e1; font-family: 'Source Sans 3', sans-serif; font-size: 15px; } .ds-input:focus-visible { border-color: #1d4ed8; outline: 2px solid #1d4ed8; outline-offset: 1px; }"
     },
     {
-      "name": "Uiverse Digital Countdown Tile",
+      "name": "Calm Countdown Tile",
       "kind": "custom",
-      "refersTo": "button-primary",
-      "description": "Ubin hitung mundur digital gelap menuju agenda sekolah terdekat.",
-      "html": "<div class=\"ds-digits\"><div><strong>03</strong><span>Hari</span></div><div><strong>00</strong><span>Jam</span></div><div><strong>14</strong><span>Menit</span></div><div><strong class=\"ds-blue\">42</strong><span>Detik</span></div></div>",
-      "css": ".ds-digits { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; } .ds-digits > div { display: flex; flex-direction: column; align-items: center; padding: 10px 6px; border-radius: 12px; background: #0f172a; color: #f8fafc; border: 1px solid #1e293b; } .ds-digits strong { font-family: 'JetBrains Mono', monospace; font-size: 22px; font-weight: 700; } .ds-digits strong.ds-blue { color: #60a5fa; } .ds-digits span { font-family: 'Archivo', sans-serif; font-size: 11px; color: #94a3b8; margin-top: 4px; }"
+      "refersTo": "button-secondary",
+      "description": "Kotak hitung mundur agenda berangka tabular natural.",
+      "html": "<div class=\"ds-cd\"><div><strong>06</strong><span>Hari</span></div><div><strong>13</strong><span>Jam</span></div><div><strong>24</strong><span>Menit</span></div><div><strong class=\"ds-blue\">18</strong><span>Detik</span></div></div>",
+      "css": ".ds-cd { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; } .ds-cd > div { display: flex; flex-direction: column; align-items: center; padding: 9px 6px; border-radius: 10px; background: #f1f5f9; color: #0f172a; border: 1px solid #e2e8f0; font-family: 'Source Sans 3', sans-serif; font-variant-numeric: tabular-nums; } .ds-cd strong { font-size: 20px; font-weight: 700; } .ds-cd strong.ds-blue { color: #1d4ed8; } .ds-cd span { font-size: 12px; color: #64748b; }"
     }
   ],
   "narrative": {
-    "northStar": "Flowbite Architecture, Uiverse Tactile Craft",
-    "overview": "Warta BM3 menggabungkan ketegasan arsitektur blok UI Flowbite dengan komponen mikro-interaksi terpoles khas Uiverse.",
+    "northStar": "Natural Campus Clarity",
+    "overview": "Warta BM3 dirancang sebagai portal berita dan agenda resmi SMK Bina Mandiri Multimedia yang terasa jujur, natural, dan nyaman diakses sehari-hari baik lewat ponsel siswa maupun layar laptop guru.",
     "keyCharacteristics": [
-      "Permukaan kartu modern bersih (#FFFFFF di atas kanvas #F8FAFC, serta #111827 di atas #0B1120 pada mode gelap .dark).",
-      "Sudut kartu lembut modern (12px hingga 16px) dengan bayangan bertingkat yang terangkat halus saat disentuh.",
-      "Komponen JS interaktif resmi Flowbite (dropdown, collapse, dismiss) dipadukan transisi CSS transform 60fps bergaya Uiverse.",
-      "Tipografi sans geometris modern Archivo swahost dengan angka digital tabular JetBrains Mono."
+      "Tipografi humanis Source Sans 3 swahost untuk seluruh judul, navigasi, isi bacaan, dan angka tabular (tabular-nums).",
+      "Foto liputan tampil utuh tanpa tertutupi tumpukan lencana mengambang atau lapisan gradasi pekat.",
+      "Optimalisasi mobile-first: bilah navigasi bawah khusus layar seluler, saringan rubrik geser satu baris, dan tampilan kartu responsif di dasbor.",
+      "Bebas efek pendaran neon, lompatan kartu berlebih, avatar inisial repetitif, maupun spanduk pemasaran SaaS."
     ],
     "rules": [
-      { "name": "The Clean Slate Rule", "body": "Seluruh permukaan netral menggunakan spektrum Slate bersih dan tajam pada mode terang maupun gelap, tanpa rona krem kekuningan.", "section": "colors" }
+      { "name": "The Zero-Glow Rule", "body": "Tombol dan kartu tidak pernah memakai bayangan berwarna berpendar (colored glow shadow); penekanan diperoleh dari kontras warna solid yang bersih.", "section": "colors" }
     ],
     "dos": [
-      "Do gunakan pola komponen resmi Flowbite (data-dropdown-toggle, data-collapse-toggle, data-dismiss-target) bersama kelas interaksi .uiv-*.",
-      "Do pastikan setiap warna permukaan memiliki pasangan mode terang dan .dark yang kontras dan bersih."
+      "Do tampilkan foto dokumentasi/liputan secara utuh tanpa menumpuk lencana di atas gambar.",
+      "Do gunakan .scroll-strip untuk baris tombol filter di layar seluler agar halaman tidak memanjang ke bawah."
     ],
     "donts": [
-      "Don't menggunakan transition: all atau menganimasikan properti tata letak (width, height, left, top).",
-      "Don't mengembalikan warna latar kertas krem atau tipografi koran jadul ke komponen mana pun."
+      "Don't menambahkan bayangan biru berpendar, avatar inisial warna-warni berulang, atau blok spanduk promosi bergaya landing page SaaS.",
+      "Don't menggunakan transition: all atau menganimasikan properti tata letak (width, height, top, left)."
     ]
   }
 }

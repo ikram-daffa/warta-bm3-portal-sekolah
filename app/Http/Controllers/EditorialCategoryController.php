@@ -40,6 +40,22 @@ class EditorialCategoryController extends Controller
             ->with('status', 'Rubrik berita baru berhasil ditambahkan.');
     }
 
+    public function update(Request $request, Category $category): RedirectResponse
+    {
+        abort_unless($request->user()?->isAdmin() ?? false, 403);
+
+        $validated = $request->validate([
+            'name' => ['required', 'string', 'min:3', 'max:80', Rule::unique('categories', 'name')->ignore($category->id)],
+        ]);
+
+        $category->update([
+            'name' => trim($validated['name']),
+        ]);
+
+        return redirect()->route('dashboard.index')
+            ->with('status', 'Nama rubrik berita berhasil diperbarui.');
+    }
+
     public function destroy(Request $request, Category $category): RedirectResponse
     {
         abort_unless($request->user()?->isAdmin() ?? false, 403);
