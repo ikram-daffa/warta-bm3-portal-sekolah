@@ -23,7 +23,7 @@
                     type="button"
                     data-dismiss-target="#urgent-bulletin-banner"
                     aria-label="Tutup pengumuman"
-                    class="inline-flex items-center justify-center w-6 h-6 rounded text-slate-500 hover:bg-amber-200/50 dark:text-amber-300 dark:hover:bg-amber-900/50 shrink-0 cursor-pointer"
+                    class="inline-flex items-center justify-center w-8 h-8 rounded-md text-slate-600 hover:bg-amber-200/60 dark:text-amber-300 dark:hover:bg-amber-900/50 shrink-0 cursor-pointer"
                 >
                     <svg class="w-3 h-3" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 14 14">
                         <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m1 1 6 6m0 0 6 6M7 7l6-6M7 7l-6 6"/>
@@ -113,19 +113,19 @@
                             <div class="grid grid-cols-4 gap-2">
                                 <div class="uiv-digit-tile">
                                     <span data-cd-days class="tabular-nums-clean text-lg sm:text-xl font-bold leading-none">00</span>
-                                    <span class="text-xs text-slate-500 dark:text-slate-400 mt-1">Hari</span>
+                                    <span class="text-xs text-slate-600 dark:text-slate-400 mt-1">Hari</span>
                                 </div>
                                 <div class="uiv-digit-tile">
                                     <span data-cd-hours class="tabular-nums-clean text-lg sm:text-xl font-bold leading-none">00</span>
-                                    <span class="text-xs text-slate-500 dark:text-slate-400 mt-1">Jam</span>
+                                    <span class="text-xs text-slate-600 dark:text-slate-400 mt-1">Jam</span>
                                 </div>
                                 <div class="uiv-digit-tile">
                                     <span data-cd-mins class="tabular-nums-clean text-lg sm:text-xl font-bold leading-none">00</span>
-                                    <span class="text-xs text-slate-500 dark:text-slate-400 mt-1">Menit</span>
+                                    <span class="text-xs text-slate-600 dark:text-slate-400 mt-1">Menit</span>
                                 </div>
                                 <div class="uiv-digit-tile">
                                     <span data-cd-secs class="tabular-nums-clean text-lg sm:text-xl font-bold text-blue-700 dark:text-blue-400 leading-none">00</span>
-                                    <span class="text-xs text-slate-500 dark:text-slate-400 mt-1">Detik</span>
+                                    <span class="text-xs text-slate-600 dark:text-slate-400 mt-1">Detik</span>
                                 </div>
                             </div>
 
@@ -247,7 +247,7 @@
 
             <!-- Horizontal touch-scroll on mobile, clean wrap on desktop -->
             <div class="pt-3 border-t border-slate-100 dark:border-slate-800 space-y-2">
-                <div class="scroll-strip md:flex-wrap pb-0.5">
+                <div class="scroll-strip -mx-4 px-4 md:mx-0 md:px-0 md:flex-wrap pb-0.5">
                     <button
                         type="button"
                         data-filter-set
@@ -273,7 +273,7 @@
                     @endforeach
                 </div>
 
-                <div class="scroll-strip md:flex-wrap">
+                <div class="scroll-strip -mx-4 px-4 md:mx-0 md:px-0 md:flex-wrap">
                     <span class="text-xs font-semibold text-slate-500 dark:text-slate-400 shrink-0 mr-1">Sasaran:</span>
                     @foreach (['all' => 'Semua Warga', 'students' => 'Siswa', 'teachers' => 'Guru & Staf', 'parents' => 'Wali Murid'] as $audKey => $audName)
                         <button

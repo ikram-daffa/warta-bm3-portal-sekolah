@@ -53,7 +53,7 @@
                     </div>
                 </div>
 
-                <div class="scroll-strip md:flex-wrap pb-0.5">
+                <div class="scroll-strip -mx-4 px-4 md:mx-0 md:px-0 md:flex-wrap pb-0.5">
                     <button
                         type="button"
                         data-filter-set
@@ -79,7 +79,7 @@
                     @endforeach
                 </div>
 
-                <div class="scroll-strip md:flex-wrap">
+                <div class="scroll-strip -mx-4 px-4 md:mx-0 md:px-0 md:flex-wrap">
                     <span class="text-xs font-semibold text-slate-500 dark:text-slate-400 shrink-0 mr-1">Sasaran:</span>
                     @foreach (['all' => 'Semua Warga', 'students' => 'Siswa', 'teachers' => 'Guru & Staf', 'parents' => 'Wali Murid'] as $audKey => $audName)
                         <button

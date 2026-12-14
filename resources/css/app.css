@@ -74,6 +74,12 @@ html.dark {
 
 @theme {
     --font-sans: var(--font-ui);
+    --font-body: var(--font-ui);
+    --radius-sm: 0.375rem;
+    --radius-md: 0.5rem;
+    --radius-lg: 0.5rem;
+    --radius-xl: 0.75rem;
+    --radius-2xl: 1rem;
 }
 
 @layer base {

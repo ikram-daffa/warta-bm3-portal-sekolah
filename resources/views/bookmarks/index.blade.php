@@ -3,17 +3,17 @@
 @section('title', 'Daftar Bacaan Tersimpan — Warta BM3')
 
 @section('content')
-    <section class="portal-container pt-8 space-y-6">
-        <div class="p-6 rounded-2xl bg-white dark:bg-gray-900 border border-slate-200 dark:border-slate-800 shadow-xs flex flex-wrap items-center justify-between gap-4">
+    <section class="portal-container pt-6 sm:pt-8 space-y-6">
+        <div class="uiv-card p-5 sm:p-6 flex flex-wrap items-center justify-between gap-4">
             <div>
                 <h1 class="text-2xl font-bold text-slate-900 dark:text-white">Daftar Bacaan Tersimpan</h1>
-                <p class="text-sm text-slate-500 dark:text-slate-400 mt-0.5">Kumpulan edaran dan artikel berita yang kamu simpan untuk dibaca kembali.</p>
+                <p class="text-sm text-slate-600 dark:text-slate-400 mt-0.5">Kumpulan edaran dan artikel berita yang kamu simpan untuk dibaca kembali.</p>
             </div>
             <a href="{{ route('posts.index') }}" class="uiv-btn-secondary text-xs">Jelajahi Semua Berita</a>
         </div>
 
         @if ($posts->isEmpty())
-            <div class="p-12 rounded-2xl bg-white dark:bg-gray-900 border border-slate-200 dark:border-slate-800 text-center space-y-3">
+            <div class="uiv-card p-10 sm:p-12 text-center space-y-3">
                 <h2 class="text-lg font-bold text-slate-900 dark:text-white">Belum ada artikel tersimpan</h2>
                 <p class="text-sm text-slate-500 dark:text-slate-400 max-w-md mx-auto">
                     Klik tombol "Simpan" saat membaca berita atau pengumuman penting agar tersimpan di halaman ini.
@@ -26,8 +26,8 @@
                     <article class="uiv-card flex flex-col justify-between">
                         <div class="p-5 space-y-2.5">
                             <div class="flex items-center justify-between text-xs">
-                                <span class="px-2.5 py-0.5 rounded-full font-bold bg-blue-100 text-blue-800 dark:bg-blue-900/60 dark:text-blue-200">{{ $post->category->name }}</span>
-                                <span class="tabular-nums-mono text-slate-500 dark:text-slate-400">{{ $post->published_at?->translatedFormat('d M Y') }}</span>
+                                <span class="px-2.5 py-0.5 rounded-md font-bold bg-blue-100 text-blue-800 dark:bg-blue-900/60 dark:text-blue-200">{{ $post->category->name }}</span>
+                                <span class="tabular-nums-clean text-slate-500 dark:text-slate-400">{{ $post->published_at?->translatedFormat('d M Y') }}</span>
                             </div>
                             <h2 class="text-lg font-bold text-slate-900 dark:text-white leading-snug">
                                 <a href="{{ route('posts.show', $post) }}" class="hover:text-blue-600">{{ $post->title }}</a>

@@ -65,19 +65,19 @@
                         <div class="grid grid-cols-4 gap-2">
                             <div class="uiv-digit-tile">
                                 <span data-cd-days class="tabular-nums-clean text-lg sm:text-xl font-bold leading-none">00</span>
-                                <span class="text-xs text-slate-500 dark:text-slate-400 mt-1">Hari</span>
+                                <span class="text-xs text-slate-600 dark:text-slate-400 mt-1">Hari</span>
                             </div>
                             <div class="uiv-digit-tile">
                                 <span data-cd-hours class="tabular-nums-clean text-lg sm:text-xl font-bold leading-none">00</span>
-                                <span class="text-xs text-slate-500 dark:text-slate-400 mt-1">Jam</span>
+                                <span class="text-xs text-slate-600 dark:text-slate-400 mt-1">Jam</span>
                             </div>
                             <div class="uiv-digit-tile">
                                 <span data-cd-mins class="tabular-nums-clean text-lg sm:text-xl font-bold leading-none">00</span>
-                                <span class="text-xs text-slate-500 dark:text-slate-400 mt-1">Menit</span>
+                                <span class="text-xs text-slate-600 dark:text-slate-400 mt-1">Menit</span>
                             </div>
                             <div class="uiv-digit-tile">
                                 <span data-cd-secs class="tabular-nums-clean text-lg sm:text-xl font-bold text-blue-700 dark:text-blue-400 leading-none">00</span>
-                                <span class="text-xs text-slate-500 dark:text-slate-400 mt-1">Detik</span>
+                                <span class="text-xs text-slate-600 dark:text-slate-400 mt-1">Detik</span>
                             </div>
                         </div>
 
@@ -97,7 +97,7 @@
         <!-- Mobile-Responsive Monthly Calendar + Day Inspector -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
             <div class="lg:col-span-8 uiv-card">
-                <div class="p-3.5 sm:p-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2">
+                <div class="p-3.5 sm:p-4 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
                     <h2 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white capitalize">
                         {{ $activeMonth->translatedFormat('F Y') }}
                     </h2>

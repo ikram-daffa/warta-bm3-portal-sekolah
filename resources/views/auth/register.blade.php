@@ -3,8 +3,8 @@
 @section('title', 'Daftar Akun Warga Sekolah — Warta BM3')
 
 @section('content')
-    <section class="portal-container pt-10">
-        <div class="max-w-xl mx-auto p-6 sm:p-8 rounded-2xl bg-white dark:bg-gray-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-6">
+    <section class="portal-container pt-8 sm:pt-10">
+        <div class="max-w-xl mx-auto uiv-card p-6 sm:p-8 space-y-6">
             <div class="space-y-1.5">
                 <h1 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
                     Buat Akun Warga Sekolah

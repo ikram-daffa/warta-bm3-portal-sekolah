@@ -27,7 +27,9 @@ Aplikasi **Modul A — Portal Berita dan Agenda Sekolah** berbasis **Laravel 13*
 
 ### Cara Manual Langkah demi Langkah (Untuk Demonstrasi / Instalasi Baru)
 1. Buka **XAMPP Control Panel**, lalu klik tombol **Start** pada modul **Apache** dan **MySQL**.
-2. Buka `http://localhost/phpmyadmin` di browser, buat database baru bernama **`db_portal_bm3`** (atau biarkan perintah migrasi membuatnya).
+2. Buka `http://localhost/phpmyadmin` di browser, buat database baru bernama **`db_portal_bm3`**, lalu pilih salah satu:
+   - **Opsi Impor SQL Langsung:** Masuk ke tab **Import** di phpMyAdmin dan pilih berkas **`database/db_portal_bm3.sql`** (sudah terisi struktur 8 tabel + data berita & agenda uji).
+   - **Opsi Migrasi Laravel:** Jalankan `migrate:fresh --seed` melalui terminal seperti di bawah.
 3. Buka terminal (PowerShell / CMD) di folder proyek ini, lalu jalankan:
    ```powershell
    copy .env.example .env
@@ -56,6 +58,8 @@ Kata sandi untuk seluruh akun uji: **`password123`** (tersedia tombol isi-otomat
 
 ## Berkas Desain & Diagram Lomba
 
+- **Halaman Visual Interaktif di Aplikasi (`/panduan-sistem`):** Buka menu **Panduan Sistem** di web (`http://127.0.0.1:8000/panduan-sistem` atau `https://warta-bm3-portal.vercel.app/panduan-sistem`) untuk melihat diagram ERD 8 tabel, Flowchart publikasi berjenjang, tabel akun uji, dan tombol **Cetak PDF**.
+- **Dump Database MySQL XAMPP Siap Impor:** [database/db_portal_bm3.sql](./database/db_portal_bm3.sql)
 - **ERD Database, Flowchart Alur Redaksi, & Panduan Tanya Jawab Juri:** Lihat [DOKUMEN_PENDUKUNG_LOMBA.md](./DOKUMEN_PENDUKUNG_LOMBA.md)
 - **Konteks Produk:** Lihat [PRODUCT.md](./PRODUCT.md)
 - **Dokumentasi Sistem Desain:** Lihat [DESIGN.md](./DESIGN.md)

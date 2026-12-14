@@ -12,7 +12,7 @@
             <form
                 method="POST"
                 action="{{ $isEdit ? route('editorial.agendas.update', $agenda) : route('editorial.agendas.store') }}"
-                class="p-6 sm:p-8 rounded-2xl bg-white dark:bg-gray-900 border border-slate-200 dark:border-slate-800 shadow-xs space-y-5"
+                class="uiv-card p-5 sm:p-7 space-y-5"
             >
                 @csrf
                 @if ($isEdit)
@@ -64,11 +64,11 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div class="space-y-1.5">
                         <label for="starts_at" class="block text-xs font-bold text-slate-700 dark:text-slate-300">Waktu Mulai</label>
-                        <input id="starts_at" type="datetime-local" name="starts_at" value="{{ old('starts_at', $agenda->starts_at?->format('Y-m-d\TH:i')) }}" required class="fb-input text-xs tabular-nums-mono">
+                        <input id="starts_at" type="datetime-local" name="starts_at" value="{{ old('starts_at', $agenda->starts_at?->format('Y-m-d\TH:i')) }}" required class="fb-input text-xs tabular-nums-clean">
                     </div>
                     <div class="space-y-1.5">
                         <label for="ends_at" class="block text-xs font-bold text-slate-700 dark:text-slate-300">Waktu Selesai</label>
-                        <input id="ends_at" type="datetime-local" name="ends_at" value="{{ old('ends_at', $agenda->ends_at?->format('Y-m-d\TH:i')) }}" required class="fb-input text-xs tabular-nums-mono">
+                        <input id="ends_at" type="datetime-local" name="ends_at" value="{{ old('ends_at', $agenda->ends_at?->format('Y-m-d\TH:i')) }}" required class="fb-input text-xs tabular-nums-clean">
                     </div>
                 </div>
 

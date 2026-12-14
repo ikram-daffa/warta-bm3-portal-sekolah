@@ -7,12 +7,12 @@
         <!-- Header Card -->
         <div class="uiv-card p-4 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
             <div class="space-y-1">
-                <div class="text-xs font-bold text-blue-700 dark:text-blue-400">
-                    {{ $user->roleLabel() }}{{ $user->unit ? ' — '.$user->unit : '' }}
-                </div>
                 <h1 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">
                     {{ $user->isAdmin() ? 'Meja Kurasi Pembina & Pengelolaan Portal' : 'Dasbor Redaktur OSIS & Jurnalistik' }}
                 </h1>
+                <p class="text-xs font-semibold text-blue-700 dark:text-blue-400">
+                    {{ $user->roleLabel() }}{{ $user->unit ? ' — '.$user->unit : '' }}
+                </p>
                 <p class="text-sm text-slate-600 dark:text-slate-400 max-w-2xl">
                     @if ($user->isAdmin())
                         Tinjau kiriman naskah pengurus OSIS/ekstrakurikuler, kelola agenda sekolah, rubrik berita, serta hak akses pengguna.

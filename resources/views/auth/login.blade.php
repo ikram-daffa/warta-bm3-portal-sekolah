@@ -3,15 +3,15 @@
 @section('title', 'Masuk Akun — Warta BM3')
 
 @section('content')
-    <section class="portal-container pt-10">
+    <section class="portal-container pt-8 sm:pt-10">
         <div class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
-            <!-- Flowbite Sign-In Card (7 cols) -->
-            <div class="md:col-span-7 p-6 sm:p-8 rounded-2xl bg-white dark:bg-gray-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-6">
+            <!-- Sign-In Card (7 cols) -->
+            <div class="md:col-span-7 uiv-card p-6 sm:p-8 space-y-6">
                 <div class="space-y-1.5">
                     <h1 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
                         Masuk ke Ruang Layanan
                     </h1>
-                    <p class="text-sm text-slate-500 dark:text-slate-400">
+                    <p class="text-sm text-slate-600 dark:text-slate-400">
                         Gunakan akun Pembina/Admin, Redaktur OSIS &amp; Jurnalistik, atau Siswa SMK Bina Mandiri Multimedia.
                     </p>
                 </div>
@@ -33,28 +33,23 @@
                             <input type="checkbox" name="remember" class="rounded border-slate-300 text-blue-600 focus:ring-blue-500">
                             <span>Ingat sesi saya</span>
                         </label>
-                        <a href="{{ route('register') }}" class="font-bold text-blue-600 dark:text-blue-400 hover:underline">
+                        <a href="{{ route('register') }}" class="font-bold text-blue-700 dark:text-blue-400 hover:underline">
                             Daftar akun baru
                         </a>
                     </div>
 
-                    <button type="submit" class="uiv-btn-primary w-full justify-center py-3">
+                    <button type="submit" class="uiv-btn-primary w-full justify-center py-2.5">
                         <span>Masuk ke Portal</span>
-                        <span class="uiv-btn-icon">
-                            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
-                                <path d="M5 12h14m-6-6 6 6-6 6"/>
-                            </svg>
-                        </span>
                     </button>
                 </form>
             </div>
 
-            <!-- Uiverse Interactive Demo Role Cards (5 cols) -->
-            <aside class="md:col-span-5 p-6 rounded-2xl bg-white dark:bg-gray-900 border border-slate-200 dark:border-slate-800 shadow-xs space-y-4">
+            <!-- Interactive Demo Role Cards (5 cols) -->
+            <aside class="md:col-span-5 uiv-card p-5 sm:p-6 space-y-4">
                 <div class="space-y-1 pb-3 border-b border-slate-100 dark:border-slate-800">
                     <h2 class="text-base font-bold text-slate-900 dark:text-white">Akun Uji Demonstrasi Lomba</h2>
-                    <p class="text-xs text-slate-500 dark:text-slate-400">
-                        Klik kartu peran untuk mengisi otomatis surel &amp; sandi (<code class="tabular-nums-mono font-semibold text-blue-600 dark:text-blue-400">password123</code>).
+                    <p class="text-xs text-slate-600 dark:text-slate-400">
+                        Klik kartu peran untuk mengisi otomatis surel &amp; sandi (<code class="tabular-nums-clean font-semibold text-blue-700 dark:text-blue-400">password123</code>).
                     </p>
                 </div>
 
@@ -69,14 +64,14 @@
                             type="button"
                             data-demo-email="{{ $demo['email'] }}"
                             data-demo-password="password123"
-                            class="uiv-card w-full text-left p-3.5 cursor-pointer space-y-1"
+                            class="w-full text-left p-3.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/50 hover:border-blue-400 dark:hover:border-blue-600 cursor-pointer space-y-1 transition-colors"
                         >
                             <div class="flex items-center justify-between">
-                                <span class="px-2.5 py-0.5 rounded-full text-xs font-bold {{ $demo['badge'] }}">{{ $demo['role'] }}</span>
-                                <span class="text-xs font-semibold text-blue-600 dark:text-blue-400">Pilih</span>
+                                <span class="px-2 py-0.5 rounded-md text-xs font-bold {{ $demo['badge'] }}">{{ $demo['role'] }}</span>
+                                <span class="text-xs font-semibold text-blue-700 dark:text-blue-400">Pilih</span>
                             </div>
                             <div class="text-sm font-bold text-slate-900 dark:text-white">{{ $demo['name'] }}</div>
-                            <div class="text-xs text-slate-500 tabular-nums-mono">{{ $demo['email'] }}</div>
+                            <div class="text-xs text-slate-500 dark:text-slate-400 tabular-nums-clean">{{ $demo['email'] }}</div>
                         </button>
                     @endforeach
                 </div>

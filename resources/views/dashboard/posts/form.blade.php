@@ -9,12 +9,12 @@
                 Kembali ke Meja Redaksi
             </a>
             @if ($isEdit)
-                <span class="px-3 py-1 rounded-full text-xs font-bold bg-blue-100 text-blue-800 dark:bg-blue-900/60 dark:text-blue-200">{{ $post->statusLabel() }}</span>
+                <span class="px-2.5 py-1 rounded-md text-xs font-bold bg-blue-100 text-blue-800 dark:bg-blue-900/60 dark:text-blue-200">{{ $post->statusLabel() }}</span>
             @endif
         </div>
 
         @if ($isEdit && $post->revision_note)
-            <div class="mb-6 p-4 rounded-2xl border border-red-200 dark:border-red-900 bg-red-50 dark:bg-red-950/60 text-red-800 dark:text-red-300 text-sm space-y-1">
+            <div class="mb-6 p-4 rounded-xl border border-red-200 dark:border-red-900 bg-red-50 dark:bg-red-950/60 text-red-800 dark:text-red-300 text-sm space-y-1">
                 <div class="font-bold">Catatan Revisi dari Pembina:</div>
                 <p>{{ $post->revision_note }}</p>
             </div>
@@ -31,7 +31,7 @@
                 @method('PUT')
             @endif
 
-            <div class="lg:col-span-8 p-6 sm:p-8 rounded-2xl bg-white dark:bg-gray-900 border border-slate-200 dark:border-slate-800 shadow-xs space-y-5">
+            <div class="lg:col-span-8 uiv-card p-5 sm:p-7 space-y-5">
                 <h1 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white pb-3 border-b border-slate-100 dark:border-slate-800">
                     {{ $isEdit ? 'Sunting Naskah Artikel' : 'Tulis Naskah Berita / Edaran Baru' }}
                 </h1>
@@ -49,18 +49,18 @@
                 <div class="space-y-2">
                     <div class="flex flex-wrap items-center justify-between gap-2">
                         <label for="editorial-body-input" class="block text-xs font-bold text-slate-700 dark:text-slate-300">Isi Naskah Lengkap</label>
-                        <div class="flex items-center gap-3 text-xs text-slate-500 tabular-nums-mono">
+                        <div class="flex items-center gap-3 text-xs text-slate-500 tabular-nums-clean">
                             <span id="editor-word-count">0 kata</span>
                             <span id="editor-read-time">Estimasi baca 1 menit</span>
                         </div>
                     </div>
 
-                    <div class="flex flex-wrap items-center gap-1.5 p-2 rounded-t-xl border border-b-0 border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
-                        <button type="button" data-editor-cmd="bold" class="px-2.5 py-1 text-xs font-bold rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-blue-500 cursor-pointer">B</button>
-                        <button type="button" data-editor-cmd="italic" class="px-2.5 py-1 text-xs italic rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-blue-500 cursor-pointer">I</button>
-                        <button type="button" data-editor-cmd="formatBlock" data-editor-val="H2" class="px-2.5 py-1 text-xs font-semibold rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-blue-500 cursor-pointer">Subjudul</button>
-                        <button type="button" data-editor-cmd="insertUnorderedList" class="px-2.5 py-1 text-xs font-medium rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-blue-500 cursor-pointer">Daftar Poin</button>
-                        <button type="button" data-editor-cmd="formatBlock" data-editor-val="BLOCKQUOTE" class="px-2.5 py-1 text-xs font-medium rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-blue-500 cursor-pointer">Kutipan</button>
+                    <div class="flex flex-wrap items-center gap-1.5 p-2 rounded-t-lg border border-b-0 border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
+                        <button type="button" data-editor-cmd="bold" class="px-2.5 py-1 text-xs font-bold rounded-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-blue-500 cursor-pointer">B</button>
+                        <button type="button" data-editor-cmd="italic" class="px-2.5 py-1 text-xs italic rounded-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-blue-500 cursor-pointer">I</button>
+                        <button type="button" data-editor-cmd="formatBlock" data-editor-val="H2" class="px-2.5 py-1 text-xs font-semibold rounded-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-blue-500 cursor-pointer">Subjudul</button>
+                        <button type="button" data-editor-cmd="insertUnorderedList" class="px-2.5 py-1 text-xs font-medium rounded-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-blue-500 cursor-pointer">Daftar Poin</button>
+                        <button type="button" data-editor-cmd="formatBlock" data-editor-val="BLOCKQUOTE" class="px-2.5 py-1 text-xs font-medium rounded-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-blue-500 cursor-pointer">Kutipan</button>
                     </div>
 
                     <div
@@ -68,7 +68,7 @@
                         contenteditable="true"
                         role="textbox"
                         aria-multiline="true"
-                        class="min-h-72 p-4 rounded-b-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-gray-900 article-prose max-w-none focus:outline-2 focus:outline-blue-600"
+                        class="min-h-72 p-4 rounded-b-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-gray-900 article-prose max-w-none focus:outline-2 focus:outline-blue-600"
                     >{!! old('body', $post->body ?: '<p>Tulis isi liputan atau pengumuman di sini...</p>') !!}</div>
 
                     <textarea id="editorial-body-input" name="body" class="sr-only" tabindex="-1">{{ old('body', $post->body) }}</textarea>
@@ -76,7 +76,7 @@
             </div>
 
             <aside class="lg:col-span-4 space-y-5">
-                <div class="p-6 rounded-2xl bg-white dark:bg-gray-900 border border-slate-200 dark:border-slate-800 shadow-xs space-y-4">
+                <div class="uiv-card p-5 space-y-4">
                     <h2 class="text-base font-bold text-slate-900 dark:text-white pb-2 border-b border-slate-100 dark:border-slate-800">
                         Klasifikasi &amp; Sasaran
                     </h2>
@@ -119,12 +119,12 @@
                     @endif
                 </div>
 
-                <div class="p-6 rounded-2xl bg-white dark:bg-gray-900 border border-slate-200 dark:border-slate-800 shadow-xs space-y-3.5">
+                <div class="uiv-card p-5 space-y-3.5">
                     <h2 class="text-base font-bold text-slate-900 dark:text-white pb-2 border-b border-slate-100 dark:border-slate-800">
                         Foto Sampul Artikel
                     </h2>
 
-                    <div class="overflow-hidden rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-100">
+                    <div class="overflow-hidden rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-100">
                         <img id="cover-preset-preview" src="{{ $post->coverUrl() }}" alt="Pratinjau sampul" class="w-full aspect-video object-cover">
                     </div>
 
@@ -148,7 +148,7 @@
                     </div>
                 </div>
 
-                <div class="p-6 rounded-2xl bg-white dark:bg-gray-900 border border-slate-200 dark:border-slate-800 shadow-xs space-y-2.5">
+                <div class="uiv-card p-5 space-y-2.5">
                     @if (auth()->user()->isAdmin())
                         <button type="submit" name="submit_action" value="publish" class="uiv-btn-primary w-full justify-center py-2.5">Terbitkan Sekarang</button>
                     @else
@@ -158,7 +158,7 @@
                 </div>
 
                 @if ($isEdit && $post->revisions->isNotEmpty())
-                    <div class="p-6 rounded-2xl bg-white dark:bg-gray-900 border border-slate-200 dark:border-slate-800 shadow-xs space-y-3">
+                    <div class="uiv-card p-5 space-y-3">
                         <h3 class="text-sm font-bold text-slate-900 dark:text-white">Riwayat Status Naskah</h3>
                         <div class="divide-y divide-slate-100 dark:divide-slate-800 text-xs">
                             @foreach ($post->revisions as $rev)
@@ -167,7 +167,7 @@
                                     @if ($rev->note)
                                         <div class="text-slate-600 dark:text-slate-400">{{ $rev->note }}</div>
                                     @endif
-                                    <div class="text-slate-500 dark:text-slate-400 tabular-nums-mono">{{ $rev->created_at->translatedFormat('d M Y, H:i') }}</div>
+                                    <div class="text-slate-500 dark:text-slate-400 tabular-nums-clean">{{ $rev->created_at->translatedFormat('d M Y, H:i') }}</div>
                                 </div>
                             @endforeach
                         </div>
