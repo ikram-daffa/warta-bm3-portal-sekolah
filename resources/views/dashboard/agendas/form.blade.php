@@ -104,7 +104,7 @@
                 <div class="pt-4 border-t border-slate-100 dark:border-slate-800 flex flex-wrap justify-end gap-3">
                     <a href="{{ route('dashboard.index') }}" class="uiv-btn-secondary">Batal</a>
                     <button type="submit" class="uiv-btn-primary">
-                        {{ $isEdit ? 'Simpan Perubahan' : (auth()->user()->isAdmin() ? 'Terbitkan Agenda' : 'Ajukan Usulan Agenda') }}
+                        {{ $isEdit ? 'Simpan Perubahan' : (auth()->user()->canPublishDirectly() ? 'Terbitkan Agenda' : 'Ajukan Usulan Agenda') }}
                     </button>
                 </div>
             </form>

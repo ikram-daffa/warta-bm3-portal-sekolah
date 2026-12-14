@@ -36,7 +36,7 @@ class PostPolicy
             return true;
         }
 
-        return $user->isEditor() && $post->author_id === $user->id;
+        return $user->canAccessEditorialDesk() && $post->author_id === $user->id;
     }
 
     public function review(User $user, Post $post): bool
@@ -50,7 +50,7 @@ class PostPolicy
             return true;
         }
 
-        return $user->isEditor()
+        return $user->canAccessEditorialDesk()
             && $post->author_id === $user->id
             && $post->status !== Post::STATUS_PUBLISHED;
     }

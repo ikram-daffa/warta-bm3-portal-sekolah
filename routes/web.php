@@ -62,6 +62,8 @@ Route::middleware('auth')->group(function (): void {
         Route::put('/rubrik/{category}', [EditorialCategoryController::class, 'update'])->name('editorial.categories.update');
         Route::delete('/rubrik/{category}', [EditorialCategoryController::class, 'destroy'])->name('editorial.categories.destroy');
 
+        Route::post('/pengguna', [EditorialUserController::class, 'store'])->name('editorial.users.store');
         Route::put('/pengguna/{user}/peran', [EditorialUserController::class, 'updateRole'])->name('editorial.users.role');
+        Route::delete('/pengguna/{user}', [EditorialUserController::class, 'destroy'])->name('editorial.users.destroy');
     });
 });

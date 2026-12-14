@@ -26,10 +26,11 @@ Kata sandi seragam untuk seluruh akun uji: **`password123`** (tersedia pula tomb
 
 | Peran (`role`) | Nama Pengguna | Surel Login | Hak Akses Utama |
 | :--- | :--- | :--- | :--- |
-| **Admin / Pembina** (`admin`) | Hendra Wijaya, S.Kom. | `pembina@bm3.sch.id` | Meja kurasi naskah siswa (setujui/minta revisi), terbitkan berita langsung, sematkan edaran penting, kelola agenda & rubrik. |
+| **Admin / Pembina** (`admin`) | Hendra Wijaya, S.Kom. | `pembina@bm3.sch.id` | Meja kurasi naskah siswa, terbitkan berita langsung, buat akun Guru/jabatan sekolah, kelola agenda & rubrik. |
+| **Guru & Staf** (`teacher`) | Budi Santoso, M.Kom. | `guru.pplg@bm3.sch.id` | Akun khusus yang dibuat Admin; menerbitkan edaran akademik/jurusan dan jadwal agenda kegiatan. |
 | **Redaktur OSIS** (`editor`) | Nadia Putri Pratama | `redaksi.osis@bm3.sch.id` | Tulis draf berita dengan editor kaya, ajukan ke pembina, perbaiki revisi, usulkan agenda kegiatan. |
 | **Redaktur Ekskul** (`editor`) | Rafi Akbar Ramadhan | `jurnalistik@bm3.sch.id` | Tulis liputan kegiatan ekskul/jurusan, pantau catatan revisi pembina pada dasbor redaktur. |
-| **Siswa / Pembaca** (`student`) | Dimas Arya Saputra | `siswa.pplg@bm3.sch.id` | Simpan daftar bacaan (*bookmark*), kirim komentar diskusi, konfirmasi kehadiran (*RSVP*) pada agenda sekolah. |
+| **Siswa / Murid** (`student`) | Dimas Arya Saputra | `siswa.pplg@bm3.sch.id` | Pendaftaran mandiri (`/daftar`), simpan bacaan (*bookmark*), komentar diskusi, dan *RSVP* agenda. |
 
 ---
 
@@ -59,7 +60,7 @@ erDiagram
         bigint id PK
         string name
         string email UK
-        string role "admin | editor | student"
+        string role "admin | teacher | editor | student"
         string unit
         text bio
         string password

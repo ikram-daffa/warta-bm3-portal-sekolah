@@ -34,6 +34,18 @@ class DatabaseSeeder extends Seeder
             ]
         );
 
+        User::query()->updateOrCreate(
+            ['email' => 'guru.pplg@bm3.sch.id'],
+            [
+                'name' => 'Budi Santoso, M.Kom.',
+                'role' => User::ROLE_TEACHER,
+                'unit' => 'Guru Produktif & Kepala Lab PPLG',
+                'bio' => 'Guru pengampu rekayasa perangkat lunak yang menyampaikan edaran praktikum dan jadwal kegiatan laboratorium.',
+                'password' => $password,
+                'email_verified_at' => now(),
+            ]
+        );
+
         $osisEditor = User::query()->updateOrCreate(
             ['email' => 'redaksi.osis@bm3.sch.id'],
             [

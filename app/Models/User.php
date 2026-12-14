@@ -20,9 +20,24 @@ class User extends Authenticatable
 
     public const ROLE_ADMIN = 'admin';
 
+    public const ROLE_TEACHER = 'teacher';
+
     public const ROLE_EDITOR = 'editor';
 
     public const ROLE_STUDENT = 'student';
+
+    /**
+     * @return list<string>
+     */
+    public static function availableRoles(): array
+    {
+        return [
+            self::ROLE_STUDENT,
+            self::ROLE_EDITOR,
+            self::ROLE_TEACHER,
+            self::ROLE_ADMIN,
+        ];
+    }
 
     /**
      * Get the attributes that should be cast.
@@ -77,6 +92,11 @@ class User extends Authenticatable
         return $this->role === self::ROLE_ADMIN;
     }
 
+    public function isTeacher(): bool
+    {
+        return $this->role === self::ROLE_TEACHER;
+    }
+
     public function isEditor(): bool
     {
         return $this->role === self::ROLE_EDITOR;
@@ -84,15 +104,21 @@ class User extends Authenticatable
 
     public function canAccessEditorialDesk(): bool
     {
-        return in_array($this->role, [self::ROLE_ADMIN, self::ROLE_EDITOR], true);
+        return in_array($this->role, [self::ROLE_ADMIN, self::ROLE_TEACHER, self::ROLE_EDITOR], true);
+    }
+
+    public function canPublishDirectly(): bool
+    {
+        return in_array($this->role, [self::ROLE_ADMIN, self::ROLE_TEACHER], true);
     }
 
     public function roleLabel(): string
     {
         return match ($this->role) {
             self::ROLE_ADMIN => 'Admin & Pembina Redaksi',
+            self::ROLE_TEACHER => 'Guru & Staf Sekolah',
             self::ROLE_EDITOR => 'Redaktur OSIS & Jurnalistik',
-            default => 'Warga Sekolah',
+            default => 'Siswa / Murid',
         };
     }
 }

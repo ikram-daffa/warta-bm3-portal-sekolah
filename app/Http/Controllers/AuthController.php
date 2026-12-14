@@ -71,7 +71,7 @@ class AuthController extends Controller
         $request->session()->regenerate();
 
         return redirect()->route('home')
-            ->with('status', 'Akun warga sekolah berhasil dibuat. Kamu kini dapat menyimpan bacaan dan konfirmasi agenda.');
+            ->with('status', 'Akun siswa berhasil dibuat. Kamu kini dapat menyimpan bacaan dan konfirmasi agenda.');
     }
 
     public function logout(Request $request): RedirectResponse

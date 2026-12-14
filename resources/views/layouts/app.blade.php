@@ -208,10 +208,10 @@
                         </div>
                     @else
                         <a href="{{ route('login') }}" class="hidden lg:inline-flex uiv-btn-secondary text-xs h-9 px-3">
-                            Masuk
+                            Masuk Akun
                         </a>
                         <a href="{{ route('register') }}" class="hidden lg:inline-flex uiv-btn-primary text-xs h-9 px-3.5">
-                            Daftar
+                            Daftar Siswa
                         </a>
                     @endauth
 
@@ -270,7 +270,7 @@
                         @else
                             <div class="grid grid-cols-2 gap-2 pt-1">
                                 <a href="{{ route('login') }}" class="uiv-btn-secondary text-xs py-2">Masuk Akun</a>
-                                <a href="{{ route('register') }}" class="uiv-btn-primary text-xs py-2">Daftar Warga</a>
+                                <a href="{{ route('register') }}" class="uiv-btn-primary text-xs py-2">Daftar Siswa</a>
                             </div>
                         @endauth
 
@@ -416,7 +416,7 @@
                                 {{ auth()->user()->canAccessEditorialDesk() ? 'Buka Meja Redaksi' : 'Buka Ruang Pembaca' }}
                             </a>
                         @else
-                            <a href="{{ route('login') }}" class="uiv-btn-secondary text-xs py-1.5 px-3">Masuk Akun Sekolah</a>
+                            <a href="{{ route('login') }}" class="uiv-btn-secondary text-xs py-1.5 px-3">Masuk Akun</a>
                         @endauth
                     </div>
                 </div>

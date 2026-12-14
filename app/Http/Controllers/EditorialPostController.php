@@ -56,7 +56,7 @@ class EditorialPostController extends Controller
 
         $desiredAction = $validated['submit_action'];
         $status = match (true) {
-            $desiredAction === 'publish' && $user->isAdmin() => Post::STATUS_PUBLISHED,
+            $desiredAction === 'publish' && $user->canPublishDirectly() => Post::STATUS_PUBLISHED,
             in_array($desiredAction, ['submit', 'publish'], true) => Post::STATUS_PENDING,
             default => Post::STATUS_DRAFT,
         };
@@ -90,7 +90,7 @@ class EditorialPostController extends Controller
             'from_status' => null,
             'to_status' => $status,
             'note' => match ($status) {
-                Post::STATUS_PUBLISHED => 'Naskah langsung diterbitkan oleh Pembina/Admin.',
+                Post::STATUS_PUBLISHED => 'Naskah langsung diterbitkan oleh '.$user->roleLabel().'.',
                 Post::STATUS_PENDING => 'Naskah diajukan ke Meja Redaksi untuk kurasi Pembina.',
                 default => 'Draf awal disimpan oleh penulis.',
             },
@@ -134,7 +134,7 @@ class EditorialPostController extends Controller
 
         $desiredAction = $validated['submit_action'];
         $nextStatus = match (true) {
-            $desiredAction === 'publish' && $user->isAdmin() => Post::STATUS_PUBLISHED,
+            $desiredAction === 'publish' && $user->canPublishDirectly() => Post::STATUS_PUBLISHED,
             in_array($desiredAction, ['submit', 'publish'], true) => Post::STATUS_PENDING,
             default => Post::STATUS_DRAFT,
         };

@@ -48,11 +48,13 @@ Aplikasi **Modul A — Portal Berita dan Agenda Sekolah** berbasis **Laravel 13*
 ## Akun Uji Demonstrasi
 
 Kata sandi untuk seluruh akun uji: **`password123`** (tersedia tombol isi-otomatis di halaman `/masuk`).
+Pendaftaran mandiri (`/daftar`) khusus membuat akun **Siswa**, sedangkan akun **Guru, Pembina, Redaktur OSIS, atau jabatan lainnya** dibuat langsung oleh **Admin** melalui menu **Meja Redaksi**.
 
 - **Admin / Pembina Redaksi:** `pembina@bm3.sch.id`
+- **Guru Produktif & Kepala Lab PPLG:** `guru.pplg@bm3.sch.id`
 - **Redaktur OSIS (XII PPLG 1):** `redaksi.osis@bm3.sch.id`
 - **Redaktur Ekskul Multimedia (XI DKV 2):** `jurnalistik@bm3.sch.id`
-- **Siswa Pembaca (XI PPLG 2):** `siswa.pplg@bm3.sch.id`
+- **Siswa / Murid (XI PPLG 2):** `siswa.pplg@bm3.sch.id`
 
 ---
 

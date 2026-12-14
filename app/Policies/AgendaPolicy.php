@@ -19,7 +19,7 @@ class AgendaPolicy
 
     public function update(User $user, Agenda $agenda): bool
     {
-        return $user->isAdmin() || ($user->isEditor() && $agenda->creator_id === $user->id);
+        return $user->isAdmin() || ($user->canAccessEditorialDesk() && $agenda->creator_id === $user->id);
     }
 
     public function approve(User $user, Agenda $agenda): bool
@@ -29,6 +29,6 @@ class AgendaPolicy
 
     public function delete(User $user, Agenda $agenda): bool
     {
-        return $user->isAdmin() || ($user->isEditor() && $agenda->creator_id === $user->id);
+        return $user->isAdmin() || ($user->canAccessEditorialDesk() && $agenda->creator_id === $user->id);
     }
 }

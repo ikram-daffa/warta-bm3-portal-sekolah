@@ -32,7 +32,7 @@ class EditorialAgendaController extends Controller
         $user = $request->user();
         $validated = $request->validated();
 
-        $status = $user->isAdmin() ? Agenda::STATUS_PUBLISHED : Agenda::STATUS_PENDING;
+        $status = $user->canPublishDirectly() ? Agenda::STATUS_PUBLISHED : Agenda::STATUS_PENDING;
 
         Agenda::query()->create([
             'creator_id' => $user->id,

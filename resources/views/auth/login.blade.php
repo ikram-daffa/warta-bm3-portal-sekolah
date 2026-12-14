@@ -9,10 +9,10 @@
             <div class="md:col-span-7 uiv-card p-6 sm:p-8 space-y-6">
                 <div class="space-y-1.5">
                     <h1 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
-                        Masuk ke Ruang Layanan
+                        Masuk Akun
                     </h1>
                     <p class="text-sm text-slate-600 dark:text-slate-400">
-                        Gunakan akun Pembina/Admin, Redaktur OSIS &amp; Jurnalistik, atau Siswa SMK Bina Mandiri Multimedia.
+                        Gunakan akun Pembina/Admin, Guru &amp; Staf, Redaktur OSIS, atau Siswa SMK Bina Mandiri Multimedia.
                     </p>
                 </div>
 
@@ -34,12 +34,12 @@
                             <span>Ingat sesi saya</span>
                         </label>
                         <a href="{{ route('register') }}" class="font-bold text-blue-700 dark:text-blue-400 hover:underline">
-                            Daftar akun baru
+                            Daftar akun siswa
                         </a>
                     </div>
 
                     <button type="submit" class="uiv-btn-primary w-full justify-center py-2.5">
-                        <span>Masuk ke Portal</span>
+                        <span>Masuk Akun</span>
                     </button>
                 </form>
             </div>
@@ -56,9 +56,9 @@
                 <div class="space-y-2.5">
                     @foreach ([
                         ['role' => 'Admin / Pembina', 'badge' => 'bg-blue-100 text-blue-800 dark:bg-blue-900/60 dark:text-blue-200', 'name' => 'Hendra Wijaya, S.Kom.', 'email' => 'pembina@bm3.sch.id'],
+                        ['role' => 'Guru & Staf', 'badge' => 'bg-indigo-100 text-indigo-800 dark:bg-indigo-900/60 dark:text-indigo-200', 'name' => 'Budi Santoso, M.Kom. (Guru PPLG)', 'email' => 'guru.pplg@bm3.sch.id'],
                         ['role' => 'Redaktur OSIS', 'badge' => 'bg-amber-100 text-amber-800 dark:bg-amber-900/60 dark:text-amber-200', 'name' => 'Nadia Putri Pratama (XII PPLG 1)', 'email' => 'redaksi.osis@bm3.sch.id'],
-                        ['role' => 'Jurnalistik DKV', 'badge' => 'bg-amber-100 text-amber-800 dark:bg-amber-900/60 dark:text-amber-200', 'name' => 'Rafi Akbar Ramadhan (XI DKV 2)', 'email' => 'jurnalistik@bm3.sch.id'],
-                        ['role' => 'Siswa / Pembaca', 'badge' => 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-300', 'name' => 'Dimas Arya Saputra (XI PPLG 2)', 'email' => 'siswa.pplg@bm3.sch.id'],
+                        ['role' => 'Siswa / Murid', 'badge' => 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-300', 'name' => 'Dimas Arya Saputra (XI PPLG 2)', 'email' => 'siswa.pplg@bm3.sch.id'],
                     ] as $demo)
                         <button
                             type="button"

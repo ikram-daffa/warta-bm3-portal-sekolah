@@ -185,17 +185,56 @@ class PortalBeritaAgendaTest extends TestCase
         ]);
     }
 
-    public function test_admin_user_role_and_category_management_work(): void
+    public function test_admin_can_provision_teacher_accounts_while_self_registration_is_student_only(): void
     {
+        $this->post(route('register.store'), [
+            'name' => 'Rizky Siswa Baru',
+            'email' => 'rizky.siswa@bm3.sch.id',
+            'unit' => 'Kelas XI PPLG 1',
+            'role' => User::ROLE_ADMIN,
+            'password' => 'password123',
+            'password_confirmation' => 'password123',
+        ])->assertRedirect(route('home'));
+
+        $registeredStudent = User::query()->where('email', 'rizky.siswa@bm3.sch.id')->firstOrFail();
+        $this->assertSame(User::ROLE_STUDENT, $registeredStudent->role);
+
+        $this->actingAs($registeredStudent)
+            ->post(route('editorial.users.store'), [
+                'name' => 'Akun Ilegal',
+                'email' => 'ilegal@bm3.sch.id',
+                'role' => User::ROLE_TEACHER,
+                'unit' => 'Guru PPLG',
+                'password' => 'password123',
+            ])
+            ->assertForbidden();
+
         $admin = User::factory()->admin()->create();
-        $student = User::factory()->create(['role' => User::ROLE_STUDENT]);
         $category = Category::factory()->create(['name' => 'Rubrik Lama']);
 
         $this->actingAs($admin)
-            ->put(route('editorial.users.role', $student), ['role' => User::ROLE_EDITOR])
+            ->post(route('editorial.users.store'), [
+                'name' => 'Dra. Siti Rahmawati, M.Pd.',
+                'email' => 'siti.kurikulum@bm3.sch.id',
+                'role' => User::ROLE_TEACHER,
+                'unit' => 'Wakasek Kurikulum',
+                'password' => 'password123',
+            ])
             ->assertRedirect(route('dashboard.index'));
 
-        $this->assertSame(User::ROLE_EDITOR, $student->fresh()->role);
+        $teacher = User::query()->where('email', 'siti.kurikulum@bm3.sch.id')->firstOrFail();
+        $this->assertSame(User::ROLE_TEACHER, $teacher->role);
+        $this->assertSame('Wakasek Kurikulum', $teacher->unit);
+
+        $this->actingAs($admin)
+            ->put(route('editorial.users.role', $registeredStudent), [
+                'role' => User::ROLE_EDITOR,
+                'unit' => 'Pengurus Jurnalistik OSIS',
+            ])
+            ->assertRedirect(route('dashboard.index'));
+
+        $this->assertSame(User::ROLE_EDITOR, $registeredStudent->fresh()->role);
+        $this->assertSame('Pengurus Jurnalistik OSIS', $registeredStudent->fresh()->unit);
 
         $this->actingAs($admin)
             ->put(route('editorial.categories.update', $category), ['name' => 'Rubrik Baru BM3'])

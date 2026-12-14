@@ -149,7 +149,7 @@
                 </div>
 
                 <div class="uiv-card p-5 space-y-2.5">
-                    @if (auth()->user()->isAdmin())
+                    @if (auth()->user()->canPublishDirectly())
                         <button type="submit" name="submit_action" value="publish" class="uiv-btn-primary w-full justify-center py-2.5">Terbitkan Sekarang</button>
                     @else
                         <button type="submit" name="submit_action" value="submit" class="uiv-btn-primary w-full justify-center py-2.5">Kirim ke Meja Kurasi Pembina</button>
