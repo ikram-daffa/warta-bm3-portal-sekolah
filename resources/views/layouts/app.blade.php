@@ -33,23 +33,21 @@
 
     @yield('top_rail')
 
-    <!-- Modern Editorial Sticky Header (Typographic Wordmark, Clean Underline Nav, Zero Audience Dropdown Clutter) -->
+    <!-- Modern Airy Sticky Header (Balanced 3-Zone Grid with Generous Breathing Room on Windows Laptops) -->
     <header class="site-header sticky top-0 z-50 bg-white/92 dark:bg-zinc-950/92 backdrop-blur-md border-b border-zinc-200 dark:border-zinc-800">
         <nav class="portal-container" aria-label="Navigasi utama">
-            <div class="flex items-center justify-between gap-3 h-14 lg:h-15">
-                <!-- Left: Clean Typographic Masthead (no generic rounded-square blue app icon) -->
-                <a href="{{ route('home') }}" class="flex items-center gap-2.5 min-w-0">
-                    <span class="text-lg sm:text-xl font-bold tracking-[-0.03em] text-zinc-950 dark:text-white shrink-0">
-                        Warta BM3
-                    </span>
-                    <span class="hidden sm:inline-block h-3.5 w-px bg-zinc-300 dark:bg-zinc-700 shrink-0" aria-hidden="true"></span>
-                    <span class="hidden sm:inline text-xs font-medium text-zinc-500 dark:text-zinc-400 truncate">
-                        SMK Bina Mandiri Multimedia
-                    </span>
+            <div class="relative flex items-center justify-between gap-4 h-14 lg:h-16">
+                <!-- Zone 1 (Left): Clean Compact Wordmark -->
+                <a
+                    href="{{ route('home') }}"
+                    title="Warta BM3 — SMK Bina Mandiri Multimedia"
+                    class="text-lg sm:text-xl font-bold tracking-[-0.03em] text-zinc-950 dark:text-white shrink-0"
+                >
+                    Warta BM3
                 </a>
 
-                <!-- Center: Modern Underline Navigation Links -->
-                <ul class="hidden lg:flex items-center gap-6">
+                <!-- Zone 2 (True Center on Desktop): Concise Primary Links with Airy Spacing -->
+                <ul class="hidden lg:flex items-center gap-8 lg:absolute lg:left-1/2 lg:-translate-x-1/2">
                     <li>
                         <a href="{{ route('home') }}" class="nav-link-modern {{ request()->routeIs('home') ? 'is-current' : '' }}">
                             Beranda
@@ -67,39 +65,28 @@
                     </li>
                     @auth
                         <li>
-                            <a href="{{ route('dashboard.index') }}" class="nav-link-modern {{ request()->routeIs('dashboard.*') || request()->routeIs('editorial.posts.*') || request()->routeIs('editorial.agendas.*') ? 'is-current' : '' }}">
-                                {{ auth()->user()->canAccessEditorialDesk() ? 'Meja Redaksi' : 'Ruang Pembaca' }}
+                            <a href="{{ route('dashboard.index') }}" class="nav-link-modern {{ request()->routeIs('dashboard.*') || request()->routeIs('editorial.*') ? 'is-current' : '' }}">
+                                {{ auth()->user()->canAccessEditorialDesk() ? 'Redaksi' : 'Pembaca' }}
                             </a>
                         </li>
-                        @if (auth()->user()->isAdmin())
-                            <li>
-                                <a href="{{ route('editorial.users.index') }}" class="nav-link-modern {{ request()->routeIs('editorial.users.*') ? 'is-current' : '' }}">
-                                    Manajemen Akun
-                                </a>
-                            </li>
-                        @endif
                     @endauth
                 </ul>
 
-                <!-- Right: Live School Clock (WIB) + Minimalist Controls -->
+                <!-- Zone 3 (Right): Quiet Live Clock + Theme + Compact Account -->
                 @php
                     $wibNow = now()->timezone('Asia/Jakarta');
                 @endphp
-                <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
                     <div
                         data-live-clock
                         aria-label="Waktu Indonesia Barat saat ini"
-                        class="inline-flex items-center gap-1.5 h-9 px-2.5 rounded-lg bg-zinc-50 dark:bg-zinc-900 border border-zinc-200/90 dark:border-zinc-800 text-xs text-zinc-700 dark:text-zinc-300 select-none"
+                        class="inline-flex items-center gap-1.5 pr-1 sm:pr-2 text-xs text-zinc-500 dark:text-zinc-400 select-none"
                     >
-                        <svg class="w-3.5 h-3.5 text-teal-700 dark:text-teal-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <svg class="w-3.5 h-3.5 text-zinc-400 dark:text-zinc-500 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                             <circle cx="12" cy="12" r="9"/>
                             <path stroke-linecap="round" stroke-linejoin="round" d="M12 7.5V12l3 1.75"/>
                         </svg>
-                        <span data-live-clock-date class="hidden xl:inline text-zinc-500 dark:text-zinc-400 font-medium">
-                            {{ $wibNow->translatedFormat('D, d M') }}
-                        </span>
-                        <span class="hidden xl:inline-block h-3 w-px bg-zinc-300 dark:bg-zinc-700" aria-hidden="true"></span>
-                        <time data-live-clock-time datetime="{{ $wibNow->toIso8601String() }}" class="tabular-nums-clean font-semibold text-zinc-900 dark:text-zinc-100">
+                        <time data-live-clock-time datetime="{{ $wibNow->toIso8601String() }}" class="tabular-nums-clean font-medium text-zinc-600 dark:text-zinc-300">
                             {{ $wibNow->format('H:i:s') }} WIB
                         </time>
                     </div>
@@ -127,7 +114,7 @@
                             type="button"
                             class="hidden lg:inline-flex items-center gap-2 h-9 px-3 rounded-lg border border-zinc-200 dark:border-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-900 text-xs font-semibold text-zinc-900 dark:text-zinc-100 cursor-pointer"
                         >
-                            <span class="max-w-36 truncate">{{ auth()->user()->name }}</span>
+                            <span class="max-w-28 truncate">{{ \Illuminate\Support\Str::words(str_replace(',', '', auth()->user()->name), 2, '') }}</span>
                             <svg class="w-3 h-3 text-zinc-500 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
                                 <path d="m6 9 6 6 6-6"/>
                             </svg>
