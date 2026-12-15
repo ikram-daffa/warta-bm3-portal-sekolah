@@ -33,7 +33,7 @@
                             <input type="checkbox" name="remember" class="rounded border-slate-300 text-blue-600 focus:ring-blue-500">
                             <span>Ingat sesi saya</span>
                         </label>
-                        <a href="{{ route('register') }}" class="font-bold text-blue-700 dark:text-blue-400 hover:underline">
+                        <a href="{{ route('register') }}" class="font-bold text-zinc-900 dark:text-white hover:underline">
                             Daftar akun siswa
                         </a>
                     </div>
@@ -49,26 +49,26 @@
                 <div class="space-y-1 pb-3 border-b border-slate-100 dark:border-slate-800">
                     <h2 class="text-base font-bold text-slate-900 dark:text-white">Akun Uji Demonstrasi Lomba</h2>
                     <p class="text-xs text-slate-600 dark:text-slate-400">
-                        Klik kartu peran untuk mengisi otomatis surel &amp; sandi (<code class="tabular-nums-clean font-semibold text-blue-700 dark:text-blue-400">password123</code>).
+                        Klik kartu peran untuk mengisi otomatis surel &amp; sandi (<code class="tabular-nums-clean font-semibold text-teal-700 dark:text-teal-400">password123</code>).
                     </p>
                 </div>
 
                 <div class="space-y-2.5">
                     @foreach ([
-                        ['role' => 'Admin / Pembina', 'badge' => 'bg-blue-100 text-blue-800 dark:bg-blue-900/60 dark:text-blue-200', 'name' => 'Hendra Wijaya, S.Kom.', 'email' => 'pembina@bm3.sch.id'],
-                        ['role' => 'Guru & Staf', 'badge' => 'bg-indigo-100 text-indigo-800 dark:bg-indigo-900/60 dark:text-indigo-200', 'name' => 'Budi Santoso, M.Kom. (Guru PPLG)', 'email' => 'guru.pplg@bm3.sch.id'],
+                        ['role' => 'Admin / Pembina', 'badge' => 'bg-zinc-900 text-white dark:bg-white dark:text-zinc-900', 'name' => 'Hendra Wijaya, S.Kom.', 'email' => 'pembina@bm3.sch.id'],
+                        ['role' => 'Guru & Staf', 'badge' => 'bg-teal-50 text-teal-800 dark:bg-teal-950 dark:text-teal-300', 'name' => 'Budi Santoso, M.Kom. (Guru PPLG)', 'email' => 'guru.pplg@bm3.sch.id'],
                         ['role' => 'Redaktur OSIS', 'badge' => 'bg-amber-100 text-amber-800 dark:bg-amber-900/60 dark:text-amber-200', 'name' => 'Nadia Putri Pratama (XII PPLG 1)', 'email' => 'redaksi.osis@bm3.sch.id'],
-                        ['role' => 'Siswa / Murid', 'badge' => 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-300', 'name' => 'Dimas Arya Saputra (XI PPLG 2)', 'email' => 'siswa.pplg@bm3.sch.id'],
+                        ['role' => 'Siswa / Murid', 'badge' => 'bg-zinc-100 text-zinc-800 dark:bg-zinc-800 dark:text-zinc-200', 'name' => 'Dimas Arya Saputra (XI PPLG 2)', 'email' => 'siswa.pplg@bm3.sch.id'],
                     ] as $demo)
                         <button
                             type="button"
                             data-demo-email="{{ $demo['email'] }}"
                             data-demo-password="password123"
-                            class="w-full text-left p-3.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/50 hover:border-blue-400 dark:hover:border-blue-600 cursor-pointer space-y-1 transition-colors"
+                            class="w-full text-left p-3.5 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-900/60 hover:border-zinc-400 dark:hover:border-zinc-600 cursor-pointer space-y-1 transition-colors"
                         >
                             <div class="flex items-center justify-between">
                                 <span class="px-2 py-0.5 rounded-md text-xs font-bold {{ $demo['badge'] }}">{{ $demo['role'] }}</span>
-                                <span class="text-xs font-semibold text-blue-700 dark:text-blue-400">Pilih</span>
+                                <span class="text-xs font-semibold text-zinc-900 dark:text-zinc-200">Pilih</span>
                             </div>
                             <div class="text-sm font-bold text-slate-900 dark:text-white">{{ $demo['name'] }}</div>
                             <div class="text-xs text-slate-500 dark:text-slate-400 tabular-nums-clean">{{ $demo['email'] }}</div>

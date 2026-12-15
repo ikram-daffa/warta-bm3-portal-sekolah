@@ -78,7 +78,7 @@
             <aside class="lg:col-span-4 space-y-5">
                 <div class="uiv-card p-5 space-y-4">
                     <h2 class="text-base font-bold text-slate-900 dark:text-white pb-2 border-b border-slate-100 dark:border-slate-800">
-                        Klasifikasi &amp; Sasaran
+                        Rubrik &amp; Penempatan
                     </h2>
 
                     <div class="space-y-1.5">
@@ -87,16 +87,6 @@
                             @foreach ($categories as $category)
                                 <option value="{{ $category->id }}" @selected((int) old('category_id', $post->category_id) === $category->id)>{{ $category->name }}</option>
                             @endforeach
-                        </select>
-                    </div>
-
-                    <div class="space-y-1.5">
-                        <label for="target_audience" class="block text-xs font-bold text-slate-700 dark:text-slate-300">Sasaran Pembaca</label>
-                        <select id="target_audience" name="target_audience" required class="fb-input text-xs">
-                            <option value="all" @selected(old('target_audience', $post->target_audience) === 'all')>Semua Warga BM3</option>
-                            <option value="students" @selected(old('target_audience', $post->target_audience) === 'students')>Khusus Siswa</option>
-                            <option value="teachers" @selected(old('target_audience', $post->target_audience) === 'teachers')>Guru &amp; Staf</option>
-                            <option value="parents" @selected(old('target_audience', $post->target_audience) === 'parents')>Orang Tua / Wali</option>
                         </select>
                     </div>
 

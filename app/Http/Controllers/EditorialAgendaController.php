@@ -39,7 +39,7 @@ class EditorialAgendaController extends Controller
             'title' => trim($validated['title']),
             'slug' => Agenda::generateUniqueSlug($validated['title']),
             'category' => $validated['category'],
-            'target_audience' => $validated['target_audience'],
+            'target_audience' => $validated['target_audience'] ?? 'all',
             'department_scope' => trim($validated['department_scope']),
             'description' => trim($validated['description']),
             'location' => trim($validated['location']),
@@ -77,7 +77,7 @@ class EditorialAgendaController extends Controller
         $agenda->update([
             'title' => trim($validated['title']),
             'category' => $validated['category'],
-            'target_audience' => $validated['target_audience'],
+            'target_audience' => $validated['target_audience'] ?? $agenda->target_audience ?? 'all',
             'department_scope' => trim($validated['department_scope']),
             'description' => trim($validated['description']),
             'location' => trim($validated['location']),

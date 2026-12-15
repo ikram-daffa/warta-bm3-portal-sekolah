@@ -19,9 +19,8 @@
                 <div class="uiv-card p-5 sm:p-7 space-y-6">
                     <div class="space-y-3 pb-5 border-b border-slate-200 dark:border-slate-800">
                         <div class="flex flex-wrap items-center gap-2">
-                            <span class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-blue-100 text-blue-800 dark:bg-blue-900/60 dark:text-blue-200">{{ $agenda->categoryLabel() }}</span>
-                            <span class="px-2.5 py-0.5 rounded-md text-xs font-semibold bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-300">{{ $agenda->timingLabel() }}</span>
-                            <span class="px-2.5 py-0.5 rounded-md text-xs font-medium bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300">{{ $agenda->audienceLabel() }}</span>
+                            <span class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-teal-50 text-teal-800 dark:bg-teal-950 dark:text-teal-300">{{ $agenda->categoryLabel() }}</span>
+                            <span class="px-2.5 py-0.5 rounded-md text-xs font-semibold bg-zinc-100 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300">{{ $agenda->timingLabel() }}</span>
                         </div>
                         <h1 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white leading-tight">
                             {{ $agenda->title }}
@@ -52,10 +51,10 @@
                         <p class="text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed whitespace-pre-line">{{ $agenda->description }}</p>
                     </div>
 
-                    <div class="p-4 sm:p-5 rounded-lg bg-blue-50 dark:bg-blue-950/50 border border-blue-200 dark:border-blue-900 flex flex-wrap items-center justify-between gap-4">
+                    <div class="p-4 sm:p-5 rounded-lg bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 flex flex-wrap items-center justify-between gap-4">
                         <div>
-                            <div class="text-sm font-bold text-slate-900 dark:text-white">Simpan Jadwal ke Perangkat</div>
-                            <div class="text-xs text-slate-600 dark:text-slate-300">Tambahkan pengingat otomatis ke Google Calendar atau aplikasi kalender ponsel (.ics).</div>
+                            <div class="text-sm font-bold text-zinc-950 dark:text-white">Simpan Jadwal ke Perangkat</div>
+                            <div class="text-xs text-zinc-600 dark:text-zinc-400">Tambahkan pengingat otomatis ke Google Calendar atau aplikasi kalender ponsel (.ics).</div>
                         </div>
                         <div class="flex flex-wrap gap-2">
                             <a href="{{ $agenda->googleCalendarUrl() }}" target="_blank" rel="noopener noreferrer" class="uiv-btn-primary text-xs py-2 px-4">Simpan ke Google Calendar</a>
@@ -142,7 +141,7 @@
                             <span class="text-xs text-slate-600 dark:text-slate-400 mt-1">Menit</span>
                         </div>
                         <div class="uiv-digit-tile">
-                            <span data-cd-secs class="tabular-nums-clean text-xl font-bold text-blue-700 dark:text-blue-400 leading-none">00</span>
+                            <span data-cd-secs class="tabular-nums-clean text-xl font-bold text-teal-700 dark:text-teal-400 leading-none">00</span>
                             <span class="text-xs text-slate-600 dark:text-slate-400 mt-1">Detik</span>
                         </div>
                     </div>

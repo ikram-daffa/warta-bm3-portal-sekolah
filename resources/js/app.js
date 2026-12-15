@@ -520,23 +520,23 @@ import { initFlowbite } from 'flowbite';
             }
 
             const html = !matched.length
-                ? '<div class="p-5 rounded-lg bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 text-sm text-slate-600 dark:text-slate-400">Tidak ada agenda terjadwal pada tanggal ini. Ketuk tanggal bertanda titik hijau atau biru di kalender.</div>'
+                ? '<div class="p-5 rounded-lg bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 text-sm text-zinc-600 dark:text-zinc-400">Tidak ada agenda terjadwal pada tanggal ini. Pilih tanggal bertanda titik pada kalender.</div>'
                 : matched
                       .map(
                           (ev) => `
-                <article class="p-4 rounded-lg bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-2.5">
+                <article class="p-4 rounded-lg bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 space-y-2.5">
                     <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
-                        <span class="font-semibold text-blue-700 dark:text-blue-400">${escapeHtml(ev.category)}</span>
-                        <span class="text-slate-500 dark:text-slate-400">${escapeHtml(ev.timing_label)}</span>
+                        <span class="font-semibold text-teal-700 dark:text-teal-400">${escapeHtml(ev.category)}</span>
+                        <span class="text-zinc-500 dark:text-zinc-400">${escapeHtml(ev.timing_label)}</span>
                     </div>
-                    <h3 class="text-base font-bold leading-snug text-slate-900 dark:text-white">
-                        <a href="${escapeAttr(ev.detail_url)}" class="hover:text-blue-700 dark:hover:text-blue-400">${escapeHtml(ev.title)}</a>
+                    <h3 class="text-base font-bold leading-snug text-zinc-950 dark:text-white">
+                        <a href="${escapeAttr(ev.detail_url)}" class="hover:text-teal-700 dark:hover:text-teal-300 transition-colors">${escapeHtml(ev.title)}</a>
                     </h3>
-                    <p class="text-sm text-slate-600 dark:text-slate-300">${escapeHtml(ev.description)}</p>
-                    <div class="text-xs text-slate-600 dark:text-slate-400 space-y-1 pt-2 border-t border-slate-200 dark:border-slate-700">
-                        <div><strong class="text-slate-800 dark:text-slate-200">Waktu:</strong> ${escapeHtml(ev.starts_label)}</div>
-                        <div><strong class="text-slate-800 dark:text-slate-200">Lokasi:</strong> ${escapeHtml(ev.location)}</div>
-                        <div><strong class="text-slate-800 dark:text-slate-200">Peserta:</strong> ${escapeHtml(ev.scope)}</div>
+                    <p class="text-sm text-zinc-600 dark:text-zinc-400">${escapeHtml(ev.description)}</p>
+                    <div class="text-xs text-zinc-600 dark:text-zinc-400 space-y-1 pt-2 border-t border-zinc-200 dark:border-zinc-800">
+                        <div><strong class="text-zinc-900 dark:text-zinc-200">Waktu:</strong> ${escapeHtml(ev.starts_label)}</div>
+                        <div><strong class="text-zinc-900 dark:text-zinc-200">Lokasi:</strong> ${escapeHtml(ev.location)}</div>
+                        <div><strong class="text-zinc-900 dark:text-zinc-200">Lingkup:</strong> ${escapeHtml(ev.scope)}</div>
                     </div>
                     <div class="flex flex-wrap gap-2 pt-1">
                         <a href="${escapeAttr(ev.detail_url)}" class="uiv-btn-primary text-xs py-1.5 px-3">Detail &amp; Kehadiran</a>
@@ -561,9 +561,9 @@ import { initFlowbite } from 'flowbite';
                 return;
             }
             document.querySelectorAll('[data-calendar-date]').forEach((btn) => {
-                btn.classList.remove('ring-2', 'ring-blue-600', 'z-10');
+                btn.classList.remove('ring-2', 'ring-zinc-900', 'dark:ring-white', 'z-10');
             });
-            cell.classList.add('ring-2', 'ring-blue-600', 'z-10');
+            cell.classList.add('ring-2', 'ring-zinc-900', 'dark:ring-white', 'z-10');
             renderDayEvents(cell.getAttribute('data-calendar-date'), cell.getAttribute('data-calendar-label'));
 
             if (window.innerWidth < 1024) {

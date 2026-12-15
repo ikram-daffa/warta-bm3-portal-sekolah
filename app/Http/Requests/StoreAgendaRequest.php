@@ -28,7 +28,7 @@ class StoreAgendaRequest extends FormRequest
         return [
             'title' => ['required', 'string', 'min:6', 'max:180'],
             'category' => ['required', Rule::in(['akademik', 'lomba', 'osis', 'industri', 'acara_sekolah'])],
-            'target_audience' => ['required', Rule::in(['all', 'students', 'teachers', 'parents'])],
+            'target_audience' => ['nullable', Rule::in(['all', 'students', 'teachers', 'parents'])],
             'department_scope' => ['required', 'string', 'max:100'],
             'description' => ['required', 'string', 'min:15', 'max:2000'],
             'location' => ['required', 'string', 'max:160'],

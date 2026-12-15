@@ -14,7 +14,6 @@ class PostController extends Controller
     public function index(Request $request): View|string
     {
         $selectedCategory = $request->string('kategori')->trim()->toString();
-        $selectedAudience = $request->string('audiens', 'all')->trim()->toString();
         $searchQuery = $request->string('q')->trim()->toString();
         $sortBy = $request->string('urut', 'terbaru')->trim()->toString();
 
@@ -25,7 +24,6 @@ class PostController extends Controller
 
         $postsQuery = Post::query()
             ->published()
-            ->forAudience($selectedAudience)
             ->when($selectedCategory !== '', function (Builder $query) use ($selectedCategory): void {
                 $query->whereHas('category', fn (Builder $categoryQuery): Builder => $categoryQuery->where('slug', $selectedCategory));
             })
@@ -53,7 +51,6 @@ class PostController extends Controller
             'categories' => $categories,
             'posts' => $posts,
             'selectedCategory' => $selectedCategory,
-            'selectedAudience' => $selectedAudience ?: 'all',
             'searchQuery' => $searchQuery,
             'sortBy' => $sortBy,
         ]);

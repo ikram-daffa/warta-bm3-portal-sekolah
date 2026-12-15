@@ -18,7 +18,6 @@ class AgendaController extends Controller
     {
         $monthParam = $request->string('bulan')->trim()->toString();
         $selectedCategory = $request->string('kategori')->trim()->toString();
-        $selectedAudience = $request->string('audiens', 'all')->trim()->toString();
 
         $activeMonth = preg_match('/^\d{4}-\d{2}$/', $monthParam) === 1
             ? CarbonImmutable::createFromFormat('Y-m-d', "{$monthParam}-01")->startOfMonth()
@@ -30,9 +29,6 @@ class AgendaController extends Controller
         $calendarAgendas = Agenda::query()
             ->published()
             ->when($selectedCategory !== '', fn (Builder $query): Builder => $query->where('category', $selectedCategory))
-            ->when($selectedAudience !== '' && $selectedAudience !== 'all', function (Builder $query) use ($selectedAudience): void {
-                $query->whereIn('target_audience', ['all', $selectedAudience]);
-            })
             ->where(function (Builder $query) use ($gridStart, $gridEnd): void {
                 $query
                     ->whereBetween('starts_at', [$gridStart->startOfDay(), $gridEnd->endOfDay()])
@@ -45,9 +41,6 @@ class AgendaController extends Controller
         $upcomingAgendas = Agenda::query()
             ->published()
             ->when($selectedCategory !== '', fn (Builder $query): Builder => $query->where('category', $selectedCategory))
-            ->when($selectedAudience !== '' && $selectedAudience !== 'all', function (Builder $query) use ($selectedAudience): void {
-                $query->whereIn('target_audience', ['all', $selectedAudience]);
-            })
             ->upcoming()
             ->withCount('rsvps')
             ->limit(10)
@@ -111,7 +104,6 @@ class AgendaController extends Controller
             'featuredCountdownAgenda' => $featuredCountdownAgenda,
             'eventsPayload' => $eventsPayload,
             'selectedCategory' => $selectedCategory,
-            'selectedAudience' => $selectedAudience ?: 'all',
         ]);
     }
 

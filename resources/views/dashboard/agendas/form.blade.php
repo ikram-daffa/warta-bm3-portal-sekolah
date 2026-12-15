@@ -33,7 +33,7 @@
                     <input id="agenda-title" type="text" name="title" value="{{ old('title', $agenda->title) }}" required placeholder="Contoh: Presentasi Lomba Web Development PPLG 2026" class="fb-input font-semibold">
                 </div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div class="space-y-1.5">
                         <label for="agenda-cat" class="block text-xs font-bold text-slate-700 dark:text-slate-300">Kategori Kegiatan</label>
                         <select id="agenda-cat" name="category" required class="fb-input text-xs">
@@ -46,17 +46,7 @@
                     </div>
 
                     <div class="space-y-1.5">
-                        <label for="agenda-aud" class="block text-xs font-bold text-slate-700 dark:text-slate-300">Sasaran Warga</label>
-                        <select id="agenda-aud" name="target_audience" required class="fb-input text-xs">
-                            <option value="all" @selected(old('target_audience', $agenda->target_audience) === 'all')>Semua Warga BM3</option>
-                            <option value="students" @selected(old('target_audience', $agenda->target_audience) === 'students')>Siswa</option>
-                            <option value="teachers" @selected(old('target_audience', $agenda->target_audience) === 'teachers')>Guru &amp; Staf</option>
-                            <option value="parents" @selected(old('target_audience', $agenda->target_audience) === 'parents')>Orang Tua / Wali</option>
-                        </select>
-                    </div>
-
-                    <div class="space-y-1.5">
-                        <label for="agenda-scope" class="block text-xs font-bold text-slate-700 dark:text-slate-300">Lingkup Kelas / Jurusan</label>
+                        <label for="agenda-scope" class="block text-xs font-bold text-slate-700 dark:text-slate-300">Lingkup Peserta / Kelas</label>
                         <input id="agenda-scope" type="text" name="department_scope" value="{{ old('department_scope', $agenda->department_scope) }}" required placeholder="Kelas 11 & 12 PPLG" class="fb-input text-xs">
                     </div>
                 </div>

@@ -14,7 +14,6 @@ class HomeController extends Controller
     public function __invoke(Request $request): View|string
     {
         $selectedCategory = $request->string('kategori')->trim()->toString();
-        $selectedAudience = $request->string('audiens', 'all')->trim()->toString();
         $searchQuery = $request->string('q')->trim()->toString();
 
         $categories = Category::query()
@@ -30,21 +29,10 @@ class HomeController extends Controller
             ->orderByDesc('published_at')
             ->first();
 
-        $pinnedBulletins = Post::query()
-            ->published()
-            ->where('is_pinned', true)
-            ->when($leadPost !== null, fn (Builder $query): Builder => $query->where('id', '!=', $leadPost->id))
-            ->with(['category', 'author'])
-            ->orderByDesc('is_urgent')
-            ->orderByDesc('published_at')
-            ->limit(3)
-            ->get();
-
-        $isFiltering = $selectedCategory !== '' || ($selectedAudience !== '' && $selectedAudience !== 'all') || $searchQuery !== '';
+        $isFiltering = $selectedCategory !== '' || $searchQuery !== '';
 
         $posts = Post::query()
             ->published()
-            ->forAudience($selectedAudience)
             ->when($selectedCategory !== '', function (Builder $query) use ($selectedCategory): void {
                 $query->whereHas('category', fn (Builder $categoryQuery): Builder => $categoryQuery->where('slug', $selectedCategory));
             })
@@ -77,12 +65,10 @@ class HomeController extends Controller
         $view = view('home', [
             'categories' => $categories,
             'leadPost' => $leadPost,
-            'pinnedBulletins' => $pinnedBulletins,
             'posts' => $posts,
             'upcomingAgendas' => $upcomingAgendas,
             'nextAgenda' => $nextAgenda,
             'selectedCategory' => $selectedCategory,
-            'selectedAudience' => $selectedAudience ?: 'all',
             'searchQuery' => $searchQuery,
             'isFiltering' => $isFiltering,
         ]);

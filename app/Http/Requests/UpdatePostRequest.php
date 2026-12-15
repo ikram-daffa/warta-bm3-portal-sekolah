@@ -26,7 +26,7 @@ class UpdatePostRequest extends FormRequest
             'category_id' => ['required', 'integer', 'exists:categories,id'],
             'excerpt' => ['required', 'string', 'min:20', 'max:360'],
             'body' => ['required', 'string', 'min:40'],
-            'target_audience' => ['required', Rule::in(['all', 'students', 'teachers', 'parents'])],
+            'target_audience' => ['nullable', Rule::in(['all', 'students', 'teachers', 'parents'])],
             'cover_preset' => ['nullable', 'string', 'max:255'],
             'cover_upload' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
             'cover_caption' => ['nullable', 'string', 'max:255'],

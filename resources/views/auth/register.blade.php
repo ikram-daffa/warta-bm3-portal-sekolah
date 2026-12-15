@@ -52,7 +52,7 @@
                     </p>
                     <p>
                         Sudah punya akun?
-                        <a href="{{ route('login') }}" class="font-bold text-blue-700 dark:text-blue-400 hover:underline">Masuk Akun</a>
+                        <a href="{{ route('login') }}" class="font-bold text-zinc-900 dark:text-white hover:underline">Masuk Akun</a>
                     </p>
                 </div>
             </form>
