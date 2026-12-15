@@ -200,6 +200,10 @@ class PortalBeritaAgendaTest extends TestCase
         $this->assertSame(User::ROLE_STUDENT, $registeredStudent->role);
 
         $this->actingAs($registeredStudent)
+            ->get(route('editorial.users.index'))
+            ->assertForbidden();
+
+        $this->actingAs($registeredStudent)
             ->post(route('editorial.users.store'), [
                 'name' => 'Akun Ilegal',
                 'email' => 'ilegal@bm3.sch.id',
@@ -213,6 +217,11 @@ class PortalBeritaAgendaTest extends TestCase
         $category = Category::factory()->create(['name' => 'Rubrik Lama']);
 
         $this->actingAs($admin)
+            ->get(route('editorial.users.index'))
+            ->assertOk()
+            ->assertSeeText('Manajemen Akun Guru, Jabatan & Pengguna');
+
+        $this->actingAs($admin)
             ->post(route('editorial.users.store'), [
                 'name' => 'Dra. Siti Rahmawati, M.Pd.',
                 'email' => 'siti.kurikulum@bm3.sch.id',
@@ -220,7 +229,7 @@ class PortalBeritaAgendaTest extends TestCase
                 'unit' => 'Wakasek Kurikulum',
                 'password' => 'password123',
             ])
-            ->assertRedirect(route('dashboard.index'));
+            ->assertRedirect(route('editorial.users.index'));
 
         $teacher = User::query()->where('email', 'siti.kurikulum@bm3.sch.id')->firstOrFail();
         $this->assertSame(User::ROLE_TEACHER, $teacher->role);
@@ -231,7 +240,7 @@ class PortalBeritaAgendaTest extends TestCase
                 'role' => User::ROLE_EDITOR,
                 'unit' => 'Pengurus Jurnalistik OSIS',
             ])
-            ->assertRedirect(route('dashboard.index'));
+            ->assertRedirect(route('editorial.users.index'));
 
         $this->assertSame(User::ROLE_EDITOR, $registeredStudent->fresh()->role);
         $this->assertSame('Pengurus Jurnalistik OSIS', $registeredStudent->fresh()->unit);

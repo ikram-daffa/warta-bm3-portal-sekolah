@@ -82,9 +82,6 @@ class DashboardController extends Controller
             ->get();
 
         $categories = Category::query()->withCount('posts')->orderBy('sort_order')->get();
-        $managedUsers = $user->isAdmin()
-            ? User::query()->withCount('posts')->orderBy('role')->orderBy('name')->get()
-            : collect();
 
         $summaryCounts = [
             'published' => Post::query()
@@ -100,6 +97,7 @@ class DashboardController extends Controller
                 ->where('status', Post::STATUS_REVISION)
                 ->count(),
             'upcoming_agendas' => Agenda::query()->published()->upcoming()->count(),
+            'users_count' => $user->isAdmin() ? User::query()->count() : 0,
         ];
 
         return view('dashboard.index', [
@@ -109,7 +107,6 @@ class DashboardController extends Controller
             'agendas' => $agendas,
             'recentRevisions' => $recentRevisions,
             'categories' => $categories,
-            'managedUsers' => $managedUsers,
             'summaryCounts' => $summaryCounts,
             'statusFilter' => $statusFilter,
         ]);

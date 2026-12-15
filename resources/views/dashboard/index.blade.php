@@ -3,11 +3,23 @@
 @section('title', 'Meja Redaksi & Kurasi — Warta BM3')
 
 @section('content')
-    <section class="portal-container pt-5 sm:pt-7 space-y-6">
+    <section class="portal-container pt-6 sm:pt-8 space-y-6">
+        @if ($user->isAdmin())
+            <!-- Instant Top Sub-Navigation (Zero Scrolling Needed to Manage Accounts) -->
+            <div class="scroll-strip -mx-4 px-4 md:mx-0 md:px-0 border-b border-zinc-200 dark:border-zinc-800">
+                <a href="{{ route('dashboard.index') }}" class="editorial-tab is-active">
+                    Meja Redaksi &amp; Agenda
+                </a>
+                <a href="{{ route('editorial.users.index') }}" class="editorial-tab">
+                    Manajemen Akun ({{ $summaryCounts['users_count'] }})
+                </a>
+            </div>
+        @endif
+
         <!-- Header Card -->
         <div class="uiv-card p-4 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
             <div class="space-y-1">
-                <h1 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">
+                <h1 class="text-xl sm:text-2xl font-bold text-zinc-950 dark:text-white">
                     @if ($user->isAdmin())
                         Meja Kurasi Pembina &amp; Pengelolaan Portal
                     @elseif ($user->isTeacher())
@@ -16,12 +28,12 @@
                         Dasbor Redaktur OSIS &amp; Jurnalistik
                     @endif
                 </h1>
-                <p class="text-xs font-semibold text-blue-700 dark:text-blue-400">
+                <p class="text-xs font-semibold text-teal-700 dark:text-teal-400">
                     {{ $user->roleLabel() }}{{ $user->unit ? ' — '.$user->unit : '' }}
                 </p>
-                <p class="text-sm text-slate-600 dark:text-slate-400 max-w-2xl">
+                <p class="text-sm text-zinc-600 dark:text-zinc-400 max-w-2xl">
                     @if ($user->isAdmin())
-                        Tinjau kiriman naskah pengurus OSIS/ekstrakurikuler, kelola agenda sekolah, rubrik berita, serta buat akun Guru dan pejabat sekolah.
+                        Tinjau kiriman naskah pengurus OSIS/ekstrakurikuler, kelola jadwal agenda sekolah, serta atur rubrik berita.
                     @elseif ($user->isTeacher())
                         Terbitkan edaran akademik atau liputan kegiatan jurusan serta kelola jadwal agenda sekolah.
                     @else
@@ -30,13 +42,18 @@
                 </p>
             </div>
 
-            <div class="grid grid-cols-2 sm:flex gap-2">
+            <div class="flex flex-wrap gap-2">
                 <a href="{{ route('editorial.posts.create') }}" class="uiv-btn-primary text-xs sm:text-sm py-2 px-3.5">
                     Tulis Berita
                 </a>
                 <a href="{{ route('editorial.agendas.create') }}" class="uiv-btn-secondary text-xs sm:text-sm py-2 px-3.5">
                     {{ $user->canPublishDirectly() ? 'Tambah Agenda' : 'Usulkan Agenda' }}
                 </a>
+                @if ($user->isAdmin())
+                    <a href="{{ route('editorial.users.index') }}" class="uiv-btn-secondary text-xs sm:text-sm py-2 px-3.5">
+                        Manajemen Akun
+                    </a>
+                @endif
             </div>
         </div>
 
@@ -319,119 +336,6 @@
                         @endforelse
                     </div>
                 </section>
-
-                <!-- Admin Account Provisioning & User Role Management -->
-                @if ($user->isAdmin())
-                    <section id="kelola-akun" class="uiv-card p-4 sm:p-6 space-y-5">
-                        <div>
-                            <h2 class="text-lg font-bold text-slate-900 dark:text-white">Manajemen Akun Guru, Jabatan &amp; Pengguna ({{ $managedUsers->count() }})</h2>
-                            <p class="text-xs text-slate-500 dark:text-slate-400">
-                                Siswa mendaftar mandiri lewat halaman Daftar Siswa, sedangkan akun khusus Guru, Staf, Pembina, atau Redaktur OSIS ditambahkan langsung oleh Admin di sini.
-                            </p>
-                        </div>
-
-                        <!-- Create Teacher / Staff / Official Account Form -->
-                        <form method="POST" action="{{ route('editorial.users.store') }}" class="p-4 rounded-lg bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-3">
-                            @csrf
-                            <div class="text-xs font-bold text-slate-800 dark:text-slate-200">
-                                Tambah Akun Guru / Jabatan Sekolah Baru
-                            </div>
-
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                                <div class="space-y-1">
-                                    <label for="new-user-name" class="block text-xs font-semibold text-slate-700 dark:text-slate-300">Nama Lengkap &amp; Gelar</label>
-                                    <input id="new-user-name" type="text" name="name" required placeholder="Contoh: Dra. Siti Rahmawati, M.Pd." class="fb-input text-xs py-2">
-                                </div>
-                                <div class="space-y-1">
-                                    <label for="new-user-email" class="block text-xs font-semibold text-slate-700 dark:text-slate-300">Surel Resmi</label>
-                                    <input id="new-user-email" type="email" name="email" required placeholder="siti.rahma@bm3.sch.id" class="fb-input text-xs py-2">
-                                </div>
-                            </div>
-
-                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                                <div class="space-y-1">
-                                    <label for="new-user-role" class="block text-xs font-semibold text-slate-700 dark:text-slate-300">Peran Akses</label>
-                                    <select id="new-user-role" name="role" required class="fb-input text-xs py-2">
-                                        <option value="teacher" selected>Guru &amp; Staf Sekolah</option>
-                                        <option value="editor">Redaktur OSIS &amp; Jurnalistik</option>
-                                        <option value="admin">Admin / Pembina Redaksi</option>
-                                        <option value="student">Siswa / Murid</option>
-                                    </select>
-                                </div>
-                                <div class="space-y-1">
-                                    <label for="new-user-unit" class="block text-xs font-semibold text-slate-700 dark:text-slate-300">Jabatan / Unit / Kelas</label>
-                                    <input id="new-user-unit" type="text" name="unit" required placeholder="Contoh: Wakasek Kurikulum / Guru PPLG" class="fb-input text-xs py-2">
-                                </div>
-                                <div class="space-y-1">
-                                    <label for="new-user-password" class="block text-xs font-semibold text-slate-700 dark:text-slate-300">Kata Sandi Awal</label>
-                                    <input id="new-user-password" type="password" name="password" required minlength="8" placeholder="Min. 8 karakter" class="fb-input text-xs py-2">
-                                </div>
-                            </div>
-
-                            <div class="flex justify-end">
-                                <button type="submit" class="uiv-btn-primary text-xs py-2 px-4">
-                                    Tambah Akun
-                                </button>
-                            </div>
-                        </form>
-
-                        <!-- Existing Accounts List -->
-                        <div class="divide-y divide-slate-100 dark:divide-slate-800">
-                            @foreach ($managedUsers as $mUser)
-                                <div class="py-3 first:pt-0 last:pb-0 flex flex-col gap-2.5 text-xs">
-                                    <div class="flex items-start justify-between gap-2">
-                                        <div class="min-w-0">
-                                            <div class="font-bold text-sm text-slate-900 dark:text-white">{{ $mUser->name }}</div>
-                                            <div class="text-slate-500 dark:text-slate-400 truncate">{{ $mUser->email }}</div>
-                                        </div>
-                                        @if ($mUser->id !== $user->id)
-                                            <form method="POST" action="{{ route('editorial.users.destroy', $mUser) }}" onsubmit="return confirm('Hapus akun {{ addslashes($mUser->name) }}?');">
-                                                @csrf
-                                                @method('DELETE')
-                                                <button type="submit" class="text-red-600 dark:text-red-400 font-semibold hover:underline cursor-pointer">
-                                                    Hapus
-                                                </button>
-                                            </form>
-                                        @else
-                                            <span class="px-2 py-0.5 rounded-md bg-blue-100 text-blue-800 dark:bg-blue-900/60 dark:text-blue-200 font-semibold">Akun Aktif</span>
-                                        @endif
-                                    </div>
-
-                                    <form method="POST" action="{{ route('editorial.users.role', $mUser) }}" class="grid grid-cols-1 sm:grid-cols-12 gap-2">
-                                        @csrf
-                                        @method('PUT')
-                                        <div class="sm:col-span-6">
-                                            <label for="unit-{{ $mUser->id }}" class="sr-only">Jabatan atau Kelas {{ $mUser->name }}</label>
-                                            <input
-                                                id="unit-{{ $mUser->id }}"
-                                                type="text"
-                                                name="unit"
-                                                value="{{ $mUser->unit }}"
-                                                placeholder="Jabatan / Unit / Kelas"
-                                                class="fb-input py-1.5 text-xs"
-                                            >
-                                        </div>
-                                        <div class="sm:col-span-4">
-                                            <label for="role-{{ $mUser->id }}" class="sr-only">Peran {{ $mUser->name }}</label>
-                                            <select id="role-{{ $mUser->id }}" name="role" class="fb-input py-1.5 text-xs" @disabled($mUser->id === $user->id)>
-                                                <option value="student" @selected($mUser->role === 'student')>Siswa / Murid</option>
-                                                <option value="editor" @selected($mUser->role === 'editor')>Redaktur OSIS</option>
-                                                <option value="teacher" @selected($mUser->role === 'teacher')>Guru &amp; Staf</option>
-                                                <option value="admin" @selected($mUser->role === 'admin')>Admin / Pembina</option>
-                                            </select>
-                                            @if ($mUser->id === $user->id)
-                                                <input type="hidden" name="role" value="admin">
-                                            @endif
-                                        </div>
-                                        <div class="sm:col-span-2">
-                                            <button type="submit" class="uiv-btn-secondary w-full text-xs py-1.5 px-2.5">Simpan</button>
-                                        </div>
-                                    </form>
-                                </div>
-                            @endforeach
-                        </div>
-                    </section>
-                @endif
             </div>
 
             <div class="lg:col-span-5 space-y-5">

@@ -67,10 +67,17 @@
                     </li>
                     @auth
                         <li>
-                            <a href="{{ route('dashboard.index') }}" class="nav-link-modern {{ request()->routeIs('dashboard.*') || request()->routeIs('editorial.*') ? 'is-current' : '' }}">
+                            <a href="{{ route('dashboard.index') }}" class="nav-link-modern {{ request()->routeIs('dashboard.*') || request()->routeIs('editorial.posts.*') || request()->routeIs('editorial.agendas.*') ? 'is-current' : '' }}">
                                 {{ auth()->user()->canAccessEditorialDesk() ? 'Meja Redaksi' : 'Ruang Pembaca' }}
                             </a>
                         </li>
+                        @if (auth()->user()->isAdmin())
+                            <li>
+                                <a href="{{ route('editorial.users.index') }}" class="nav-link-modern {{ request()->routeIs('editorial.users.*') ? 'is-current' : '' }}">
+                                    Manajemen Akun
+                                </a>
+                            </li>
+                        @endif
                     @endauth
                 </ul>
 
@@ -117,6 +124,13 @@
                                         {{ auth()->user()->canAccessEditorialDesk() ? 'Meja Redaksi' : 'Ruang Pembaca' }}
                                     </a>
                                 </li>
+                                @if (auth()->user()->isAdmin())
+                                    <li>
+                                        <a href="{{ route('editorial.users.index') }}" class="block px-3.5 py-2 font-medium hover:bg-zinc-100 dark:hover:bg-zinc-800">
+                                            Manajemen Akun
+                                        </a>
+                                    </li>
+                                @endif
                                 @if (auth()->user()->canAccessEditorialDesk())
                                     <li>
                                         <a href="{{ route('editorial.posts.create') }}" class="block px-3.5 py-2 font-medium hover:bg-zinc-100 dark:hover:bg-zinc-800">
@@ -193,9 +207,15 @@
                                     <a href="{{ route('dashboard.index') }}" class="uiv-btn-primary text-xs py-2 px-3">
                                         {{ auth()->user()->canAccessEditorialDesk() ? 'Meja Redaksi' : 'Ruang Pembaca' }}
                                     </a>
-                                    <a href="{{ route('bookmarks.index') }}" class="uiv-btn-secondary text-xs py-2 px-3">
-                                        Bacaan Tersimpan
-                                    </a>
+                                    @if (auth()->user()->isAdmin())
+                                        <a href="{{ route('editorial.users.index') }}" class="uiv-btn-secondary text-xs py-2 px-3">
+                                            Manajemen Akun
+                                        </a>
+                                    @else
+                                        <a href="{{ route('bookmarks.index') }}" class="uiv-btn-secondary text-xs py-2 px-3">
+                                            Bacaan Tersimpan
+                                        </a>
+                                    @endif
                                 </div>
                             </div>
                         @else
