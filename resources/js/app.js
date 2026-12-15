@@ -243,7 +243,46 @@ import { initFlowbite } from 'flowbite';
         }
     });
 
-    // 4. Live Countdown Timers
+    // 4. Live School Clock (WIB / Asia/Jakarta) & Countdown Timers
+    const clockRoot = document.querySelector('[data-live-clock]');
+    const clockTimeEl = clockRoot ? clockRoot.querySelector('[data-live-clock-time]') : null;
+    const clockDateEl = clockRoot ? clockRoot.querySelector('[data-live-clock-date]') : null;
+    const wibTimeFormatter =
+        typeof Intl !== 'undefined'
+            ? new Intl.DateTimeFormat('id-ID', {
+                  timeZone: 'Asia/Jakarta',
+                  hour: '2-digit',
+                  minute: '2-digit',
+                  second: '2-digit',
+                  hour12: false,
+              })
+            : null;
+    const wibDateFormatter =
+        typeof Intl !== 'undefined'
+            ? new Intl.DateTimeFormat('id-ID', {
+                  timeZone: 'Asia/Jakarta',
+                  weekday: 'short',
+                  day: '2-digit',
+                  month: 'short',
+              })
+            : null;
+
+    function updateLiveClock() {
+        if (!clockTimeEl || !wibTimeFormatter) {
+            return;
+        }
+        const nowDate = new Date();
+        const formattedTime = wibTimeFormatter.format(nowDate).replace(/\./g, ':');
+        clockTimeEl.textContent = `${formattedTime} WIB`;
+        clockTimeEl.setAttribute('datetime', nowDate.toISOString());
+
+        if (clockDateEl && wibDateFormatter) {
+            clockDateEl.textContent = wibDateFormatter.format(nowDate);
+        }
+    }
+
+    updateLiveClock();
+
     function updateCountdowns() {
         const nodes = document.querySelectorAll('[data-countdown-target]');
         if (!nodes.length) {
@@ -292,7 +331,10 @@ import { initFlowbite } from 'flowbite';
     }
 
     updateCountdowns();
-    setInterval(updateCountdowns, 1000);
+    setInterval(() => {
+        updateLiveClock();
+        updateCountdowns();
+    }, 1000);
 
     // Helper: run DOM update inside Same-Document View Transition or subtle entrance class
     function swapDomSmoothly(container, applyHtml) {

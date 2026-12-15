@@ -81,8 +81,29 @@
                     @endauth
                 </ul>
 
-                <!-- Right: Minimalist Controls -->
+                <!-- Right: Live School Clock (WIB) + Minimalist Controls -->
+                @php
+                    $wibNow = now()->timezone('Asia/Jakarta');
+                @endphp
                 <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                    <div
+                        data-live-clock
+                        aria-label="Waktu Indonesia Barat saat ini"
+                        class="inline-flex items-center gap-1.5 h-9 px-2.5 rounded-lg bg-zinc-50 dark:bg-zinc-900 border border-zinc-200/90 dark:border-zinc-800 text-xs text-zinc-700 dark:text-zinc-300 select-none"
+                    >
+                        <svg class="w-3.5 h-3.5 text-teal-700 dark:text-teal-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                            <circle cx="12" cy="12" r="9"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 7.5V12l3 1.75"/>
+                        </svg>
+                        <span data-live-clock-date class="hidden xl:inline text-zinc-500 dark:text-zinc-400 font-medium">
+                            {{ $wibNow->translatedFormat('D, d M') }}
+                        </span>
+                        <span class="hidden xl:inline-block h-3 w-px bg-zinc-300 dark:bg-zinc-700" aria-hidden="true"></span>
+                        <time data-live-clock-time datetime="{{ $wibNow->toIso8601String() }}" class="tabular-nums-clean font-semibold text-zinc-900 dark:text-zinc-100">
+                            {{ $wibNow->format('H:i:s') }} WIB
+                        </time>
+                    </div>
+
                     <button
                         type="button"
                         data-theme-toggle
